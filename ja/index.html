@@ -57,7 +57,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Git ブランチ命名規則 — Conventional Branch">
   <meta name="twitter:description" content="Git のブランチ名の命名規則：feature/・bugfix/・hotfix/・release/・chore/ などのプレフィックスと正式な文法、GitHub や GitLab で強制する方法。">
-  <meta name="twitter:image" content="https://conventionalbranch.org/img/git-flow-welcome.png">
+  <meta name="twitter:image" content="https://conventionalbranch.org/img/og.png">
+  <meta name="twitter:image:alt" content="Conventional Branch: feature/add-login-page, a type and a description">
 
   
   <meta property="og:title" content="Git ブランチ命名規則 — Conventional Branch"/>
@@ -65,7 +66,10 @@
   <meta property="og:url" content="https://conventionalbranch.org/ja/"/>
   <meta property="og:description" content="Git のブランチ名の命名規則：feature/・bugfix/・hotfix/・release/・chore/ などのプレフィックスと正式な文法、GitHub や GitLab で強制する方法。"/>
   <meta property="og:site_name" content="慣例的ブランチ"/>
-  <meta property="og:image" content="https://conventionalbranch.org/img/git-flow-welcome.png"/>
+  <meta property="og:image" content="https://conventionalbranch.org/img/og.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Conventional Branch: feature/add-login-page, a type and a description"/>
   
   <meta property="og:locale" content="ja_JP"/>
   <meta property="og:locale:alternate" content="de_DE"/>
@@ -81,36 +85,36 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"ブランチ名とは、Git が開発の流れに付けるラベルで、main や feature/add-login-page のようなものです。Git はこれを refs/heads/ 配下の参照（ref）として保持します。Git は幅広い名前を受け付けるため、ブランチ名だけでは、そのブランチで行われている作業について確かなことは何もわかりません。Conventional Branch はブランチ名に \u003ctype\u003e/\u003cdescription\u003e という構造を与えます。作業の目的を示すタイプに続けて、小文字の短い説明を置き、単語はハイフンで区切ります。例：\n- feature/add-login-page\n- bugfix/fix-header-bug\n- release/v1.2.0\nトランクブランチ（main、master、develop）にはプレフィックスを付けません。"},"name":"ブランチ名とは何ですか？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"feature/、または短縮形の feat/ で始め、スラッシュの後に機能の内容を書きます。作業にプロジェクト管理ツールのチケットがある場合は、その番号を含めます。例：\n- feature/add-login-page\n- feat/add-login-page\n- feature/issue-123-new-login"},"name":"feature ブランチにはどのような名前を付ければよいですか？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"chore/ ブランチは、依存関係やドキュメントの更新といった非コードタスクのためのものです。ブランチのタイプは意図的に Conventional Commits のタイプより少なくしてあるため（下記のよくある質問を参照）、この種のメンテナンス作業は chore/ にまとめます。例：\n- chore/update-dependencies\n- chore/upgrade-node-v20.11\n- chore/update-generated-files\nRenovate など一部の依存関係更新ボットも、このプレフィックスを使うように設定できます。ボットと自動化を参照してください。"},"name":"chore ブランチとは何ですか？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"release/ の後に、そのブランチが準備するもの（通常はバージョン番号）を続けます。ドットは使えますが、説明の先頭や末尾には置けず、ハイフンの隣にも置けません：\n- release/v1.2.0 — 有効\n- release/v1.2.0. — 無効：末尾のドット\n- release/v1.-2.0 — 無効：ドットに隣接するハイフン\nプレフィックスが一貫していれば、パイプラインで release/* を対象にした処理も行えます。たとえば、リリースブランチからの自動デプロイです。"},"name":"release ブランチにはどのような名前を付ければよいですか？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"緊急の修正には hotfix/ を、緊急でない修正には bugfix/（または fix/）を使います。何を修正するのかを説明し、チケットがあればその番号を含めます。例：\n- hotfix/security-patch\n- hotfix/issue-123-security-patch\n- bugfix/fix-header-bug（緊急でない修正の場合）"},"name":"hotfix ブランチにはどのような名前を付ければよいですか？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Conventional Branch は Conventional Commits に触発され、同様の哲学に基づいています：人間と機械が読めるような構造を Git メタデータに組み込むこと。Conventional Commits がコミットメッセージを標準化するのに対して、Conventional Branch はブランチ名を標準化します。両者は自然に補完し合います。"},"name":"Conventional Branch と Conventional Commits の関係は？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"いいえ。feature/、hotfix/、release/ といったプレフィックスは 2010 年頃に git-flow ツールによって広まり、Bitbucket のブランチモデルなどのツールでも既定値になっています。Conventional Branch はこの慣行を置き換えるのではなく、その上に成り立っています。加えているのは、人とツールが共有できる厳密な定義です。固定されたタイプの集合、形式文法、spec.json で公開している検証用の正規表現、そして適合性テストケースにより、どの検証ツールでも有効と判定される名前が一致します。"},"name":"Conventional Branch がこれらのプレフィックスを考案したのですか？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"ブランチはコミットとは異なり、一時的なもので、主にマージされるまで使用されます。ブランチにあまり多くの種類を導入することは不要で、管理や記憶が難しくなります。"},"name":"なぜブランチの種類はConventional Commits（例：build、ci、docs、style、refactor）ほど詳細ではないのですか？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"はい、チーム単位の拡張として可能です。文法に記載されたタイプは、仕様に準拠するすべてのツールが受け入れるものです。そのため unknown/some-task のようなブランチは、仕様そのものの上では無効です。追加のタイプ（例：experiment/）が必要なチームは、検証ツールにそれを明示的に登録し（例：commit-check の allow_branch_types）、文書化して、チームメンバーと自動化ツールの認識を揃えてください。たとえば、この仕様自身のリポジトリでは、Dependabot が作成するブランチのために commit-check の設定に dependabot/ を追加しています。"},"name":"仕様に記載されているもの以外に独自のブランチタイプを定義できますか？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"理由は 2 つあります。第一に、Git は通常ブランチの参照を .git/refs/heads/ 配下のファイルとして保存しますが、macOS と Windows の既定のファイルシステムは大文字と小文字を区別しません。Feature/login と feature/login はこれらのマシンでは同じパスになり、Linux では別々のブランチになるため、両方を許すリポジトリはクローンごとに挙動が異なることがあります。第二に、表記が 1 つなら入力・検索・照合が簡単です。release/* で動くツールが Release/* まで想定する必要がありません。"},"name":"なぜブランチ名は小文字でなければならないのですか？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"v1.1.0 の主な新機能は AI エージェントソースプレフィックス（AI Agent Source Prefixes） の導入です（その理由は次のよくある質問を参照してください）。また、バージョン管理されたウェブサイトにバージョン切り替え機能が追加され、v1.0.0 と v1.1.0 の両方の仕様を参照できます。既存の v1.0.0 ブランチ名はすべて引き続き有効です — 互換性を損なう変更はありません。"},"name":"v1.1.0 と v1.0.0 の主な違いは何ですか？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"AI コーディングエージェント（GitHub Copilot、Cursor、Claude Code、OpenAI Codex など）は、コード生成や Pull Request 作成にますます使用されています。各エージェントは独自のブランチプレフィックス（例：copilot/、cursor/）を使用しています。Conventional Branch 仕様でこれらのプレフィックスを標準化することで、以下が可能になります：\n- 迅速な識別 — レビュアーとツールは AI 生成 PR を即座に認識できます\n- ツール検証 — commit-check などのツールが AI エージェントブランチを仕様に照らして検証できます\n- 登録標準 — 新しい AI エージェントはアドホックなパターンを発明する代わりに、文書化されたプレフィックスを採用できます\nai/ 汎用プレフィックスは、専用プレフィックスを持たない AI エージェント、またはベンダーニュートラルな識別子を好むチームのために利用可能です。これは v1.1.0 でリリースされた主要な新機能です — バージョン間の変更の完全な概要については、上記のよくある質問を参照してください。"},"name":"AI エージェントソースプレフィックスを追加する理由は？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"仕様の ABNF では trunk-branch は main / master / develop のみを指しますが、運用上、それ以外の長期存在する統合用または環境用ブランチ（例：staging、production）をプロジェクト独自のトランク相当ブランチとして扱っても構いません（この場合もプレフィックスは不要です）。その際は、これらのブランチ名が仕様の拡張であることを明確に文書化し、プロジェクト全体で一貫した命名を心がけてください。"},"name":"develop や staging のような長期存在するブランチはどう扱えばよいですか？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"commit-check を使用してブランチ仕様をチェックするか、コードが GitHub でホストされている場合は commit-check-action を使用できます。"},"name":"チームメンバーがこの仕様を満たしていない場合、自動的に識別するために使用できるツールは何ですか？"}]}</script>
 </head>
 
-<body class="page-spec" data-copy-label="Copy" data-copied-label="Copied">
-<a class="skip-link" href="#main">Skip to content</a>
+<body class="page-spec is-landing" data-copy-label="コピー" data-copied-label="コピーしました">
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="/ja/" aria-label="Conventional Branch home">
+    <a class="brand" href="/ja/" aria-label="慣例的ブランチ ホーム">
       <span class="brand__mark"><svg class="branch-mark" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
 </span>
       <span class="brand__name">Conventional Branch</span>
     </a>
-    <nav class="site-nav" aria-label="Primary"><a class="nav-link is-current" href="/ja/#spec" aria-current="page">Specification</a>
-<a class="nav-link" href="/enforce/">Enforce</a>
-<a class="nav-link" href="/about/">About</a>
-<a class="nav-link" href="https://github.com/sponsors/conventional-branch">Sponsor</a>
+    <nav class="site-nav" aria-label="メイン"><a class="nav-link is-current" href="/ja/#spec" aria-current="page">仕様</a>
+<a class="nav-link" href="/enforce/">導入</a>
+<a class="nav-link" href="/about/">概要</a>
+<a class="nav-link" href="https://github.com/sponsors/conventional-branch">スポンサー</a>
 </nav>
     <div class="site-header__tools">
       <details class="menu menu--version">
-        <summary class="menu__button" aria-label="Specification version: v1.1.0"><span class="mono">v1.1.0</span><svg class="icon icon--chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+        <summary class="menu__button" aria-label="仕様のバージョン: v1.1.0"><span class="mono">v1.1.0</span><svg class="icon icon--chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
 </summary>
-        <div class="menu__panel"><p class="menu__heading">Versions</p>
+        <div class="menu__panel"><p class="menu__heading">バージョン</p>
 <ul class="menu__list">
-  <li><a class="menu__link is-current" href="/ja/"><span class="mono">1.1.0</span><span class="menu__meta">Latest</span></a></li>
-  <li><a class="menu__link" href="/ja/v1.0.0/"><span class="mono">1.0.0</span><span class="menu__meta">Archived</span></a></li>
+  <li><a class="menu__link is-current" href="/ja/"><span class="mono">1.1.0</span><span class="menu__meta">最新</span></a></li>
+  <li><a class="menu__link" href="/ja/v1.0.0/"><span class="mono">1.0.0</span><span class="menu__meta">アーカイブ</span></a></li>
 </ul>
 </div>
       </details>
       <details class="menu menu--language">
-        <summary class="menu__button" aria-label="Language: 日本語"><svg class="icon icon--globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+        <summary class="menu__button" aria-label="言語: 日本語"><svg class="icon icon--globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
 <span>日本語</span><svg class="icon icon--chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
 </summary>
-        <div class="menu__panel"><p class="menu__heading">Languages</p>
+        <div class="menu__panel"><p class="menu__heading">言語</p>
 <ul class="menu__list">
   <li><a class="menu__link" href="/" lang="en" hreflang="en">English</a></li>
   <li><a class="menu__link" href="/zh/" lang="zh" hreflang="zh">中文</a></li>
@@ -126,7 +130,7 @@
 </ul>
 </div>
       </details>
-      <a class="icon-button" href="https://github.com/conventional-branch/conventional-branch" aria-label="Conventional Branch on GitHub"><svg class="github" viewBox="0 0 128 128">
+      <a class="icon-button" href="https://github.com/conventional-branch/conventional-branch" aria-label="GitHub の慣例的ブランチ"><svg class="github" viewBox="0 0 128 128">
   <path
     fill-rule="evenodd"
     clip-rule="evenodd"
@@ -136,19 +140,19 @@
 </svg>
 </a>
       <details class="menu menu--nav">
-        <summary class="menu__button menu__button--icon" aria-label="Menu"><svg class="icon icon--menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        <summary class="menu__button menu__button--icon" aria-label="メニュー"><svg class="icon icon--menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
 </summary>
         <div class="menu__panel menu__panel--nav">
-          <nav class="menu__nav" aria-label="Primary"><a class="nav-link is-current" href="/ja/#spec" aria-current="page">Specification</a>
-<a class="nav-link" href="/enforce/">Enforce</a>
-<a class="nav-link" href="/about/">About</a>
-<a class="nav-link" href="https://github.com/sponsors/conventional-branch">Sponsor</a>
-</nav><p class="menu__heading">Versions</p>
+          <nav class="menu__nav" aria-label="メイン"><a class="nav-link is-current" href="/ja/#spec" aria-current="page">仕様</a>
+<a class="nav-link" href="/enforce/">導入</a>
+<a class="nav-link" href="/about/">概要</a>
+<a class="nav-link" href="https://github.com/sponsors/conventional-branch">スポンサー</a>
+</nav><p class="menu__heading">バージョン</p>
 <ul class="menu__list">
-  <li><a class="menu__link is-current" href="/ja/"><span class="mono">1.1.0</span><span class="menu__meta">Latest</span></a></li>
-  <li><a class="menu__link" href="/ja/v1.0.0/"><span class="mono">1.0.0</span><span class="menu__meta">Archived</span></a></li>
+  <li><a class="menu__link is-current" href="/ja/"><span class="mono">1.1.0</span><span class="menu__meta">最新</span></a></li>
+  <li><a class="menu__link" href="/ja/v1.0.0/"><span class="mono">1.0.0</span><span class="menu__meta">アーカイブ</span></a></li>
 </ul>
-<p class="menu__heading">Languages</p>
+<p class="menu__heading">言語</p>
 <ul class="menu__list">
   <li><a class="menu__link" href="/" lang="en" hreflang="en">English</a></li>
   <li><a class="menu__link" href="/zh/" lang="zh" hreflang="zh">中文</a></li>
@@ -174,21 +178,37 @@
       <h1 id="hero-title" class="hero__title">慣例的ブランチ</h1>
       <p class="hero__lead">ブランチに人間と機械が読める意味を追加する仕様</p>
       <div class="hero__actions">
-        <a class="button button--primary" href="#%e8%a6%81%e7%b4%84">要約</a>
-        <a class="button button--secondary" href="#%e4%bb%95%e6%a7%98">完全な仕様</a>
-        <a class="button button--secondary" href="https://github.com/conventional-branch/conventional-branch">貢献</a>
+        <a class="button button--primary" href="#spec">仕様を読む</a>
+        <a class="button button--secondary" href="/enforce/">リポジトリに導入する</a>
       </div>
     </div>
     <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
 </span>
   </div>
 </section>
-<section id="spec" class="spec" aria-label="The specification">
+<section class="adopters" aria-labelledby="adopters-label">
+  <div class="container adopters__inner">
+    <h2 id="adopters-label" class="adopters__label">採用しているプロジェクト</h2>
+    <ul class="adopters__list">
+      <li><a href="https://github.com/gchq/Bailo/blob/main/AGENTS.md">GCHQ</a></li>
+      <li><a href="https://github.com/ORNLSlicer/ORNLSlicer/blob/develop/docs/contributing/conventional-branch.md">Oak Ridge National Laboratory</a></li>
+      <li><a href="https://github.com/ByteDance-Seed/cryofm/blob/main/CONTRIBUTING.md">ByteDance Seed</a></li>
+      <li><a href="https://github.com/bcgov/nr-pies/blob/main/branch.helper.mts">Government of British Columbia</a></li>
+      <li><a href="https://github.com/Enedis-OSS/tic4eebus/blob/main/CONTRIBUTING.md">Enedis</a></li>
+      <li><a href="https://github.com/amagovpt/udata-pt/blob/main/CLAUDE.md">ARTE Portugal</a></li>
+      <li><a href="https://github.com/ansible/metrics-utility/blob/devel/docs/CONTRIBUTING.md">Ansible</a></li>
+      <li><a href="https://github.com/sanity-io/sdk/blob/main/CONTRIBUTING.md">Sanity</a></li>
+      <li class="adopters__all"><a href="/about/#projects-using-conventional-branch">すべての採用プロジェクト<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</a></li>
+    </ul>
+  </div>
+</section>
+<section id="spec" class="spec" aria-label="仕様">
   <div class="container doc-grid">
     <aside class="doc-aside">
-      <div class="doc-aside__inner"><nav class="toc" aria-label="On this page">
+      <div class="doc-aside__inner"><nav class="toc" aria-label="このページの内容">
   <details class="toc__details" open>
-    <summary class="aside-heading toc__summary">On this page</summary>
+    <summary class="aside-heading toc__summary">このページの内容</summary>
     <ol class="toc__list">
       <li>
         <a href="#%e8%a6%81%e7%b4%84"><span>要約</span></a>
@@ -219,17 +239,17 @@
   <script>if (matchMedia('(max-width: 899px)').matches) document.currentScript.previousElementSibling.open = false</script>
 </nav>
         <div class="aside-block aside-block--tools">
-          <p class="aside-heading">For tools</p>
+          <p class="aside-heading">ツール向け</p>
           <ul class="aside-links">
-            <li><a href="/v1.1.0/spec.json"><span class="mono">/v1.1.0/spec.json</span><span>pinned</span></a></li>
-            <li><a href="/spec.json"><span class="mono">/spec.json</span><span>latest</span></a></li>
-            <li><a href="/schema/v1/spec.schema.json"><span class="mono">spec.schema.json</span><span>schema</span></a></li>
-            <li><a href="/llms.txt"><span class="mono">/llms.txt</span><span>for LLMs</span></a></li>
+            <li><a href="/v1.1.0/spec.json"><span class="mono">/v1.1.0/spec.json</span><span>固定</span></a></li>
+            <li><a href="/spec.json"><span class="mono">/spec.json</span><span>最新</span></a></li>
+            <li><a href="/schema/v1/spec.schema.json"><span class="mono">spec.schema.json</span><span>スキーマ</span></a></li>
+            <li><a href="/llms.txt"><span class="mono">/llms.txt</span><span>LLM 向け</span></a></li>
           </ul>
         </div>
         <div class="aside-block aside-block--rule">
           <a class="aside-edit" href="https://github.com/conventional-branch/conventional-branch/blob/main/content/_index.ja.md"><svg class="icon icon--edit" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
-Edit this page on GitHub</a>
+GitHub でこのページを編集</a>
         </div>
       </div>
     </aside>
@@ -550,47 +570,169 @@ Edit this page on GitHub</a>
     </article>
   </div>
 </section>
+<section class="checker" aria-labelledby="checker-label" data-checker>
+  <div class="container">
+    <div class="checker__top">
+      <h2 id="checker-label" class="checker__label"><label for="checker-input">ブランチ名を試す</label></h2>
+      <div class="checker__examples" role="group" aria-label="例">
+        <span class="checker__examples-label" aria-hidden="true">例</span>
+        <button type="button" class="chip" data-example="fix/header-bug">fix/header-bug</button>
+        <button type="button" class="chip" data-example="release/v1.2.0">release/v1.2.0</button>
+        <button type="button" class="chip" data-example="claude/refactor-auth-flow">claude/refactor-auth-flow</button>
+        <button type="button" class="chip" data-example="main">main</button>
+        <button type="button" class="chip" data-example="Feature/Add-Login">Feature/Add-Login</button>
+        <button type="button" class="chip" data-example="feature/new--login">feature/new--login</button>
+      </div>
+    </div>
+
+    <div class="checker__stage" data-stage>
+      <input id="checker-input" class="checker__input" type="text" value="feature/add-login-page" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="checker-status" data-input>
+      <div class="checker__brackets" aria-hidden="true">
+        <span class="bracket" data-bracket="type" style="--len: 7"><span class="bracket__label">タイプ</span></span>
+        <span class="bracket bracket--sep" data-bracket="sep"></span>
+        <span class="bracket" data-bracket="desc" style="--len: 14"><span class="bracket__label">説明</span></span>
+        <span class="bracket" data-bracket="whole" hidden><span class="bracket__label"></span></span>
+      </div>
+    </div>
+
+    <div class="checker__result">
+      <div class="checker__readings" data-readings>
+        <div class="reading">
+          <span class="reading__label">人が読むと</span>
+          <p class="reading__person" data-person>新機能: <em>“add login page”</em></p>
+        </div>
+        <div class="reading">
+          <span class="reading__label">機械が解析すると</span>
+          <pre class="reading__json" data-json>{
+  <span class="tok-k">"type"</span>: <span class="tok-s">"feature"</span>,
+  <span class="tok-k">"category"</span>: <span class="tok-s">"purpose"</span>,
+  <span class="tok-k">"description"</span>: <span class="tok-s">"add-login-page"</span>
+}</pre>
+        </div>
+        <div class="reading">
+          <span class="reading__label">パイプラインでは</span>
+          <p class="reading__pipeline" data-pipeline>フルテストスイートを実行し、プレビュー環境をデプロイします。</p>
+          <span class="reading__note">よくある対応付けの一例です。自分のパイプラインに合わせて調整してください。</span>
+        </div>
+      </div>
+      <div class="checker__error" data-error hidden>
+        <span class="checker__error-icon"><svg class="icon icon--x-circle" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
+</span>
+        <div class="checker__error-body">
+          <p class="checker__message" data-message></p>
+          <button type="button" class="checker__fix" data-fix hidden>試す <span class="mono" data-fix-name></span><svg class="icon icon--arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</button>
+        </div>
+      </div>
+      <div class="checker__empty" data-empty hidden>
+        <p>ブランチ名を入力してください。例： <span class="mono">feature/add-login-page</span></p>
+      </div>
+    </div>
+
+    <div class="checker__foot">
+      <p id="checker-status" class="checker__status" data-status>
+        <span class="checker__status-icon checker__status-icon--ok"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
+</span>
+        <span class="checker__status-icon checker__status-icon--bad"><svg class="icon icon--x-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
+</span>
+        <span data-status-text>慣例的ブランチ 1.1.0 に準拠しています</span>
+      </p>
+      <p class="checker__note"><a href="/spec.json">spec.json</a> で公開されている正規表現を使い、ブラウザー内でチェックしています。すべての導入設定が使うものと同じです。</p>
+      <span class="visually-hidden" role="status" aria-live="polite" data-announce></span>
+    </div>
+  </div>
+  <script type="application/json" data-checker-data>{"labels":{"missing":"type/ がありません","trunk":"トランクブランチ"},"messages":{"chars":"使えるのは a–z、0–9、ハイフン、ドットだけです。","doubleDot":"ドットを連続させることはできません。","doubleHyphen":"ハイフンを連続させることはできません。","empty":"説明が空です。作業の内容を書いてください。","grammar":"文法に一致しません。","hyphenDot":"ハイフンとドットを隣り合わせにはできません。","leading":"説明をハイフンやドットで始めることはできません。","missingType":"タイプがありません。名前は \u003ctype\u003e/\u003cdescription\u003e の形式です。","slash":"スラッシュはタイプと説明の間に 1 つだけです。","space":"スペースは使えません。単語はハイフンでつなぎます。","trailing":"説明をハイフンやドットで終えることはできません。","underscore":"アンダースコアは使えません。単語の間はハイフンにします。","unknownType":"「{type}/」は慣例的ブランチのタイプではありません。","uppercase":"大文字は使えません。ブランチ名はすべて小文字です。"},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"慣例的ブランチ 1.1.0 に準拠していません","ok":"慣例的ブランチ 1.1.0 に準拠しています","waiting":"ブランチ名の入力待ち"},"trunk":["main","master","develop"],"trunkReading":{"human":"プレフィックス不要","person":"トランク","pipeline":"ほかのすべてのブランチがマージされる統合先として扱います。"},"types":[{"aliases":["feat"],"category":"purpose","person":"新機能","pipeline":"フルテストスイートを実行し、プレビュー環境をデプロイします。","type":"feature"},{"aliases":["fix"],"category":"purpose","person":"バグ修正","pipeline":"回帰テストを実行します。","type":"bugfix"},{"aliases":[],"category":"purpose","person":"緊急修正","pipeline":"マージ前にセキュリティスキャンか追加の承認を必須にします。","type":"hotfix"},{"aliases":[],"category":"purpose","person":"リリース準備","pipeline":"リリース候補パイプラインを起動し、ステージングにデプロイします。","type":"release"},{"aliases":[],"category":"purpose","person":"雑務","pipeline":"プレビューのデプロイを省略します。","type":"chore"},{"aliases":[],"category":"ai-source","person":"AI エージェント による作業","pipeline":"より厳しいセキュリティ・ライセンス・lint チェックを実行し、人による承認を必須にします。","type":"ai"},{"aliases":[],"category":"ai-source","person":"Claude Code による作業","pipeline":"より厳しいセキュリティ・ライセンス・lint チェックを実行し、人による承認を必須にします。","type":"claude"},{"aliases":[],"category":"ai-source","person":"OpenAI Codex による作業","pipeline":"より厳しいセキュリティ・ライセンス・lint チェックを実行し、人による承認を必須にします。","type":"codex"},{"aliases":[],"category":"ai-source","person":"GitHub Copilot による作業","pipeline":"より厳しいセキュリティ・ライセンス・lint チェックを実行し、人による承認を必須にします。","type":"copilot"},{"aliases":[],"category":"ai-source","person":"Cursor による作業","pipeline":"より厳しいセキュリティ・ライセンス・lint チェックを実行し、人による承認を必須にします。","type":"cursor"}]}</script>
+</section>
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="why-title" class="section__title">なぜ必要か</h2>
+      <p class="section__lead">多くのチームにはすでにブランチ命名の習慣がありますが、それは誰かの頭の中にあり、コードレビューで手作業で守られています。慣例的ブランチはそれを、人が従えてツールが検査できるほど正確に書き下ろします。</p>
+    </div>
+    <ul class="principles">
+      <li class="principle">
+        <h3 class="principle__title">安定したバージョン</h3>
+        <p class="principle__body">各リリースは公開した日に固定されます。<code>/v1.1.0/spec.json</code> を固定して使えば、自分でアップグレードするまでツールが受け入れる内容は変わりません。</p>
+      </li>
+      <li class="principle">
+        <h3 class="principle__title">テスト済みの例</h3>
+        <p class="principle__body">すべてのプルリクエストで適合性テストスイートが実行されます。11 言語すべての例、バッジ、llms.txt、コピー用のすべての設定が spec.json に対してテストされるため、どれもずれることはありません。</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="section section--paper2" id="adopt" aria-labelledby="adopt-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="adopt-title" class="section__title">3 ステップで導入</h2>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step__num" aria-hidden="true">1</span>
+        <h3 class="step__title">書き留める</h3>
+        <p class="step__body">コントリビューションガイドに規約を追加し、AGENTS.md や CLAUDE.md にも書いてコーディングエージェントにも従わせます。</p>
+        <a class="link-arrow" href="/enforce/#a-snippet-for-agentsmd-or-claudemd">AGENTS.md 用のスニペットをコピー<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</a>
+      </li>
+      <li class="step">
+        <span class="step__num" aria-hidden="true">2</span>
+        <h3 class="step__title">強制する</h3>
+        <p class="step__body">GitHub、GitLab、Bitbucket、Git フック用の既製の設定をコピーします。</p>
+        <a class="link-arrow" href="/enforce/">設定を見る<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</a>
+      </li>
+      <li class="step">
+        <span class="step__num" aria-hidden="true">3</span>
+        <h3 class="step__title">示す</h3>
+        <p class="step__body">README にバッジを追加し、コントリビューターがブランチを作る前にルールを知れるようにします。</p>
+        <img class="step__badge" src="/badge.svg" width="180" height="20" alt="Conventional Branch 1.1.0">
+        <a class="link-arrow" href="/about/#how-to-adopt">バッジの Markdown をコピー<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</a>
+      </li>
+    </ol>
+  </div>
+</section>
 
 </main><footer class="site-footer">
   <div class="container">
     <div class="site-footer__top">
       <div class="site-footer__brand">
-        <a class="brand brand--footer" href="/ja/" aria-label="Conventional Branch home">
+        <a class="brand brand--footer" href="/ja/" aria-label="慣例的ブランチ ホーム">
           <span class="brand__mark"><svg class="branch-mark" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
 </span>
           <span class="brand__name">Conventional Branch</span>
         </a>
       </div>
-      <nav class="site-footer__nav" aria-label="Footer">
+      <nav class="site-footer__nav" aria-label="フッター">
         <div class="footer-col">
-          <p class="footer-col__title">Specification</p>
-          <a href="/ja/">1.1.0 — current</a>
-          <a href="/ja/v1.0.0/">1.0.0 — archived</a>
+          <p class="footer-col__title">仕様</p>
+          <a href="/ja/">1.1.0（現行）</a>
+          <a href="/ja/v1.0.0/">1.0.0（アーカイブ）</a>
           <a href="/spec.json">spec.json</a>
           <a href="/schema/v1/spec.schema.json">JSON Schema</a>
           <a href="/llms.txt">llms.txt</a>
         </div>
         <div class="footer-col">
-          <p class="footer-col__title">Adopt</p>
-          <a href="/enforce/">Enforce</a>
-          <a href="/about/#tooling-for-conventional-branch">Tooling</a>
-          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/skills/conventional-branch/SKILL.md">Agent skill</a>
-          <a href="/about/#how-to-adopt">Badge</a>
-          <a href="/about/#projects-using-conventional-branch">Adopters</a>
+          <p class="footer-col__title">導入</p>
+          <a href="/enforce/">導入</a>
+          <a href="/about/#tooling-for-conventional-branch">ツール</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/skills/conventional-branch/SKILL.md">エージェントスキル</a>
+          <a href="/about/#how-to-adopt">バッジ</a>
+          <a href="/about/#projects-using-conventional-branch">採用プロジェクト</a>
         </div>
         <div class="footer-col">
-          <p class="footer-col__title">Project</p>
+          <p class="footer-col__title">プロジェクト</p>
           <a href="https://github.com/conventional-branch/conventional-branch">GitHub</a>
-          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CONTRIBUTING.md">Contributing</a>
-          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CHANGELOG.md">Changelog</a>
-          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CONTRIBUTING.md#registering-a-new-ai-agent-prefix">Register an agent prefix</a>
-          <a href="https://github.com/sponsors/conventional-branch">Sponsor</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CONTRIBUTING.md">コントリビュート</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CHANGELOG.md">変更履歴</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CONTRIBUTING.md#registering-a-new-ai-agent-prefix">エージェントのプレフィックスを登録</a>
+          <a href="https://github.com/sponsors/conventional-branch">スポンサー</a>
         </div>
       </nav>
     </div>
     <div class="site-footer__bottom">
-      <p>Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Derived from <a href="https://www.conventionalcommits.org">Conventional Commits</a> · Created &amp; maintained by <a href="https://shenxianpeng.dev">Xianpeng Shen</a></p>
-      <a class="site-footer__github" href="https://github.com/conventional-branch/conventional-branch" aria-label="Conventional Branch on GitHub"><svg class="github" viewBox="0 0 128 128">
+      <p>ライセンス <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 派生元 <a href="https://www.conventionalcommits.org">Conventional Commits</a> · 作成・メンテナンス： <a href="https://shenxianpeng.dev">Xianpeng Shen</a></p>
+      <a class="site-footer__github" href="https://github.com/conventional-branch/conventional-branch" aria-label="GitHub の慣例的ブランチ"><svg class="github" viewBox="0 0 128 128">
   <path
     fill-rule="evenodd"
     clip-rule="evenodd"

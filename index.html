@@ -57,7 +57,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Conventional Branch — A Git Branch Naming Convention">
   <meta name="twitter:description" content="A Git branch naming convention: feature/, bugfix/, hotfix/, release/ and chore/ prefixes, a formal grammar, and a regex to enforce it on GitHub, GitLab and Bitbucket.">
-  <meta name="twitter:image" content="https://conventionalbranch.org/img/git-flow-welcome.png">
+  <meta name="twitter:image" content="https://conventionalbranch.org/img/og.png">
+  <meta name="twitter:image:alt" content="Conventional Branch: feature/add-login-page, a type and a description">
 
   
   <meta property="og:title" content="Conventional Branch — A Git Branch Naming Convention"/>
@@ -65,7 +66,10 @@
   <meta property="og:url" content="https://conventionalbranch.org/"/>
   <meta property="og:description" content="A Git branch naming convention: feature/, bugfix/, hotfix/, release/ and chore/ prefixes, a formal grammar, and a regex to enforce it on GitHub, GitLab and Bitbucket."/>
   <meta property="og:site_name" content="Conventional Branch"/>
-  <meta property="og:image" content="https://conventionalbranch.org/img/git-flow-welcome.png"/>
+  <meta property="og:image" content="https://conventionalbranch.org/img/og.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Conventional Branch: feature/add-login-page, a type and a description"/>
   
   <meta property="og:locale" content="en_US"/>
   <meta property="og:locale:alternate" content="de_DE"/>
@@ -180,6 +184,23 @@
     </div>
     <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
 </span>
+  </div>
+</section>
+<section class="adopters" aria-labelledby="adopters-label">
+  <div class="container adopters__inner">
+    <h2 id="adopters-label" class="adopters__label">Used in projects at</h2>
+    <ul class="adopters__list">
+      <li><a href="https://github.com/gchq/Bailo/blob/main/AGENTS.md">GCHQ</a></li>
+      <li><a href="https://github.com/ORNLSlicer/ORNLSlicer/blob/develop/docs/contributing/conventional-branch.md">Oak Ridge National Laboratory</a></li>
+      <li><a href="https://github.com/ByteDance-Seed/cryofm/blob/main/CONTRIBUTING.md">ByteDance Seed</a></li>
+      <li><a href="https://github.com/bcgov/nr-pies/blob/main/branch.helper.mts">Government of British Columbia</a></li>
+      <li><a href="https://github.com/Enedis-OSS/tic4eebus/blob/main/CONTRIBUTING.md">Enedis</a></li>
+      <li><a href="https://github.com/amagovpt/udata-pt/blob/main/CLAUDE.md">ARTE Portugal</a></li>
+      <li><a href="https://github.com/ansible/metrics-utility/blob/devel/docs/CONTRIBUTING.md">Ansible</a></li>
+      <li><a href="https://github.com/sanity-io/sdk/blob/main/CONTRIBUTING.md">Sanity</a></li>
+      <li class="adopters__all"><a href="/about/#projects-using-conventional-branch">All adopters<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</a></li>
+    </ul>
   </div>
 </section>
 <section id="spec" class="spec" aria-label="The specification">
@@ -621,23 +642,6 @@ Edit this page on GitHub</a>
     </div>
   </div>
   <script type="application/json" data-checker-data>{"labels":{"missing":"missing type/","trunk":"trunk branch"},"messages":{"chars":"Only a–z, 0–9, hyphens and dots are allowed.","doubleDot":"Consecutive dots aren’t allowed.","doubleHyphen":"Consecutive hyphens aren’t allowed.","empty":"The description is empty — say what the work does.","grammar":"This doesn’t match the grammar.","hyphenDot":"A hyphen can’t sit next to a dot.","leading":"The description can’t start with a hyphen or a dot.","missingType":"Missing a type. Names take the form \u003ctype\u003e/\u003cdescription\u003e.","slash":"Use one slash only, between the type and the description.","space":"Spaces aren’t allowed — join words with hyphens.","trailing":"The description can’t end with a hyphen or a dot.","underscore":"Underscores aren’t allowed — use hyphens between words.","unknownType":"“{type}/” isn’t one of the Conventional Branch types.","uppercase":"Uppercase letters aren’t allowed — branch names are lowercase."},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"Doesn’t conform to Conventional Branch 1.1.0","ok":"Conforms to Conventional Branch 1.1.0","waiting":"Waiting for a branch name"},"trunk":["main","master","develop"],"trunkReading":{"human":"no prefix needed","person":"The trunk","pipeline":"Treat it as the integration target that every other branch merges into."},"types":[{"aliases":["feat"],"category":"purpose","person":"A new feature","pipeline":"Run the full test suite; deploy a preview environment.","type":"feature"},{"aliases":["fix"],"category":"purpose","person":"A bug fix","pipeline":"Run the regression tests.","type":"bugfix"},{"aliases":[],"category":"purpose","person":"An urgent fix","pipeline":"Require a security scan or an extra approval before merge.","type":"hotfix"},{"aliases":[],"category":"purpose","person":"Release preparation","pipeline":"Trigger the release-candidate pipeline; deploy to staging.","type":"release"},{"aliases":[],"category":"purpose","person":"A chore","pipeline":"Skip the preview deployment.","type":"chore"},{"aliases":[],"category":"ai-source","person":"Work by an AI agent","pipeline":"Run a heavier security, license and lint suite; require a human approval.","type":"ai"},{"aliases":[],"category":"ai-source","person":"Work by Claude Code","pipeline":"Run a heavier security, license and lint suite; require a human approval.","type":"claude"},{"aliases":[],"category":"ai-source","person":"Work by OpenAI Codex","pipeline":"Run a heavier security, license and lint suite; require a human approval.","type":"codex"},{"aliases":[],"category":"ai-source","person":"Work by GitHub Copilot","pipeline":"Run a heavier security, license and lint suite; require a human approval.","type":"copilot"},{"aliases":[],"category":"ai-source","person":"Work by Cursor","pipeline":"Run a heavier security, license and lint suite; require a human approval.","type":"cursor"}]}</script>
-</section>
-<section class="adopters" aria-labelledby="adopters-label">
-  <div class="container adopters__inner">
-    <h2 id="adopters-label" class="adopters__label">Used in projects at</h2>
-    <ul class="adopters__list">
-      <li><a href="https://github.com/gchq/Bailo/blob/main/AGENTS.md">GCHQ</a></li>
-      <li><a href="https://github.com/ORNLSlicer/ORNLSlicer/blob/develop/docs/contributing/conventional-branch.md">Oak Ridge National Laboratory</a></li>
-      <li><a href="https://github.com/ByteDance-Seed/cryofm/blob/main/CONTRIBUTING.md">ByteDance Seed</a></li>
-      <li><a href="https://github.com/bcgov/nr-pies/blob/main/branch.helper.mts">Government of British Columbia</a></li>
-      <li><a href="https://github.com/Enedis-OSS/tic4eebus/blob/main/CONTRIBUTING.md">Enedis</a></li>
-      <li><a href="https://github.com/amagovpt/udata-pt/blob/main/CLAUDE.md">ARTE Portugal</a></li>
-      <li><a href="https://github.com/ansible/metrics-utility/blob/devel/docs/CONTRIBUTING.md">Ansible</a></li>
-      <li><a href="https://github.com/sanity-io/sdk/blob/main/CONTRIBUTING.md">Sanity</a></li>
-      <li class="adopters__all"><a href="/about/#projects-using-conventional-branch">All adopters<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-</a></li>
-    </ul>
-  </div>
 </section>
 <section class="section" id="why" aria-labelledby="why-title">
   <div class="container">

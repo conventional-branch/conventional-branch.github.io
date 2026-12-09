@@ -57,7 +57,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Git 分支命名規範 — 約定式分支 Conventional Branch">
   <meta name="twitter:description" content="Git 分支命名規範：feature/、bugfix/、hotfix/、release/、chore/ 等分支前綴，附正式語法，以及在 GitHub、GitLab 中強制檢查的方法。">
-  <meta name="twitter:image" content="https://conventionalbranch.org/img/git-flow-welcome.png">
+  <meta name="twitter:image" content="https://conventionalbranch.org/img/og.png">
+  <meta name="twitter:image:alt" content="Conventional Branch: feature/add-login-page, a type and a description">
 
   
   <meta property="og:title" content="Git 分支命名規範 — 約定式分支 Conventional Branch"/>
@@ -65,7 +66,10 @@
   <meta property="og:url" content="https://conventionalbranch.org/zh-hant/"/>
   <meta property="og:description" content="Git 分支命名規範：feature/、bugfix/、hotfix/、release/、chore/ 等分支前綴，附正式語法，以及在 GitHub、GitLab 中強制檢查的方法。"/>
   <meta property="og:site_name" content="約定式分支"/>
-  <meta property="og:image" content="https://conventionalbranch.org/img/git-flow-welcome.png"/>
+  <meta property="og:image" content="https://conventionalbranch.org/img/og.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Conventional Branch: feature/add-login-page, a type and a description"/>
   
   <meta property="og:locale" content="zh_TW"/>
   <meta property="og:locale:alternate" content="de_DE"/>
@@ -81,36 +85,36 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"branch 名稱是 Git 為一條開發線所取的標籤，例如 main 或 feature/add-login-page；Git 會把它存成 refs/heads/ 底下的一個 ref。Git 接受的名稱範圍很廣，因此光看 branch 名稱，無法可靠地得知 branch 上在進行什麼工作。約定式分支為它規定了 \u003ctype\u003e/\u003cdescription\u003e 的結構：先是說明工作用途的 type，接著是簡短的小寫描述，單字之間以連字號分隔。例如：\n- feature/add-login-page\n- bugfix/fix-header-bug\n- release/v1.2.0\n主幹分支（main、master、develop）不使用前綴。"},"name":"什麼是 branch 名稱？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"以 feature/ 或其簡寫形式 feat/ 開頭，並在斜線後描述該功能。若這項工作在專案管理工具中有對應的工單，請包含工單編號。例如：\n- feature/add-login-page\n- feat/add-login-page\n- feature/issue-123-new-login"},"name":"feature branch 應該如何命名？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"chore/ branch 用於非程式碼任務，例如更新相依套件或文件。branch type 刻意比 Conventional Commits 的 type 少（見下文），因此這類維護工作都歸入 chore/。例如：\n- chore/update-dependencies\n- chore/upgrade-node-v20.11\n- chore/update-generated-files\nRenovate 等部分相依套件更新機器人也可以設定為使用這個前綴；請參閱機器人與自動化。"},"name":"什麼是 chore branch？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"使用 release/，後面接上該 branch 要準備的內容，通常是版本號。可以使用點，但不能出現在描述的開頭或結尾，也不能緊鄰連字號：\n- release/v1.2.0 — 有效\n- release/v1.2.0. — 無效：以點結尾\n- release/v1.-2.0 — 無效：連字號緊鄰點號\n一致的前綴也能讓管線針對 release/* 觸發動作，例如從 release branch 自動部署。"},"name":"release branch 應該如何命名？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"緊急修復使用 hotfix/，不緊急的修復則使用 bugfix/（或 fix/）。描述要修復的內容；若有工單，請包含工單編號。例如：\n- hotfix/security-patch\n- hotfix/issue-123-security-patch\n- bugfix/fix-header-bug，用於不緊急的修復"},"name":"hotfix branch 應該如何命名？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"約定式分支的靈感來源於 Conventional Commits，遵循相似的理念：為 Git 中繼資料引入人機可讀的結構。約定式提交規範提交訊息，約定式分支規範 branch 名稱，兩者相輔相成、天然互補。"},"name":"約定式分支與約定式提交（Conventional Commits）有什麼關係？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"沒有。feature/、hotfix/、release/ 這類前綴約在 2010 年由 git-flow 工具推廣開來，也是 Bitbucket branching model 等工具的預設值。約定式分支建立在這項實務之上，而非取而代之。它補上的是一份人與工具都能共用的精確定義：固定的 type 集合、形式文法、發布於 spec.json 的驗證正規表示式，以及一致性測試案例，讓每個驗證工具接受的名稱完全相同。"},"name":"約定式分支發明了這些前綴嗎？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"branch 與 commit 不同——branch 是暫時性的，通常只會使用到 merge 為止。若為 branch 引入過多 type 並無必要，反而會讓管理與記憶變得更困難。"},"name":"為什麼 branch type 不像 Conventional Commits（例如 build、ci、docs、style、refactor）那麼詳細？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"可以，作為團隊層級的擴充。文法中列出的 type 是所有符合規範的工具都會接受的 type，因此像 unknown/some-task 這樣的 branch 依規範本身是無效的。若團隊需要更多 type（例如 experiment/），應在驗證工具中明確列出（例如 commit-check 的 allow_branch_types），並寫入文件，讓團隊成員與自動化工具保持一致。例如，本規範自己的 repository 就在 commit-check 設定中為 Dependabot 建立的 branch 加入了 dependabot/。"},"name":"我可以定義規範列表之外的自訂 branch type 嗎？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"原因有二。第一，Git 通常將 branch 參照存成 .git/refs/heads/ 下的檔案，而 macOS 與 Windows 預設的檔案系統不區分大小寫：Feature/login 與 feature/login 在這些機器上指向同一路徑，在 Linux 上卻是兩個不同的 branch，因此同時允許兩種寫法的 repository 在不同 clone 中的行為可能不一致。第二，只有一種寫法更容易輸入、搜尋與比對：依 release/* 觸發的工具不必再考慮 Release/*。"},"name":"為什麼 branch 名稱必須小寫？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"v1.1.0 的主要新功能是引入了 AI 智能體來源前綴（AI Agent Source Prefixes）（具體原因見下一條常見問題）。同時，版本化網站增加了版本切換器，使用者可以瀏覽 v1.0.0 和 v1.1.0 兩種規範。所有現有的 v1.0.0 branch 名稱仍然完全有效 —— 沒有不相容的變更。"},"name":"v1.1.0 與 v1.0.0 的主要差異是什麼？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"AI 編碼智能體（GitHub Copilot、Cursor、Claude Code、OpenAI Codex 等）越來越多地被用於生成程式碼和建立 Pull Request。每個智能體都使用自己的分支前綴（例如 copilot/、cursor/）。透過在約定式分支規範中標準化這些前綴，我們可以實現：\n- 快速識別 — 審查者和工具可以立即識別 AI 生成的 PR\n- 工具驗證 — 諸如 commit-check 之類的工具可以驗證 AI 智能體分支是否符合規範\n- 註冊標準 — 新的 AI 智能體可以採用已記錄的前綴，而不是自行建立臨時的模式\nai/ 通用前綴適用於沒有專用前綴的 AI 智能體，或者適用於傾向於使用供應商中立識別碼的團隊。這是 v1.1.0 發佈的關鍵新特性 —— 版本間變更的完整摘要請參見上一條常見問題。"},"name":"為什麼要添加 AI 智能體來源前綴（AI Agent Source Prefixes）？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"長期存在的整合或環境 branch（例如 develop、staging、production）通常在專案層級被視為主幹分支，不需要前綴，且應在整個專案中保持一致的命名。依照本規範前文所述的 ABNF 正式文法，預設的 trunk-branch 僅包含標準主幹名稱（例如 main、master、develop）；其他名稱（如 staging、production）則屬於專案自訂的延伸，建議在團隊文件中明確記錄，以便工具與成員正確辨識。"},"name":"如何處理 develop 或 staging 等長期存在的 branch？"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"您可以使用 commit-check 檢查 branch 規範；若您的程式碼託管於 GitHub，則可使用 commit-check-action。"},"name":"有哪些工具可以自動識別團隊成員是否符合此規範？"}]}</script>
 </head>
 
-<body class="page-spec" data-copy-label="Copy" data-copied-label="Copied">
-<a class="skip-link" href="#main">Skip to content</a>
+<body class="page-spec is-landing" data-copy-label="複製" data-copied-label="已複製">
+<a class="skip-link" href="#main">跳至正文</a>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="/zh-hant/" aria-label="Conventional Branch home">
+    <a class="brand" href="/zh-hant/" aria-label="約定式分支首頁">
       <span class="brand__mark"><svg class="branch-mark" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
 </span>
       <span class="brand__name">Conventional Branch</span>
     </a>
-    <nav class="site-nav" aria-label="Primary"><a class="nav-link is-current" href="/zh-hant/#spec" aria-current="page">Specification</a>
-<a class="nav-link" href="/enforce/">Enforce</a>
-<a class="nav-link" href="/about/">About</a>
-<a class="nav-link" href="https://github.com/sponsors/conventional-branch">Sponsor</a>
+    <nav class="site-nav" aria-label="主導覽"><a class="nav-link is-current" href="/zh-hant/#spec" aria-current="page">規範</a>
+<a class="nav-link" href="/enforce/">落實執行</a>
+<a class="nav-link" href="/about/">關於</a>
+<a class="nav-link" href="https://github.com/sponsors/conventional-branch">贊助</a>
 </nav>
     <div class="site-header__tools">
       <details class="menu menu--version">
-        <summary class="menu__button" aria-label="Specification version: v1.1.0"><span class="mono">v1.1.0</span><svg class="icon icon--chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+        <summary class="menu__button" aria-label="規範版本: v1.1.0"><span class="mono">v1.1.0</span><svg class="icon icon--chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
 </summary>
-        <div class="menu__panel"><p class="menu__heading">Versions</p>
+        <div class="menu__panel"><p class="menu__heading">版本</p>
 <ul class="menu__list">
-  <li><a class="menu__link is-current" href="/zh-hant/"><span class="mono">1.1.0</span><span class="menu__meta">Latest</span></a></li>
-  <li><a class="menu__link" href="/zh-hant/v1.0.0/"><span class="mono">1.0.0</span><span class="menu__meta">Archived</span></a></li>
+  <li><a class="menu__link is-current" href="/zh-hant/"><span class="mono">1.1.0</span><span class="menu__meta">最新</span></a></li>
+  <li><a class="menu__link" href="/zh-hant/v1.0.0/"><span class="mono">1.0.0</span><span class="menu__meta">已封存</span></a></li>
 </ul>
 </div>
       </details>
       <details class="menu menu--language">
-        <summary class="menu__button" aria-label="Language: 繁體中文"><svg class="icon icon--globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+        <summary class="menu__button" aria-label="語言: 繁體中文"><svg class="icon icon--globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
 <span>繁體中文</span><svg class="icon icon--chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
 </summary>
-        <div class="menu__panel"><p class="menu__heading">Languages</p>
+        <div class="menu__panel"><p class="menu__heading">語言</p>
 <ul class="menu__list">
   <li><a class="menu__link" href="/" lang="en" hreflang="en">English</a></li>
   <li><a class="menu__link" href="/zh/" lang="zh" hreflang="zh">中文</a></li>
@@ -126,7 +130,7 @@
 </ul>
 </div>
       </details>
-      <a class="icon-button" href="https://github.com/conventional-branch/conventional-branch" aria-label="Conventional Branch on GitHub"><svg class="github" viewBox="0 0 128 128">
+      <a class="icon-button" href="https://github.com/conventional-branch/conventional-branch" aria-label="約定式分支的 GitHub 儲存庫"><svg class="github" viewBox="0 0 128 128">
   <path
     fill-rule="evenodd"
     clip-rule="evenodd"
@@ -136,19 +140,19 @@
 </svg>
 </a>
       <details class="menu menu--nav">
-        <summary class="menu__button menu__button--icon" aria-label="Menu"><svg class="icon icon--menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        <summary class="menu__button menu__button--icon" aria-label="選單"><svg class="icon icon--menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
 </summary>
         <div class="menu__panel menu__panel--nav">
-          <nav class="menu__nav" aria-label="Primary"><a class="nav-link is-current" href="/zh-hant/#spec" aria-current="page">Specification</a>
-<a class="nav-link" href="/enforce/">Enforce</a>
-<a class="nav-link" href="/about/">About</a>
-<a class="nav-link" href="https://github.com/sponsors/conventional-branch">Sponsor</a>
-</nav><p class="menu__heading">Versions</p>
+          <nav class="menu__nav" aria-label="主導覽"><a class="nav-link is-current" href="/zh-hant/#spec" aria-current="page">規範</a>
+<a class="nav-link" href="/enforce/">落實執行</a>
+<a class="nav-link" href="/about/">關於</a>
+<a class="nav-link" href="https://github.com/sponsors/conventional-branch">贊助</a>
+</nav><p class="menu__heading">版本</p>
 <ul class="menu__list">
-  <li><a class="menu__link is-current" href="/zh-hant/"><span class="mono">1.1.0</span><span class="menu__meta">Latest</span></a></li>
-  <li><a class="menu__link" href="/zh-hant/v1.0.0/"><span class="mono">1.0.0</span><span class="menu__meta">Archived</span></a></li>
+  <li><a class="menu__link is-current" href="/zh-hant/"><span class="mono">1.1.0</span><span class="menu__meta">最新</span></a></li>
+  <li><a class="menu__link" href="/zh-hant/v1.0.0/"><span class="mono">1.0.0</span><span class="menu__meta">已封存</span></a></li>
 </ul>
-<p class="menu__heading">Languages</p>
+<p class="menu__heading">語言</p>
 <ul class="menu__list">
   <li><a class="menu__link" href="/" lang="en" hreflang="en">English</a></li>
   <li><a class="menu__link" href="/zh/" lang="zh" hreflang="zh">中文</a></li>
@@ -174,21 +178,37 @@
       <h1 id="hero-title" class="hero__title">約定式分支</h1>
       <p class="hero__lead">一種為 Git branch 增添人機可讀含義的規範</p>
       <div class="hero__actions">
-        <a class="button button--primary" href="#%e6%a6%82%e8%bf%b0">概述</a>
-        <a class="button button--secondary" href="#%e8%a6%8f%e7%af%84">完整規範</a>
-        <a class="button button--secondary" href="https://github.com/conventional-branch/conventional-branch">貢獻</a>
+        <a class="button button--primary" href="#spec">閱讀規範</a>
+        <a class="button button--secondary" href="/enforce/">在你的儲存庫中啟用</a>
       </div>
     </div>
     <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
 </span>
   </div>
 </section>
-<section id="spec" class="spec" aria-label="The specification">
+<section class="adopters" aria-labelledby="adopters-label">
+  <div class="container adopters__inner">
+    <h2 id="adopters-label" class="adopters__label">已用於這些機構的專案</h2>
+    <ul class="adopters__list">
+      <li><a href="https://github.com/gchq/Bailo/blob/main/AGENTS.md">GCHQ</a></li>
+      <li><a href="https://github.com/ORNLSlicer/ORNLSlicer/blob/develop/docs/contributing/conventional-branch.md">Oak Ridge National Laboratory</a></li>
+      <li><a href="https://github.com/ByteDance-Seed/cryofm/blob/main/CONTRIBUTING.md">ByteDance Seed</a></li>
+      <li><a href="https://github.com/bcgov/nr-pies/blob/main/branch.helper.mts">Government of British Columbia</a></li>
+      <li><a href="https://github.com/Enedis-OSS/tic4eebus/blob/main/CONTRIBUTING.md">Enedis</a></li>
+      <li><a href="https://github.com/amagovpt/udata-pt/blob/main/CLAUDE.md">ARTE Portugal</a></li>
+      <li><a href="https://github.com/ansible/metrics-utility/blob/devel/docs/CONTRIBUTING.md">Ansible</a></li>
+      <li><a href="https://github.com/sanity-io/sdk/blob/main/CONTRIBUTING.md">Sanity</a></li>
+      <li class="adopters__all"><a href="/about/#projects-using-conventional-branch">所有採用者<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</a></li>
+    </ul>
+  </div>
+</section>
+<section id="spec" class="spec" aria-label="規範">
   <div class="container doc-grid">
     <aside class="doc-aside">
-      <div class="doc-aside__inner"><nav class="toc" aria-label="On this page">
+      <div class="doc-aside__inner"><nav class="toc" aria-label="本頁內容">
   <details class="toc__details" open>
-    <summary class="aside-heading toc__summary">On this page</summary>
+    <summary class="aside-heading toc__summary">本頁內容</summary>
     <ol class="toc__list">
       <li>
         <a href="#%e6%a6%82%e8%bf%b0"><span>概述</span></a>
@@ -219,17 +239,17 @@
   <script>if (matchMedia('(max-width: 899px)').matches) document.currentScript.previousElementSibling.open = false</script>
 </nav>
         <div class="aside-block aside-block--tools">
-          <p class="aside-heading">For tools</p>
+          <p class="aside-heading">供工具使用</p>
           <ul class="aside-links">
-            <li><a href="/v1.1.0/spec.json"><span class="mono">/v1.1.0/spec.json</span><span>pinned</span></a></li>
-            <li><a href="/spec.json"><span class="mono">/spec.json</span><span>latest</span></a></li>
-            <li><a href="/schema/v1/spec.schema.json"><span class="mono">spec.schema.json</span><span>schema</span></a></li>
-            <li><a href="/llms.txt"><span class="mono">/llms.txt</span><span>for LLMs</span></a></li>
+            <li><a href="/v1.1.0/spec.json"><span class="mono">/v1.1.0/spec.json</span><span>固定版本</span></a></li>
+            <li><a href="/spec.json"><span class="mono">/spec.json</span><span>最新版</span></a></li>
+            <li><a href="/schema/v1/spec.schema.json"><span class="mono">spec.schema.json</span><span>Schema</span></a></li>
+            <li><a href="/llms.txt"><span class="mono">/llms.txt</span><span>供 LLM 使用</span></a></li>
           </ul>
         </div>
         <div class="aside-block aside-block--rule">
           <a class="aside-edit" href="https://github.com/conventional-branch/conventional-branch/blob/main/content/_index.zh-hant.md"><svg class="icon icon--edit" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
-Edit this page on GitHub</a>
+在 GitHub 上編輯此頁</a>
         </div>
       </div>
     </aside>
@@ -550,47 +570,169 @@ Edit this page on GitHub</a>
     </article>
   </div>
 </section>
+<section class="checker" aria-labelledby="checker-label" data-checker>
+  <div class="container">
+    <div class="checker__top">
+      <h2 id="checker-label" class="checker__label"><label for="checker-input">試試分支名稱</label></h2>
+      <div class="checker__examples" role="group" aria-label="範例">
+        <span class="checker__examples-label" aria-hidden="true">範例</span>
+        <button type="button" class="chip" data-example="fix/header-bug">fix/header-bug</button>
+        <button type="button" class="chip" data-example="release/v1.2.0">release/v1.2.0</button>
+        <button type="button" class="chip" data-example="claude/refactor-auth-flow">claude/refactor-auth-flow</button>
+        <button type="button" class="chip" data-example="main">main</button>
+        <button type="button" class="chip" data-example="Feature/Add-Login">Feature/Add-Login</button>
+        <button type="button" class="chip" data-example="feature/new--login">feature/new--login</button>
+      </div>
+    </div>
+
+    <div class="checker__stage" data-stage>
+      <input id="checker-input" class="checker__input" type="text" value="feature/add-login-page" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="checker-status" data-input>
+      <div class="checker__brackets" aria-hidden="true">
+        <span class="bracket" data-bracket="type" style="--len: 7"><span class="bracket__label">類型</span></span>
+        <span class="bracket bracket--sep" data-bracket="sep"></span>
+        <span class="bracket" data-bracket="desc" style="--len: 14"><span class="bracket__label">描述</span></span>
+        <span class="bracket" data-bracket="whole" hidden><span class="bracket__label"></span></span>
+      </div>
+    </div>
+
+    <div class="checker__result">
+      <div class="checker__readings" data-readings>
+        <div class="reading">
+          <span class="reading__label">人讀到的</span>
+          <p class="reading__person" data-person>新功能: <em>“add login page”</em></p>
+        </div>
+        <div class="reading">
+          <span class="reading__label">機器解析出的</span>
+          <pre class="reading__json" data-json>{
+  <span class="tok-k">"type"</span>: <span class="tok-s">"feature"</span>,
+  <span class="tok-k">"category"</span>: <span class="tok-s">"purpose"</span>,
+  <span class="tok-k">"description"</span>: <span class="tok-s">"add-login-page"</span>
+}</pre>
+        </div>
+        <div class="reading">
+          <span class="reading__label">流水線可以</span>
+          <p class="reading__pipeline" data-pipeline>執行完整測試套件；部署預覽環境。</p>
+          <span class="reading__note">常見的對應方式，可依你自己的流水線調整。</span>
+        </div>
+      </div>
+      <div class="checker__error" data-error hidden>
+        <span class="checker__error-icon"><svg class="icon icon--x-circle" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
+</span>
+        <div class="checker__error-body">
+          <p class="checker__message" data-message></p>
+          <button type="button" class="checker__fix" data-fix hidden>試試 <span class="mono" data-fix-name></span><svg class="icon icon--arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</button>
+        </div>
+      </div>
+      <div class="checker__empty" data-empty hidden>
+        <p>輸入一個分支名稱，例如 <span class="mono">feature/add-login-page</span></p>
+      </div>
+    </div>
+
+    <div class="checker__foot">
+      <p id="checker-status" class="checker__status" data-status>
+        <span class="checker__status-icon checker__status-icon--ok"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
+</span>
+        <span class="checker__status-icon checker__status-icon--bad"><svg class="icon icon--x-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
+</span>
+        <span data-status-text>符合約定式分支 1.1.0</span>
+      </p>
+      <p class="checker__note">在你的瀏覽器中依 <a href="/spec.json">spec.json</a> 發布的正規表示式檢查，與所有落實設定使用的是同一個。</p>
+      <span class="visually-hidden" role="status" aria-live="polite" data-announce></span>
+    </div>
+  </div>
+  <script type="application/json" data-checker-data>{"labels":{"missing":"缺少 type/","trunk":"主幹分支"},"messages":{"chars":"只允許 a–z、0–9、連字號和點。","doubleDot":"不允許連續的點。","doubleHyphen":"不允許連續的連字號。","empty":"描述是空的，請寫明這項工作做什麼。","grammar":"不符合語法。","hyphenDot":"連字號不能與點相鄰。","leading":"描述不能以連字號或點開頭。","missingType":"缺少類型。分支名稱的格式是 \u003ctype\u003e/\u003cdescription\u003e。","slash":"只能有一個斜線，位於類型和描述之間。","space":"不允許空格，請用連字號連接單字。","trailing":"描述不能以連字號或點結尾。","underscore":"不允許底線，單字之間請用連字號。","unknownType":"「{type}/」不是約定式分支的類型之一。","uppercase":"不允許大寫字母，分支名稱一律小寫。"},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"不符合約定式分支 1.1.0","ok":"符合約定式分支 1.1.0","waiting":"等待輸入分支名稱"},"trunk":["main","master","develop"],"trunkReading":{"human":"不需要前綴","person":"主幹分支","pipeline":"作為整合目標，其他分支都合併到它。"},"types":[{"aliases":["feat"],"category":"purpose","person":"新功能","pipeline":"執行完整測試套件；部署預覽環境。","type":"feature"},{"aliases":["fix"],"category":"purpose","person":"錯誤修正","pipeline":"執行迴歸測試。","type":"bugfix"},{"aliases":[],"category":"purpose","person":"緊急修正","pipeline":"合併前要求安全掃描或額外核准。","type":"hotfix"},{"aliases":[],"category":"purpose","person":"發布準備","pipeline":"觸發候選版本流水線；部署到預備環境。","type":"release"},{"aliases":[],"category":"purpose","person":"雜項工作","pipeline":"略過預覽部署。","type":"chore"},{"aliases":[],"category":"ai-source","person":"由 AI Agent 完成的工作","pipeline":"執行更嚴格的安全、授權與 lint 檢查；要求人工核准。","type":"ai"},{"aliases":[],"category":"ai-source","person":"由 Claude Code 完成的工作","pipeline":"執行更嚴格的安全、授權與 lint 檢查；要求人工核准。","type":"claude"},{"aliases":[],"category":"ai-source","person":"由 OpenAI Codex 完成的工作","pipeline":"執行更嚴格的安全、授權與 lint 檢查；要求人工核准。","type":"codex"},{"aliases":[],"category":"ai-source","person":"由 GitHub Copilot 完成的工作","pipeline":"執行更嚴格的安全、授權與 lint 檢查；要求人工核准。","type":"copilot"},{"aliases":[],"category":"ai-source","person":"由 Cursor 完成的工作","pipeline":"執行更嚴格的安全、授權與 lint 檢查；要求人工核准。","type":"cursor"}]}</script>
+</section>
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="why-title" class="section__title">為什麼需要它</h2>
+      <p class="section__lead">大多數團隊已經有分支命名習慣，但它只存在某個人的腦中，靠程式碼審查時人工把關。約定式分支把它寫得夠精確，人可以照著做，工具也可以檢查。</p>
+    </div>
+    <ul class="principles">
+      <li class="principle">
+        <h3 class="principle__title">版本穩定</h3>
+        <p class="principle__body">每個版本在發布當天即凍結。固定使用 <code>/v1.1.0/spec.json</code>，在你主動升級之前，工具接受的內容都不會改變。</p>
+      </li>
+      <li class="principle">
+        <h3 class="principle__title">範例經過測試</h3>
+        <p class="principle__body">每個拉取請求都會執行一致性測試套件。全部 11 種語言中的範例、徽章、llms.txt 以及每一段可複製的設定都會對照 spec.json 測試，因此都不會走樣。</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="section section--paper2" id="adopt" aria-labelledby="adopt-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="adopt-title" class="section__title">三步採用</h2>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step__num" aria-hidden="true">1</span>
+        <h3 class="step__title">寫下來</h3>
+        <p class="step__body">把這項約定寫進貢獻指南，並寫進 AGENTS.md 或 CLAUDE.md，讓程式碼 Agent 也遵循它。</p>
+        <a class="link-arrow" href="/enforce/#a-snippet-for-agentsmd-or-claudemd">複製 AGENTS.md 片段<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</a>
+      </li>
+      <li class="step">
+        <span class="step__num" aria-hidden="true">2</span>
+        <h3 class="step__title">強制執行</h3>
+        <p class="step__body">複製適用於 GitHub、GitLab、Bitbucket 或 Git hook 的現成設定。</p>
+        <a class="link-arrow" href="/enforce/">查看設定<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</a>
+      </li>
+      <li class="step">
+        <span class="step__num" aria-hidden="true">3</span>
+        <h3 class="step__title">展示出來</h3>
+        <p class="step__body">把徽章加到 README，讓貢獻者在建立分支前就知道規則。</p>
+        <img class="step__badge" src="/badge.svg" width="180" height="20" alt="Conventional Branch 1.1.0">
+        <a class="link-arrow" href="/about/#how-to-adopt">複製徽章 Markdown<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</a>
+      </li>
+    </ol>
+  </div>
+</section>
 
 </main><footer class="site-footer">
   <div class="container">
     <div class="site-footer__top">
       <div class="site-footer__brand">
-        <a class="brand brand--footer" href="/zh-hant/" aria-label="Conventional Branch home">
+        <a class="brand brand--footer" href="/zh-hant/" aria-label="約定式分支首頁">
           <span class="brand__mark"><svg class="branch-mark" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
 </span>
           <span class="brand__name">Conventional Branch</span>
         </a>
       </div>
-      <nav class="site-footer__nav" aria-label="Footer">
+      <nav class="site-footer__nav" aria-label="頁尾">
         <div class="footer-col">
-          <p class="footer-col__title">Specification</p>
-          <a href="/zh-hant/">1.1.0 — current</a>
-          <a href="/zh-hant/v1.0.0/">1.0.0 — archived</a>
+          <p class="footer-col__title">規範</p>
+          <a href="/zh-hant/">1.1.0（目前）</a>
+          <a href="/zh-hant/v1.0.0/">1.0.0（已封存）</a>
           <a href="/spec.json">spec.json</a>
           <a href="/schema/v1/spec.schema.json">JSON Schema</a>
           <a href="/llms.txt">llms.txt</a>
         </div>
         <div class="footer-col">
-          <p class="footer-col__title">Adopt</p>
-          <a href="/enforce/">Enforce</a>
-          <a href="/about/#tooling-for-conventional-branch">Tooling</a>
-          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/skills/conventional-branch/SKILL.md">Agent skill</a>
-          <a href="/about/#how-to-adopt">Badge</a>
-          <a href="/about/#projects-using-conventional-branch">Adopters</a>
+          <p class="footer-col__title">採用</p>
+          <a href="/enforce/">落實執行</a>
+          <a href="/about/#tooling-for-conventional-branch">工具</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/skills/conventional-branch/SKILL.md">Agent 技能</a>
+          <a href="/about/#how-to-adopt">徽章</a>
+          <a href="/about/#projects-using-conventional-branch">採用者</a>
         </div>
         <div class="footer-col">
-          <p class="footer-col__title">Project</p>
+          <p class="footer-col__title">專案</p>
           <a href="https://github.com/conventional-branch/conventional-branch">GitHub</a>
-          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CONTRIBUTING.md">Contributing</a>
-          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CHANGELOG.md">Changelog</a>
-          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CONTRIBUTING.md#registering-a-new-ai-agent-prefix">Register an agent prefix</a>
-          <a href="https://github.com/sponsors/conventional-branch">Sponsor</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CONTRIBUTING.md">參與貢獻</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CHANGELOG.md">更新日誌</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CONTRIBUTING.md#registering-a-new-ai-agent-prefix">註冊 AI Agent 前綴</a>
+          <a href="https://github.com/sponsors/conventional-branch">贊助</a>
         </div>
       </nav>
     </div>
     <div class="site-footer__bottom">
-      <p>Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Derived from <a href="https://www.conventionalcommits.org">Conventional Commits</a> · Created &amp; maintained by <a href="https://shenxianpeng.dev">Xianpeng Shen</a></p>
-      <a class="site-footer__github" href="https://github.com/conventional-branch/conventional-branch" aria-label="Conventional Branch on GitHub"><svg class="github" viewBox="0 0 128 128">
+      <p>授權條款 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 源自 <a href="https://www.conventionalcommits.org">Conventional Commits</a> · 建立與維護： <a href="https://shenxianpeng.dev">Xianpeng Shen</a></p>
+      <a class="site-footer__github" href="https://github.com/conventional-branch/conventional-branch" aria-label="約定式分支的 GitHub 儲存庫"><svg class="github" viewBox="0 0 128 128">
   <path
     fill-rule="evenodd"
     clip-rule="evenodd"

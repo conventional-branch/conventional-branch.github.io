@@ -57,7 +57,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Convención de nombres de ramas Git — Conventional Branch">
   <meta name="twitter:description" content="Una especificación para nombrar ramas de Git: prefijos feature/, bugfix/, hotfix/, release/ y chore/, una gramática formal y cómo aplicarla en GitHub y GitLab.">
-  <meta name="twitter:image" content="https://conventionalbranch.org/img/git-flow-welcome.png">
+  <meta name="twitter:image" content="https://conventionalbranch.org/img/og.png">
+  <meta name="twitter:image:alt" content="Conventional Branch: feature/add-login-page, a type and a description">
 
   
   <meta property="og:title" content="Convención de nombres de ramas Git — Conventional Branch"/>
@@ -65,7 +66,10 @@
   <meta property="og:url" content="https://conventionalbranch.org/es/"/>
   <meta property="og:description" content="Una especificación para nombrar ramas de Git: prefijos feature/, bugfix/, hotfix/, release/ y chore/, una gramática formal y cómo aplicarla en GitHub y GitLab."/>
   <meta property="og:site_name" content="Conventional Branch"/>
-  <meta property="og:image" content="https://conventionalbranch.org/img/git-flow-welcome.png"/>
+  <meta property="og:image" content="https://conventionalbranch.org/img/og.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Conventional Branch: feature/add-login-page, a type and a description"/>
   
   <meta property="og:locale" content="es_ES"/>
   <meta property="og:locale:alternate" content="de_DE"/>
@@ -81,36 +85,36 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Un nombre de rama es la etiqueta que Git da a una línea de desarrollo, como main o feature/add-login-page; Git lo guarda como una referencia (ref) en refs/heads/. Git acepta una gran variedad de nombres, así que un nombre de rama, por sí solo, no dice nada fiable sobre el trabajo que contiene. Conventional Branch le da una estructura, \u003ctipo\u003e/\u003cdescripción\u003e: un tipo que indica para qué es el trabajo, seguido de una descripción breve, en minúsculas, con las palabras separadas por guiones. Por ejemplo:\n- feature/add-login-page\n- bugfix/fix-header-bug\n- release/v1.2.0\nLas ramas troncales (main, master, develop) no llevan prefijo."},"name":"¿Qué es un nombre de rama?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Empiécela con feature/, o con el alias corto feat/, y describa la funcionalidad después de la barra. Si el trabajo tiene un ticket en su herramienta de gestión de proyectos, incluya su número. Por ejemplo:\n- feature/add-login-page\n- feat/add-login-page\n- feature/issue-123-new-login"},"name":"¿Cómo debo nombrar una rama de feature?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Una rama chore/ es para tareas no relacionadas con código, como actualizar dependencias o documentación. Los tipos de rama son, a propósito, menos que los tipos de Conventional Commits (véase más abajo), así que este tipo de mantenimiento va en chore/. Por ejemplo:\n- chore/update-dependencies\n- chore/upgrade-node-v20.11\n- chore/update-generated-files\nAlgunos bots de dependencias, como Renovate, también pueden configurarse para usar este prefijo; consulte Bots y automatización."},"name":"¿Qué es una rama de chore?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Use release/ seguido de lo que prepara la rama, normalmente el número de versión. Se permiten puntos, pero no al inicio ni al final de la descripción, ni junto a un guion:\n- release/v1.2.0 — válido\n- release/v1.2.0. — inválido: punto al final\n- release/v1.-2.0 — inválido: guion junto a un punto\nUn prefijo coherente también permite que un pipeline actúe sobre release/*, por ejemplo para desplegar automáticamente desde las ramas de release."},"name":"¿Cómo debo nombrar una rama de release?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Use hotfix/ para una corrección urgente y bugfix/ (o fix/) para una que no lo sea. Describa lo que se corrige e incluya el número de ticket, si lo hay. Por ejemplo:\n- hotfix/security-patch\n- hotfix/issue-123-security-patch\n- bugfix/fix-header-bug, para una corrección que no es urgente"},"name":"¿Cómo debo nombrar una rama de hotfix?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Conventional Branch está inspirado en Conventional Commits y sigue una filosofía similar: aportar estructura legible por humanos y máquinas a los metadatos de Git. Mientras que Conventional Commits estandariza los mensajes de commit, Conventional Branch estandariza los nombres de ramas. Ambas especificaciones se complementan de forma natural."},"name":"¿Cómo se relaciona Conventional Branch con Conventional Commits?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"No. Prefijos como feature/, hotfix/ y release/ se popularizaron hacia 2010 con la herramienta git-flow y son los valores predeterminados de herramientas como el modelo de ramas de Bitbucket. Conventional Branch se basa en esa práctica en lugar de sustituirla. Lo que aporta es una definición precisa que personas y herramientas pueden compartir: un conjunto fijo de tipos, una gramática formal, una regex de validación publicada en spec.json y casos de conformidad, para que todos los validadores acepten exactamente los mismos nombres."},"name":"¿Conventional Branch inventó estos prefijos?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Las ramas son diferentes de los commits: son temporales y se usan principalmente hasta que se fusionan. Introducir demasiados tipos para las ramas sería innecesario y dificultaría su gestión y memorización."},"name":"¿Por qué los tipos de ramas no son tan detallados como los Conventional Commits (p. ej., build, ci, docs, style, refactor)?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Sí, como una extensión del equipo. Los tipos de la gramática son los que acepta cualquier herramienta conforme, así que una rama como unknown/some-task es inválida según la propia especificación. Un equipo que necesite más tipos (por ejemplo, experiment/) debe declararlos explícitamente en su validador (por ejemplo, en allow_branch_types de commit-check) y documentarlos, para que los miembros del equipo y las herramientas automatizadas estén de acuerdo. El propio repositorio de la especificación, por ejemplo, añade dependabot/ a su configuración de commit-check para las ramas que abre Dependabot."},"name":"¿Puedo definir mis propios tipos de ramas más allá de los listados?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Por dos razones. Primero, Git suele guardar las referencias de las ramas como archivos en .git/refs/heads/, y los sistemas de archivos predeterminados de macOS y Windows no distinguen mayúsculas de minúsculas: Feature/login y feature/login apuntan allí a la misma ruta, mientras que en Linux son dos ramas distintas. Por eso, un repositorio que permita ambas puede comportarse de forma distinta según el clon. Segundo, una sola grafía es más fácil de escribir, buscar y filtrar: una herramienta que se activa con release/* no tiene que prever también Release/*."},"name":"¿Por qué los nombres de rama deben ir en minúsculas?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"v1.1.0 añade Prefijos de fuente de agente de IA como la nueva característica principal (consulte la siguiente entrada de preguntas frecuentes para saber por qué se introdujeron). También incluye un sitio web versionado con un conmutador de versiones para que los usuarios puedan navegar tanto por la especificación v1.0.0 como por la v1.1.0. Todos los nombres de ramas v1.0.0 existentes siguen siendo totalmente válidos — sin cambios que rompan la compatibilidad."},"name":"¿Cuáles son las principales diferencias entre v1.1.0 y v1.0.0?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Los agentes de codificación de IA (GitHub Copilot, Cursor, Claude Code, OpenAI Codex, etc.) se utilizan cada vez más para generar código y crear pull requests. Cada agente usa su propio prefijo de rama (p. ej., copilot/, cursor/). Al estandarizar estos prefijos en la especificación Conventional Branch, permitimos:\n- Identificación rápida — los revisores y las herramientas pueden reconocer inmediatamente los PRs generados por IA\n- Validación de herramientas — herramientas como commit-check pueden validar las ramas de agentes de IA según la especificación\n- Un estándar de registro — los nuevos agentes de IA pueden adoptar un prefijo documentado en lugar de inventar patrones ad-hoc\nEl prefijo genérico ai/ está disponible para cualquier agente de IA que no tenga un prefijo dedicado, o para equipos que prefieran un identificador neutro respecto al proveedor. Esta es la nueva característica clave lanzada en v1.1.0 — para un resumen completo de los cambios entre versiones, consulte la entrada de preguntas frecuentes anterior."},"name":"¿Por qué añadir prefijos de fuente de agente de IA?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Dentro de la gramática anterior, las ramas de tronco válidas son únicamente las definidas allí (por ejemplo, main/master/develop) y no requieren prefijo. Algunos equipos además utilizan ramas de integración o de entorno de larga duración (como staging o production); estas son una convención opcional de cada equipo y pueden no estar cubiertas por la gramática básica ni ser reconocidas por todas las herramientas, por lo que deben documentarse y configurarse explícitamente si se desea que las validen."},"name":"¿Cómo debo manejar ramas de larga duración como develop o staging?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Puede usar commit-check para verificar la especificación de ramas o commit-check-action si su código está alojado en GitHub."},"name":"¿Qué herramientas se pueden usar para identificar automáticamente si un miembro del equipo no cumple con esta especificación?"}]}</script>
 </head>
 
-<body class="page-spec" data-copy-label="Copy" data-copied-label="Copied">
-<a class="skip-link" href="#main">Skip to content</a>
+<body class="page-spec is-landing" data-copy-label="Copiar" data-copied-label="Copiado">
+<a class="skip-link" href="#main">Ir al contenido</a>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="/es/" aria-label="Conventional Branch home">
+    <a class="brand" href="/es/" aria-label="Inicio de Conventional Branch">
       <span class="brand__mark"><svg class="branch-mark" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
 </span>
       <span class="brand__name">Conventional Branch</span>
     </a>
-    <nav class="site-nav" aria-label="Primary"><a class="nav-link is-current" href="/es/#spec" aria-current="page">Specification</a>
-<a class="nav-link" href="/enforce/">Enforce</a>
-<a class="nav-link" href="/about/">About</a>
-<a class="nav-link" href="https://github.com/sponsors/conventional-branch">Sponsor</a>
+    <nav class="site-nav" aria-label="Principal"><a class="nav-link is-current" href="/es/#spec" aria-current="page">Especificación</a>
+<a class="nav-link" href="/enforce/">Aplicar</a>
+<a class="nav-link" href="/about/">Acerca de</a>
+<a class="nav-link" href="https://github.com/sponsors/conventional-branch">Patrocinar</a>
 </nav>
     <div class="site-header__tools">
       <details class="menu menu--version">
-        <summary class="menu__button" aria-label="Specification version: v1.1.0"><span class="mono">v1.1.0</span><svg class="icon icon--chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+        <summary class="menu__button" aria-label="Versión de la especificación: v1.1.0"><span class="mono">v1.1.0</span><svg class="icon icon--chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
 </summary>
-        <div class="menu__panel"><p class="menu__heading">Versions</p>
+        <div class="menu__panel"><p class="menu__heading">Versiones</p>
 <ul class="menu__list">
-  <li><a class="menu__link is-current" href="/es/"><span class="mono">1.1.0</span><span class="menu__meta">Latest</span></a></li>
-  <li><a class="menu__link" href="/es/v1.0.0/"><span class="mono">1.0.0</span><span class="menu__meta">Archived</span></a></li>
+  <li><a class="menu__link is-current" href="/es/"><span class="mono">1.1.0</span><span class="menu__meta">Actual</span></a></li>
+  <li><a class="menu__link" href="/es/v1.0.0/"><span class="mono">1.0.0</span><span class="menu__meta">Archivada</span></a></li>
 </ul>
 </div>
       </details>
       <details class="menu menu--language">
-        <summary class="menu__button" aria-label="Language: Español"><svg class="icon icon--globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+        <summary class="menu__button" aria-label="Idioma: Español"><svg class="icon icon--globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
 <span>Español</span><svg class="icon icon--chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
 </summary>
-        <div class="menu__panel"><p class="menu__heading">Languages</p>
+        <div class="menu__panel"><p class="menu__heading">Idiomas</p>
 <ul class="menu__list">
   <li><a class="menu__link" href="/" lang="en" hreflang="en">English</a></li>
   <li><a class="menu__link" href="/zh/" lang="zh" hreflang="zh">中文</a></li>
@@ -126,7 +130,7 @@
 </ul>
 </div>
       </details>
-      <a class="icon-button" href="https://github.com/conventional-branch/conventional-branch" aria-label="Conventional Branch on GitHub"><svg class="github" viewBox="0 0 128 128">
+      <a class="icon-button" href="https://github.com/conventional-branch/conventional-branch" aria-label="Conventional Branch en GitHub"><svg class="github" viewBox="0 0 128 128">
   <path
     fill-rule="evenodd"
     clip-rule="evenodd"
@@ -136,19 +140,19 @@
 </svg>
 </a>
       <details class="menu menu--nav">
-        <summary class="menu__button menu__button--icon" aria-label="Menu"><svg class="icon icon--menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        <summary class="menu__button menu__button--icon" aria-label="Menú"><svg class="icon icon--menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
 </summary>
         <div class="menu__panel menu__panel--nav">
-          <nav class="menu__nav" aria-label="Primary"><a class="nav-link is-current" href="/es/#spec" aria-current="page">Specification</a>
-<a class="nav-link" href="/enforce/">Enforce</a>
-<a class="nav-link" href="/about/">About</a>
-<a class="nav-link" href="https://github.com/sponsors/conventional-branch">Sponsor</a>
-</nav><p class="menu__heading">Versions</p>
+          <nav class="menu__nav" aria-label="Principal"><a class="nav-link is-current" href="/es/#spec" aria-current="page">Especificación</a>
+<a class="nav-link" href="/enforce/">Aplicar</a>
+<a class="nav-link" href="/about/">Acerca de</a>
+<a class="nav-link" href="https://github.com/sponsors/conventional-branch">Patrocinar</a>
+</nav><p class="menu__heading">Versiones</p>
 <ul class="menu__list">
-  <li><a class="menu__link is-current" href="/es/"><span class="mono">1.1.0</span><span class="menu__meta">Latest</span></a></li>
-  <li><a class="menu__link" href="/es/v1.0.0/"><span class="mono">1.0.0</span><span class="menu__meta">Archived</span></a></li>
+  <li><a class="menu__link is-current" href="/es/"><span class="mono">1.1.0</span><span class="menu__meta">Actual</span></a></li>
+  <li><a class="menu__link" href="/es/v1.0.0/"><span class="mono">1.0.0</span><span class="menu__meta">Archivada</span></a></li>
 </ul>
-<p class="menu__heading">Languages</p>
+<p class="menu__heading">Idiomas</p>
 <ul class="menu__list">
   <li><a class="menu__link" href="/" lang="en" hreflang="en">English</a></li>
   <li><a class="menu__link" href="/zh/" lang="zh" hreflang="zh">中文</a></li>
@@ -174,21 +178,37 @@
       <h1 id="hero-title" class="hero__title">Conventional Branch</h1>
       <p class="hero__lead">Una especificación para añadir significado legible por humanos y máquinas a las ramas</p>
       <div class="hero__actions">
-        <a class="button button--primary" href="#resumen">Resumen</a>
-        <a class="button button--secondary" href="#especificaci%c3%b3n">Especificación completa</a>
-        <a class="button button--secondary" href="https://github.com/conventional-branch/conventional-branch">Contribuir</a>
+        <a class="button button--primary" href="#spec">Leer la especificación</a>
+        <a class="button button--secondary" href="/enforce/">Aplícalo en tu repositorio</a>
       </div>
     </div>
     <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
 </span>
   </div>
 </section>
-<section id="spec" class="spec" aria-label="The specification">
+<section class="adopters" aria-labelledby="adopters-label">
+  <div class="container adopters__inner">
+    <h2 id="adopters-label" class="adopters__label">Se usa en proyectos de</h2>
+    <ul class="adopters__list">
+      <li><a href="https://github.com/gchq/Bailo/blob/main/AGENTS.md">GCHQ</a></li>
+      <li><a href="https://github.com/ORNLSlicer/ORNLSlicer/blob/develop/docs/contributing/conventional-branch.md">Oak Ridge National Laboratory</a></li>
+      <li><a href="https://github.com/ByteDance-Seed/cryofm/blob/main/CONTRIBUTING.md">ByteDance Seed</a></li>
+      <li><a href="https://github.com/bcgov/nr-pies/blob/main/branch.helper.mts">Government of British Columbia</a></li>
+      <li><a href="https://github.com/Enedis-OSS/tic4eebus/blob/main/CONTRIBUTING.md">Enedis</a></li>
+      <li><a href="https://github.com/amagovpt/udata-pt/blob/main/CLAUDE.md">ARTE Portugal</a></li>
+      <li><a href="https://github.com/ansible/metrics-utility/blob/devel/docs/CONTRIBUTING.md">Ansible</a></li>
+      <li><a href="https://github.com/sanity-io/sdk/blob/main/CONTRIBUTING.md">Sanity</a></li>
+      <li class="adopters__all"><a href="/about/#projects-using-conventional-branch">Todos los que lo usan<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</a></li>
+    </ul>
+  </div>
+</section>
+<section id="spec" class="spec" aria-label="La especificación">
   <div class="container doc-grid">
     <aside class="doc-aside">
-      <div class="doc-aside__inner"><nav class="toc" aria-label="On this page">
+      <div class="doc-aside__inner"><nav class="toc" aria-label="En esta página">
   <details class="toc__details" open>
-    <summary class="aside-heading toc__summary">On this page</summary>
+    <summary class="aside-heading toc__summary">En esta página</summary>
     <ol class="toc__list">
       <li>
         <a href="#resumen"><span>Resumen</span></a>
@@ -219,17 +239,17 @@
   <script>if (matchMedia('(max-width: 899px)').matches) document.currentScript.previousElementSibling.open = false</script>
 </nav>
         <div class="aside-block aside-block--tools">
-          <p class="aside-heading">For tools</p>
+          <p class="aside-heading">Para herramientas</p>
           <ul class="aside-links">
-            <li><a href="/v1.1.0/spec.json"><span class="mono">/v1.1.0/spec.json</span><span>pinned</span></a></li>
-            <li><a href="/spec.json"><span class="mono">/spec.json</span><span>latest</span></a></li>
-            <li><a href="/schema/v1/spec.schema.json"><span class="mono">spec.schema.json</span><span>schema</span></a></li>
-            <li><a href="/llms.txt"><span class="mono">/llms.txt</span><span>for LLMs</span></a></li>
+            <li><a href="/v1.1.0/spec.json"><span class="mono">/v1.1.0/spec.json</span><span>fijada</span></a></li>
+            <li><a href="/spec.json"><span class="mono">/spec.json</span><span>actual</span></a></li>
+            <li><a href="/schema/v1/spec.schema.json"><span class="mono">spec.schema.json</span><span>esquema</span></a></li>
+            <li><a href="/llms.txt"><span class="mono">/llms.txt</span><span>para LLM</span></a></li>
           </ul>
         </div>
         <div class="aside-block aside-block--rule">
           <a class="aside-edit" href="https://github.com/conventional-branch/conventional-branch/blob/main/content/_index.es.md"><svg class="icon icon--edit" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
-Edit this page on GitHub</a>
+Editar esta página en GitHub</a>
         </div>
       </div>
     </aside>
@@ -550,47 +570,169 @@ Edit this page on GitHub</a>
     </article>
   </div>
 </section>
+<section class="checker" aria-labelledby="checker-label" data-checker>
+  <div class="container">
+    <div class="checker__top">
+      <h2 id="checker-label" class="checker__label"><label for="checker-input">Prueba un nombre de rama</label></h2>
+      <div class="checker__examples" role="group" aria-label="Ejemplos">
+        <span class="checker__examples-label" aria-hidden="true">Ejemplos</span>
+        <button type="button" class="chip" data-example="fix/header-bug">fix/header-bug</button>
+        <button type="button" class="chip" data-example="release/v1.2.0">release/v1.2.0</button>
+        <button type="button" class="chip" data-example="claude/refactor-auth-flow">claude/refactor-auth-flow</button>
+        <button type="button" class="chip" data-example="main">main</button>
+        <button type="button" class="chip" data-example="Feature/Add-Login">Feature/Add-Login</button>
+        <button type="button" class="chip" data-example="feature/new--login">feature/new--login</button>
+      </div>
+    </div>
+
+    <div class="checker__stage" data-stage>
+      <input id="checker-input" class="checker__input" type="text" value="feature/add-login-page" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="checker-status" data-input>
+      <div class="checker__brackets" aria-hidden="true">
+        <span class="bracket" data-bracket="type" style="--len: 7"><span class="bracket__label">tipo</span></span>
+        <span class="bracket bracket--sep" data-bracket="sep"></span>
+        <span class="bracket" data-bracket="desc" style="--len: 14"><span class="bracket__label">descripción</span></span>
+        <span class="bracket" data-bracket="whole" hidden><span class="bracket__label"></span></span>
+      </div>
+    </div>
+
+    <div class="checker__result">
+      <div class="checker__readings" data-readings>
+        <div class="reading">
+          <span class="reading__label">Una persona lee</span>
+          <p class="reading__person" data-person>Una nueva funcionalidad: <em>“add login page”</em></p>
+        </div>
+        <div class="reading">
+          <span class="reading__label">Una máquina interpreta</span>
+          <pre class="reading__json" data-json>{
+  <span class="tok-k">"type"</span>: <span class="tok-s">"feature"</span>,
+  <span class="tok-k">"category"</span>: <span class="tok-s">"purpose"</span>,
+  <span class="tok-k">"description"</span>: <span class="tok-s">"add-login-page"</span>
+}</pre>
+        </div>
+        <div class="reading">
+          <span class="reading__label">Un pipeline puede</span>
+          <p class="reading__pipeline" data-pipeline>Ejecutar toda la batería de pruebas; desplegar un entorno de vista previa.</p>
+          <span class="reading__note">Una correspondencia habitual: adáptala a tu propio pipeline.</span>
+        </div>
+      </div>
+      <div class="checker__error" data-error hidden>
+        <span class="checker__error-icon"><svg class="icon icon--x-circle" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
+</span>
+        <div class="checker__error-body">
+          <p class="checker__message" data-message></p>
+          <button type="button" class="checker__fix" data-fix hidden>Prueba <span class="mono" data-fix-name></span><svg class="icon icon--arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</button>
+        </div>
+      </div>
+      <div class="checker__empty" data-empty hidden>
+        <p>Escribe un nombre de rama, por ejemplo <span class="mono">feature/add-login-page</span></p>
+      </div>
+    </div>
+
+    <div class="checker__foot">
+      <p id="checker-status" class="checker__status" data-status>
+        <span class="checker__status-icon checker__status-icon--ok"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
+</span>
+        <span class="checker__status-icon checker__status-icon--bad"><svg class="icon icon--x-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
+</span>
+        <span data-status-text>Cumple con Conventional Branch 1.1.0</span>
+      </p>
+      <p class="checker__note">Comprobado en tu navegador con la expresión regular publicada en <a href="/spec.json">spec.json</a>, la misma que usan todas las configuraciones para aplicarla.</p>
+      <span class="visually-hidden" role="status" aria-live="polite" data-announce></span>
+    </div>
+  </div>
+  <script type="application/json" data-checker-data>{"labels":{"missing":"falta type/","trunk":"rama troncal"},"messages":{"chars":"Solo se permiten a–z, 0–9, guiones y puntos.","doubleDot":"No se permiten puntos consecutivos.","doubleHyphen":"No se permiten guiones consecutivos.","empty":"La descripción está vacía: di qué hace el trabajo.","grammar":"No coincide con la gramática.","hyphenDot":"Un guion no puede ir junto a un punto.","leading":"La descripción no puede empezar con un guion ni con un punto.","missingType":"Falta el tipo. Los nombres tienen la forma \u003ctype\u003e/\u003cdescription\u003e.","slash":"Usa una sola barra, entre el tipo y la descripción.","space":"No se permiten espacios: une las palabras con guiones.","trailing":"La descripción no puede terminar con un guion ni con un punto.","underscore":"No se permiten guiones bajos: usa guiones entre palabras.","unknownType":"«{type}/» no es uno de los tipos de Conventional Branch.","uppercase":"No se permiten mayúsculas: los nombres de rama van en minúsculas."},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"No cumple con Conventional Branch 1.1.0","ok":"Cumple con Conventional Branch 1.1.0","waiting":"Esperando un nombre de rama"},"trunk":["main","master","develop"],"trunkReading":{"human":"no necesita prefijo","person":"La rama troncal","pipeline":"Trátala como el destino de integración en el que se fusionan todas las demás ramas."},"types":[{"aliases":["feat"],"category":"purpose","person":"Una nueva funcionalidad","pipeline":"Ejecutar toda la batería de pruebas; desplegar un entorno de vista previa.","type":"feature"},{"aliases":["fix"],"category":"purpose","person":"Una corrección de error","pipeline":"Ejecutar las pruebas de regresión.","type":"bugfix"},{"aliases":[],"category":"purpose","person":"Una corrección urgente","pipeline":"Exigir un análisis de seguridad o una aprobación adicional antes de fusionar.","type":"hotfix"},{"aliases":[],"category":"purpose","person":"Preparación de una versión","pipeline":"Lanzar el pipeline de release candidate; desplegar en staging.","type":"release"},{"aliases":[],"category":"purpose","person":"Una tarea de mantenimiento","pipeline":"Omitir el despliegue de vista previa.","type":"chore"},{"aliases":[],"category":"ai-source","person":"Trabajo de un agente de IA","pipeline":"Ejecutar comprobaciones más estrictas de seguridad, licencias y lint; exigir la aprobación de una persona.","type":"ai"},{"aliases":[],"category":"ai-source","person":"Trabajo de Claude Code","pipeline":"Ejecutar comprobaciones más estrictas de seguridad, licencias y lint; exigir la aprobación de una persona.","type":"claude"},{"aliases":[],"category":"ai-source","person":"Trabajo de OpenAI Codex","pipeline":"Ejecutar comprobaciones más estrictas de seguridad, licencias y lint; exigir la aprobación de una persona.","type":"codex"},{"aliases":[],"category":"ai-source","person":"Trabajo de GitHub Copilot","pipeline":"Ejecutar comprobaciones más estrictas de seguridad, licencias y lint; exigir la aprobación de una persona.","type":"copilot"},{"aliases":[],"category":"ai-source","person":"Trabajo de Cursor","pipeline":"Ejecutar comprobaciones más estrictas de seguridad, licencias y lint; exigir la aprobación de una persona.","type":"cursor"}]}</script>
+</section>
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="why-title" class="section__title">Por qué existe</h2>
+      <p class="section__lead">La mayoría de los equipos ya tiene una costumbre para nombrar ramas, pero vive en la cabeza de alguien y se aplica a mano en la revisión de código. Conventional Branch la pone por escrito con la precisión suficiente para que las personas la sigan y las herramientas la comprueben.</p>
+    </div>
+    <ul class="principles">
+      <li class="principle">
+        <h3 class="principle__title">Versiones estables</h3>
+        <p class="principle__body">Cada versión queda congelada el día en que se publica. Fija <code>/v1.1.0/spec.json</code> y nada de lo que aceptan tus herramientas cambiará hasta que decidas actualizar.</p>
+      </li>
+      <li class="principle">
+        <h3 class="principle__title">Ejemplos probados</h3>
+        <p class="principle__body">En cada pull request se ejecuta una batería de pruebas de conformidad. Los ejemplos en los 11 idiomas, la insignia, llms.txt y cada configuración para copiar se prueban contra spec.json, así que ninguno puede desviarse.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="section section--paper2" id="adopt" aria-labelledby="adopt-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="adopt-title" class="section__title">Adóptalo en tres pasos</h2>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step__num" aria-hidden="true">1</span>
+        <h3 class="step__title">Escríbelo</h3>
+        <p class="step__body">Añade la convención a tu guía de contribución, y también a AGENTS.md o CLAUDE.md para que los agentes de programación la sigan.</p>
+        <a class="link-arrow" href="/enforce/#a-snippet-for-agentsmd-or-claudemd">Copiar el fragmento para AGENTS.md<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</a>
+      </li>
+      <li class="step">
+        <span class="step__num" aria-hidden="true">2</span>
+        <h3 class="step__title">Aplícalo</h3>
+        <p class="step__body">Copia una configuración lista para GitHub, GitLab, Bitbucket o un hook de Git.</p>
+        <a class="link-arrow" href="/enforce/">Ver las configuraciones<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</a>
+      </li>
+      <li class="step">
+        <span class="step__num" aria-hidden="true">3</span>
+        <h3 class="step__title">Muéstralo</h3>
+        <p class="step__body">Añade la insignia a tu README para que quien contribuya conozca la regla antes de crear una rama.</p>
+        <img class="step__badge" src="/badge.svg" width="180" height="20" alt="Conventional Branch 1.1.0">
+        <a class="link-arrow" href="/about/#how-to-adopt">Copiar el Markdown de la insignia<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+</a>
+      </li>
+    </ol>
+  </div>
+</section>
 
 </main><footer class="site-footer">
   <div class="container">
     <div class="site-footer__top">
       <div class="site-footer__brand">
-        <a class="brand brand--footer" href="/es/" aria-label="Conventional Branch home">
+        <a class="brand brand--footer" href="/es/" aria-label="Inicio de Conventional Branch">
           <span class="brand__mark"><svg class="branch-mark" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
 </span>
           <span class="brand__name">Conventional Branch</span>
         </a>
       </div>
-      <nav class="site-footer__nav" aria-label="Footer">
+      <nav class="site-footer__nav" aria-label="Pie de página">
         <div class="footer-col">
-          <p class="footer-col__title">Specification</p>
-          <a href="/es/">1.1.0 — current</a>
-          <a href="/es/v1.0.0/">1.0.0 — archived</a>
+          <p class="footer-col__title">Especificación</p>
+          <a href="/es/">1.1.0 — actual</a>
+          <a href="/es/v1.0.0/">1.0.0 — archivada</a>
           <a href="/spec.json">spec.json</a>
           <a href="/schema/v1/spec.schema.json">JSON Schema</a>
           <a href="/llms.txt">llms.txt</a>
         </div>
         <div class="footer-col">
-          <p class="footer-col__title">Adopt</p>
-          <a href="/enforce/">Enforce</a>
-          <a href="/about/#tooling-for-conventional-branch">Tooling</a>
-          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/skills/conventional-branch/SKILL.md">Agent skill</a>
-          <a href="/about/#how-to-adopt">Badge</a>
-          <a href="/about/#projects-using-conventional-branch">Adopters</a>
+          <p class="footer-col__title">Adoptar</p>
+          <a href="/enforce/">Aplicar</a>
+          <a href="/about/#tooling-for-conventional-branch">Herramientas</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/skills/conventional-branch/SKILL.md">Skill para agentes</a>
+          <a href="/about/#how-to-adopt">Insignia</a>
+          <a href="/about/#projects-using-conventional-branch">Quién lo usa</a>
         </div>
         <div class="footer-col">
-          <p class="footer-col__title">Project</p>
+          <p class="footer-col__title">Proyecto</p>
           <a href="https://github.com/conventional-branch/conventional-branch">GitHub</a>
-          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CONTRIBUTING.md">Contributing</a>
-          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CHANGELOG.md">Changelog</a>
-          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CONTRIBUTING.md#registering-a-new-ai-agent-prefix">Register an agent prefix</a>
-          <a href="https://github.com/sponsors/conventional-branch">Sponsor</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CONTRIBUTING.md">Contribuir</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CHANGELOG.md">Registro de cambios</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CONTRIBUTING.md#registering-a-new-ai-agent-prefix">Registrar un prefijo de agente</a>
+          <a href="https://github.com/sponsors/conventional-branch">Patrocinar</a>
         </div>
       </nav>
     </div>
     <div class="site-footer__bottom">
-      <p>Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Derived from <a href="https://www.conventionalcommits.org">Conventional Commits</a> · Created &amp; maintained by <a href="https://shenxianpeng.dev">Xianpeng Shen</a></p>
-      <a class="site-footer__github" href="https://github.com/conventional-branch/conventional-branch" aria-label="Conventional Branch on GitHub"><svg class="github" viewBox="0 0 128 128">
+      <p>Licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Basada en <a href="https://www.conventionalcommits.org">Conventional Commits</a> · Creada y mantenida por <a href="https://shenxianpeng.dev">Xianpeng Shen</a></p>
+      <a class="site-footer__github" href="https://github.com/conventional-branch/conventional-branch" aria-label="Conventional Branch en GitHub"><svg class="github" viewBox="0 0 128 128">
   <path
     fill-rule="evenodd"
     clip-rule="evenodd"
