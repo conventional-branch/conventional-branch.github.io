@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RH9YBHW509"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    
+    (function () {
+      var internal = false;
+      try {
+        var mark = new URLSearchParams(location.search).get('internal');
+        if (mark === '1') localStorage.setItem('cb-internal', '1');
+        else if (mark === '0') localStorage.removeItem('cb-internal');
+        internal = localStorage.getItem('cb-internal') === '1';
+      } catch (e) {}
+      gtag('config', 'G-RH9YBHW509', internal ? { traffic_type: 'internal' } : {});
+    })();
+  </script>
+
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#2B5EA7">
+  
+  <script>document.documentElement.classList.add('js')</script>
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <title>Conventional Branch 1.0.0</title>
+  <meta name="description" content="مواصفة لإضفاء معنى يقرؤه البشر والآلات على أسماء الفروع"/>
+  <link rel="canonical" href="https://conventionalbranch.org/ar/v1.0.0/"/>
+
+  
+  <link rel="alternate" hreflang="ar" href="https://conventionalbranch.org/ar/v1.0.0/"/>
+  <link rel="alternate" hreflang="de" href="https://conventionalbranch.org/de/v1.0.0/"/>
+  <link rel="alternate" hreflang="es" href="https://conventionalbranch.org/es/v1.0.0/"/>
+  <link rel="alternate" hreflang="fr" href="https://conventionalbranch.org/fr/v1.0.0/"/>
+  <link rel="alternate" hreflang="ja" href="https://conventionalbranch.org/ja/v1.0.0/"/>
+  <link rel="alternate" hreflang="en" href="https://conventionalbranch.org/v1.0.0/"/>
+  <link rel="alternate" hreflang="pl" href="https://conventionalbranch.org/pl/v1.0.0/"/>
+  <link rel="alternate" hreflang="pt-br" href="https://conventionalbranch.org/pt-br/v1.0.0/"/>
+  <link rel="alternate" hreflang="ru" href="https://conventionalbranch.org/ru/v1.0.0/"/>
+  <link rel="alternate" hreflang="th" href="https://conventionalbranch.org/th/v1.0.0/"/>
+  <link rel="alternate" hreflang="zh-hant" href="https://conventionalbranch.org/zh-hant/v1.0.0/"/>
+  <link rel="alternate" hreflang="zh" href="https://conventionalbranch.org/zh/v1.0.0/"/>
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Conventional Branch 1.0.0">
+  <meta name="twitter:description" content="مواصفة لإضفاء معنى يقرؤه البشر والآلات على أسماء الفروع">
+  <meta name="twitter:image" content="https://conventionalbranch.org/img/og.png">
+  <meta name="twitter:image:alt" content="Conventional Branch: feature/add-login-page, a type and a description">
+
+  
+  <meta property="og:title" content="Conventional Branch 1.0.0"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://conventionalbranch.org/ar/v1.0.0/"/>
+  <meta property="og:description" content="مواصفة لإضفاء معنى يقرؤه البشر والآلات على أسماء الفروع"/>
+  <meta property="og:site_name" content="Conventional Branch"/>
+  <meta property="og:image" content="https://conventionalbranch.org/img/og.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Conventional Branch: feature/add-login-page, a type and a description"/>
+  
+  <meta property="og:locale" content="ar_AR"/>
+  <meta property="og:locale:alternate" content="de_DE"/>
+  <meta property="og:locale:alternate" content="es_ES"/>
+  <meta property="og:locale:alternate" content="fr_FR"/>
+  <meta property="og:locale:alternate" content="ja_JP"/>
+  <meta property="og:locale:alternate" content="en_US"/>
+  <meta property="og:locale:alternate" content="pl_PL"/>
+  <meta property="og:locale:alternate" content="pt_BR"/>
+  <meta property="og:locale:alternate" content="ru_RU"/>
+  <meta property="og:locale:alternate" content="th_TH"/>
+  <meta property="og:locale:alternate" content="zh_TW"/>
+  <meta property="og:locale:alternate" content="zh_CN"/>
+</head>
+
+<body class="page-spec is-archived" data-copy-label="نسخ" data-copied-label="تم النسخ">
+<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<div class="version-banner" role="note">
+  <div class="container version-banner__inner"><svg class="icon icon--info" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
+<p>أنت تقرأ 1.0.0، وهو إصدار مؤرشف من المواصفة. <a href="/ar/">اقرأ الإصدار الحالي، 1.1.0</a></p>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ Conventional Branch">
+      <span class="brand__mark"><svg class="branch-mark" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
+</span>
+      <span class="brand__name">Conventional Branch</span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي"><a class="nav-link is-current" href="/ar/#spec" aria-current="page">المواصفة</a>
+<a class="nav-link" href="/enforce/">التطبيق</a>
+<a class="nav-link" href="/about/">حول</a>
+<a class="nav-link" href="https://github.com/sponsors/conventional-branch">ادعم المشروع</a>
+</nav>
+    <div class="site-header__tools">
+      <details class="menu menu--version">
+        <summary class="menu__button" aria-label="إصدار المواصفة: v1.0.0"><span class="mono">v1.0.0</span><svg class="icon icon--chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+</summary>
+        <div class="menu__panel"><p class="menu__heading">الإصدارات</p>
+<ul class="menu__list">
+  <li><a class="menu__link" href="/ar/"><span class="mono">1.1.0</span><span class="menu__meta">الأحدث</span></a></li>
+  <li><a class="menu__link is-current" href="/ar/v1.0.0/"><span class="mono">1.0.0</span><span class="menu__meta">مؤرشف</span></a></li>
+</ul>
+</div>
+      </details>
+      <details class="menu menu--language">
+        <summary class="menu__button" aria-label="اللغة: العربية"><svg class="icon icon--globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+<span>العربية</span><svg class="icon icon--chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+</summary>
+        <div class="menu__panel"><p class="menu__heading">اللغات</p>
+<ul class="menu__list">
+  <li><a class="menu__link" href="/v1.0.0/" lang="en" hreflang="en">English</a></li>
+  <li><a class="menu__link" href="/zh/v1.0.0/" lang="zh" hreflang="zh">中文</a></li>
+  <li><a class="menu__link" href="/pt-br/v1.0.0/" lang="pt-br" hreflang="pt-br">Português brasileiro</a></li>
+  <li><a class="menu__link" href="/fr/v1.0.0/" lang="fr" hreflang="fr">Français</a></li>
+  <li><a class="menu__link" href="/ja/v1.0.0/" lang="ja" hreflang="ja">日本語</a></li>
+  <li><a class="menu__link" href="/de/v1.0.0/" lang="de" hreflang="de">Deutsch</a></li>
+  <li><a class="menu__link" href="/ru/v1.0.0/" lang="ru" hreflang="ru">Русский</a></li>
+  <li><a class="menu__link" href="/pl/v1.0.0/" lang="pl" hreflang="pl">Polski</a></li>
+  <li><a class="menu__link" href="/zh-hant/v1.0.0/" lang="zh-hant" hreflang="zh-hant">繁體中文</a></li>
+  <li><a class="menu__link" href="/es/v1.0.0/" lang="es" hreflang="es">Español</a></li>
+  <li><a class="menu__link" href="/th/v1.0.0/" lang="th" hreflang="th">ภาษาไทย</a></li>
+  <li><a class="menu__link is-current" href="/ar/v1.0.0/" lang="ar" hreflang="ar">العربية</a></li>
+</ul>
+</div>
+      </details>
+      <a class="icon-button" href="https://github.com/conventional-branch/conventional-branch" aria-label="Conventional Branch على GitHub"><svg class="github" viewBox="0 0 128 128">
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M64 5.103c-33.347 0-60.388 27.035-60.388 60.388 0 26.682 17.303 49.317 41.297 57.303 3.017.56 4.125-1.31 4.125-2.905 0-1.44-.056-6.197-.082-11.243-16.8 3.653-20.345-7.125-20.345-7.125-2.747-6.98-6.705-8.836-6.705-8.836-5.48-3.748.413-3.67.413-3.67 6.063.425 9.257 6.223 9.257 6.223 5.386 9.23 14.127 6.562 17.573 5.02.542-3.903 2.107-6.568 3.834-8.076-13.413-1.525-27.514-6.704-27.514-29.843 0-6.593 2.36-11.98 6.223-16.21-.628-1.52-2.695-7.662.584-15.98 0 0 5.07-1.623 16.61 6.19C53.7 35 58.867 34.327 64 34.304c5.13.023 10.3.694 15.127 2.033 11.526-7.813 16.59-6.19 16.59-6.19 3.287 8.317 1.22 14.46.593 15.98 3.872 4.23 6.215 9.617 6.215 16.21 0 23.194-14.127 28.3-27.574 29.796 2.167 1.874 4.097 5.55 4.097 11.183 0 8.08-.07 14.583-.07 16.572 0 1.607 1.088 3.49 4.148 2.897 23.98-7.994 41.263-30.622 41.263-57.294C124.388 32.14 97.35 5.104 64 5.104z"></path>
+  <path
+    d="M26.484 91.806c-.133.3-.605.39-1.035.185-.44-.196-.685-.605-.543-.906.13-.31.603-.395 1.04-.188.44.197.69.61.537.91zm-.743-.55M28.93 94.535c-.287.267-.85.143-1.232-.28-.396-.42-.47-.983-.177-1.254.298-.266.844-.14 1.24.28.394.426.472.984.17 1.255zm-.575-.618M31.312 98.012c-.37.258-.976.017-1.35-.52-.37-.538-.37-1.183.01-1.44.373-.258.97-.025 1.35.507.368.545.368 1.19-.01 1.452zm0 0M34.573 101.373c-.33.365-1.036.267-1.552-.23-.527-.487-.674-1.18-.343-1.544.336-.366 1.045-.264 1.564.23.527.486.686 1.18.333 1.543zm0 0M39.073 103.324c-.147.473-.825.688-1.51.486-.683-.207-1.13-.76-.99-1.238.14-.477.823-.7 1.512-.485.683.206 1.13.756.988 1.237zm0 0M44.016 103.685c.017.498-.563.91-1.28.92-.723.017-1.308-.387-1.315-.877 0-.503.568-.91 1.29-.924.717-.013 1.306.387 1.306.88zm0 0M48.614 102.903c.086.485-.413.984-1.126 1.117-.7.13-1.35-.172-1.44-.653-.086-.498.422-.997 1.122-1.126.714-.123 1.354.17 1.444.663zm0 0"></path>
+</svg>
+</a>
+      <details class="menu menu--nav">
+        <summary class="menu__button menu__button--icon" aria-label="القائمة"><svg class="icon icon--menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+</summary>
+        <div class="menu__panel menu__panel--nav">
+          <nav class="menu__nav" aria-label="التنقل الرئيسي"><a class="nav-link is-current" href="/ar/#spec" aria-current="page">المواصفة</a>
+<a class="nav-link" href="/enforce/">التطبيق</a>
+<a class="nav-link" href="/about/">حول</a>
+<a class="nav-link" href="https://github.com/sponsors/conventional-branch">ادعم المشروع</a>
+</nav><p class="menu__heading">الإصدارات</p>
+<ul class="menu__list">
+  <li><a class="menu__link" href="/ar/"><span class="mono">1.1.0</span><span class="menu__meta">الأحدث</span></a></li>
+  <li><a class="menu__link is-current" href="/ar/v1.0.0/"><span class="mono">1.0.0</span><span class="menu__meta">مؤرشف</span></a></li>
+</ul>
+<p class="menu__heading">اللغات</p>
+<ul class="menu__list">
+  <li><a class="menu__link" href="/v1.0.0/" lang="en" hreflang="en">English</a></li>
+  <li><a class="menu__link" href="/zh/v1.0.0/" lang="zh" hreflang="zh">中文</a></li>
+  <li><a class="menu__link" href="/pt-br/v1.0.0/" lang="pt-br" hreflang="pt-br">Português brasileiro</a></li>
+  <li><a class="menu__link" href="/fr/v1.0.0/" lang="fr" hreflang="fr">Français</a></li>
+  <li><a class="menu__link" href="/ja/v1.0.0/" lang="ja" hreflang="ja">日本語</a></li>
+  <li><a class="menu__link" href="/de/v1.0.0/" lang="de" hreflang="de">Deutsch</a></li>
+  <li><a class="menu__link" href="/ru/v1.0.0/" lang="ru" hreflang="ru">Русский</a></li>
+  <li><a class="menu__link" href="/pl/v1.0.0/" lang="pl" hreflang="pl">Polski</a></li>
+  <li><a class="menu__link" href="/zh-hant/v1.0.0/" lang="zh-hant" hreflang="zh-hant">繁體中文</a></li>
+  <li><a class="menu__link" href="/es/v1.0.0/" lang="es" hreflang="es">Español</a></li>
+  <li><a class="menu__link" href="/th/v1.0.0/" lang="th" hreflang="th">ภาษาไทย</a></li>
+  <li><a class="menu__link is-current" href="/ar/v1.0.0/" lang="ar" hreflang="ar">العربية</a></li>
+</ul>
+</div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main"><section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <h1 id="hero-title" class="hero__title">Conventional Branch</h1>
+      <p class="hero__lead">مواصفة لإضفاء معنى يقرؤه البشر والآلات على أسماء الفروع</p>
+    </div>
+    <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
+</span>
+  </div>
+</section>
+<section id="spec" class="spec" aria-label="المواصفة">
+  <div class="container doc-grid">
+    <aside class="doc-aside">
+      <div class="doc-aside__inner"><nav class="toc" aria-label="في هذه الصفحة">
+  <details class="toc__details" open>
+    <summary class="aside-heading toc__summary">في هذه الصفحة</summary>
+    <ol class="toc__list">
+      <li>
+        <a href="#%d8%a7%d9%84%d9%85%d9%84%d8%ae%d8%b5"><span>الملخص</span></a>
+        <ol>
+          <li><a href="#%d8%a7%d9%84%d9%86%d9%82%d8%a7%d8%b7-%d8%a7%d9%84%d8%b1%d8%a6%d9%8a%d8%b3%d9%8a%d8%a9"><span>النقاط الرئيسية</span></a></li>
+        </ol>
+      </li>
+      <li>
+        <a href="#%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%b5%d9%81%d8%a9"><span>المواصفة</span></a>
+        <ol>
+          <li><a href="#%d8%a8%d8%a7%d8%af%d8%a6%d8%a7%d8%aa-%d8%aa%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%88%d8%b9"><span>بادئات تسمية الفروع</span></a></li>
+          <li><a href="#%d8%a7%d9%84%d9%82%d9%88%d8%a7%d8%b9%d8%af-%d8%a7%d9%84%d8%a3%d8%b3%d8%a7%d8%b3%d9%8a%d8%a9"><span>القواعد الأساسية</span></a></li>
+          <li><a href="#%d8%a7%d9%84%d9%82%d9%88%d8%a7%d8%b9%d8%af-%d8%a7%d9%84%d9%86%d8%ad%d9%88%d9%8a%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9"><span>القواعد النحوية الرسمية</span></a></li>
+          <li><a href="#%d8%a3%d9%85%d8%ab%d9%84%d8%a9"><span>أمثلة</span></a></li>
+        </ol>
+      </li>
+      <li>
+        <a href="#%d8%a7%d9%84%d8%ae%d9%84%d8%a7%d8%b5%d8%a9"><span>الخلاصة</span></a>
+      </li>
+      <li>
+        <a href="#%d8%a7%d9%84%d8%a3%d8%af%d9%88%d8%a7%d8%aa"><span>الأدوات</span></a>
+      </li>
+      <li>
+        <a href="#%d8%a7%d9%84%d8%a3%d8%b3%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d8%b4%d8%a7%d8%a6%d8%b9%d8%a9"><span>الأسئلة الشائعة</span></a>
+      </li>
+    </ol>
+  </details>
+  <script>if (matchMedia('(max-width: 899px)').matches) document.currentScript.previousElementSibling.open = false</script>
+</nav>
+        <div class="aside-block aside-block--tools">
+          <p class="aside-heading">للأدوات</p>
+          <ul class="aside-links">
+            <li><a href="/v1.1.0/spec.json"><span class="mono">/v1.1.0/spec.json</span><span>مثبّت</span></a></li>
+            <li><a href="/spec.json"><span class="mono">/spec.json</span><span>الأحدث</span></a></li>
+            <li><a href="/schema/v1/spec.schema.json"><span class="mono">spec.schema.json</span><span>المخطط</span></a></li>
+            <li><a href="/llms.txt"><span class="mono">/llms.txt</span><span>للنماذج اللغوية</span></a></li>
+          </ul>
+        </div>
+        <div class="aside-block aside-block--rule">
+          <a class="aside-edit" href="https://github.com/conventional-branch/conventional-branch/blob/main/content/v1.0.0/_index.ar.md"><svg class="icon icon--edit" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+حرّر هذه الصفحة على GitHub</a>
+        </div>
+      </div>
+    </aside>
+    <article class="markdown-body doc-body spec__body" data-spec-types="feature feat bugfix fix hotfix release chore ai claude codex copilot cursor">
+      <h2 class="spec__title" id="conventional-branch-100">Conventional Branch 1.0.0</h2>
+<h2 id="الملخص">الملخص</h2>
+<p>يشير Conventional Branch إلى اصطلاح تسمية منظّم وموحّد لفروع Git، يهدف إلى جعل الفروع أسهل قراءةً وأوضح في ما يُبنى عليها من إجراءات. اقترحنا بعض بادئات الفروع التي قد ترغب في استخدامها، لكن يمكنك أيضًا تحديد اصطلاح التسمية الخاص بك. ويسهّل اصطلاح التسمية المتّسق التعرّف على الفروع بحسب نوعها.</p>
+<h3 id="النقاط-الرئيسية">النقاط الرئيسية</h3>
+<ol>
+<li><strong>أسماء فروع تعبّر عن الغرض</strong>: يبيّن كل اسم فرع غرضه بوضوح، فيسهل على جميع المطوّرين فهم الغاية من الفرع.</li>
+<li><strong>التكامل مع CI/CD</strong>: يساعد استخدام أسماء فروع متّسقة الأنظمةَ المؤتمتة (مثل خطوط التكامل المستمر/النشر المستمر) على تشغيل إجراءات محدّدة بحسب نوع الفرع (مثل النشر التلقائي من فروع الإصدار).</li>
+<li><strong>تعاون الفريق</strong>: يشجّع التعاون داخل الفرق بجعل غرض الفرع صريحًا، فيقلّ سوء الفهم ويسهل على أعضاء الفريق التنقّل بين المهام دون التباس.</li>
+</ol>
+<h2 id="المواصفة">المواصفة</h2>
+<h3 id="بادئات-تسمية-الفروع">بادئات تسمية الفروع</h3>
+<p>تدعم مواصفة الفروع البادئات التالية، وينبغي أن تُبنى الأسماء على النحو التالي:</p>
+<hr>
+<pre tabindex="0"><code>&lt;type&gt;/&lt;description&gt;
+</code></pre><ul>
+<li><strong><code>main</code></strong>: فرع التطوير الرئيسي (مثل <code>main</code> أو <code>master</code> أو <code>develop</code>)</li>
+<li><strong><code>feature/</code></strong> (أو <strong><code>feat/</code></strong>): للميزات الجديدة (مثل <code>feature/add-login-page</code> و<code>feat/add-login-page</code>)</li>
+<li><strong><code>bugfix/</code></strong> (أو <strong><code>fix/</code></strong>): لإصلاح الأخطاء (مثل <code>bugfix/fix-header-bug</code> و<code>fix/header-bug</code>)</li>
+<li><strong><code>hotfix/</code></strong>: للإصلاحات العاجلة (مثل <code>hotfix/security-patch</code>)</li>
+<li><strong><code>release/</code></strong>: للفروع التي تُحضّر إصدارًا (مثل <code>release/v1.2.0</code>)</li>
+<li><strong><code>chore/</code></strong>: للمهام غير البرمجية مثل تحديث الاعتماديات والتوثيق (مثل <code>chore/update-dependencies</code>)</li>
+</ul>
+<hr>
+<h3 id="القواعد-الأساسية">القواعد الأساسية</h3>
+<ol>
+<li><strong>استخدم الأحرف الصغيرة والأرقام والشرطات والنقاط</strong>: استخدم دائمًا الأحرف الصغيرة (<code>a-z</code>) والأرقام (<code>0-9</code>) والشرطات (<code>-</code>) للفصل بين الكلمات. تجنّب الرموز الخاصة والشرطات السفلية والمسافات. وفي فروع الإصدار، يمكن استخدام النقاط (<code>.</code>) في الوصف لتمثيل أرقام الإصدارات (مثل <code>release/v1.2.0</code>).</li>
+<li><strong>لا شرطات أو نقاط متتالية أو في البداية أو النهاية</strong>: تأكّد من ألّا تتتالى الشرطات والنقاط (مثل <code>feature/new--login</code> و<code>release/v1.-2.0</code>)، ولا أن تأتي في بداية الوصف أو نهايته (مثل <code>feature/-new-login</code> و<code>release/v1.2.0.</code>).</li>
+<li><strong>اجعله واضحًا وموجزًا</strong>: ينبغي أن يكون اسم الفرع وصفيًا وموجزًا في آن، يبيّن بوضوح غرض العمل.</li>
+<li><strong>أدرج أرقام التذاكر</strong>: إن أمكن، أدرج رقم التذكرة من أداة إدارة المشاريع لديك لتسهيل التتبّع. فمثلًا، لتذكرة <code>issue-123</code> يمكن أن يكون اسم الفرع <code>feature/issue-123-new-login</code>.</li>
+</ol>
+<h3 id="القواعد-النحوية-الرسمية">القواعد النحوية الرسمية</h3>
+<p>تعرّف قواعد صيغة باكوس-ناور المعزّزة (ABNF) التالية أسماء الفروع الصالحة تعريفًا رسميًا:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-abnf" data-lang="abnf"><span class="line"><span class="cl"><span class="nc">branch-name</span>     <span class="o">=</span> <span class="nc">trunk-branch</span> <span class="o">/</span> <span class="nc">prefixed-branch</span>
+</span></span><span class="line"><span class="cl"><span class="nc">trunk-branch</span>    <span class="o">=</span> <span class="l">&#34;main&#34;</span> <span class="o">/</span> <span class="l">&#34;master&#34;</span> <span class="o">/</span> <span class="l">&#34;develop&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nc">prefixed-branch</span> <span class="o">=</span> <span class="nc">type</span> <span class="l">&#34;/&#34;</span> <span class="nc">description</span>
+</span></span><span class="line"><span class="cl"><span class="nc">type</span>            <span class="o">=</span> <span class="l">&#34;feature&#34;</span> <span class="o">/</span> <span class="l">&#34;feat&#34;</span> <span class="o">/</span> <span class="l">&#34;bugfix&#34;</span> <span class="o">/</span> <span class="l">&#34;fix&#34;</span>
+</span></span><span class="line"><span class="cl">                <span class="o">/</span> <span class="l">&#34;hotfix&#34;</span> <span class="o">/</span> <span class="l">&#34;release&#34;</span> <span class="o">/</span> <span class="l">&#34;chore&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nc">description</span>     <span class="o">=</span> <span class="nc">desc-segment</span> <span class="o">*</span><span class="p">(</span><span class="l">&#34;-&#34;</span> <span class="nc">desc-segment</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nc">desc-segment</span>    <span class="o">=</span> <span class="o">1*</span><span class="p">(</span><span class="k">ALPHA</span> <span class="o">/</span> <span class="k">DIGIT</span><span class="p">)</span> <span class="o">*</span><span class="p">(</span><span class="l">&#34;.&#34;</span> <span class="o">1*</span><span class="p">(</span><span class="k">ALPHA</span> <span class="o">/</span> <span class="k">DIGIT</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="k">ALPHA</span>           <span class="o">=</span> <span class="l">%x61-7A</span>   <span class="c1">; lowercase a-z</span>
+</span></span><span class="line"><span class="cl"><span class="k">DIGIT</span>           <span class="o">=</span> <span class="l">%x30-39</span>   <span class="c1">; 0-9</span>
+</span></span></code></pre></div><blockquote>
+<p>ملاحظة: لا يُسمح بالشرطات أو النقاط المتتالية، ولا بالشرطات أو النقاط في بداية الوصف أو نهايته.</p>
+</blockquote>
+<h3 id="أمثلة">أمثلة</h3>
+<table>
+<thead>
+<tr>
+<th>اسم الفرع</th>
+<th>صالح</th>
+<th>ملاحظات</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main</code></td>
+<td>✅</td>
+<td>فرع رئيسي</td>
+</tr>
+<tr>
+<td><code>master</code></td>
+<td>✅</td>
+<td>فرع رئيسي</td>
+</tr>
+<tr>
+<td><code>develop</code></td>
+<td>✅</td>
+<td>فرع رئيسي</td>
+</tr>
+<tr>
+<td><code>feature/add-login-page</code></td>
+<td>✅</td>
+<td>ميزة جديدة</td>
+</tr>
+<tr>
+<td><code>feat/add-login-page</code></td>
+<td>✅</td>
+<td>اختصار لـ feature</td>
+</tr>
+<tr>
+<td><code>bugfix/fix-header-bug</code></td>
+<td>✅</td>
+<td>إصلاح خلل</td>
+</tr>
+<tr>
+<td><code>fix/header-bug</code></td>
+<td>✅</td>
+<td>اختصار لـ bugfix</td>
+</tr>
+<tr>
+<td><code>hotfix/security-patch</code></td>
+<td>✅</td>
+<td>إصلاح عاجل</td>
+</tr>
+<tr>
+<td><code>release/v1.2.0</code></td>
+<td>✅</td>
+<td>إصدار مع رقمه</td>
+</tr>
+<tr>
+<td><code>chore/update-dependencies</code></td>
+<td>✅</td>
+<td>مهمة غير برمجية</td>
+</tr>
+<tr>
+<td><code>feature/issue-123-new-login</code></td>
+<td>✅</td>
+<td>ميزة مع رقم تذكرة</td>
+</tr>
+<tr>
+<td><code>Feature/Add-Login</code></td>
+<td>❌</td>
+<td>الأحرف الكبيرة غير مسموحة</td>
+</tr>
+<tr>
+<td><code>feature/new--login</code></td>
+<td>❌</td>
+<td>الشرطات المتتالية غير مسموحة</td>
+</tr>
+<tr>
+<td><code>feature/-new-login</code></td>
+<td>❌</td>
+<td>شرطة في بداية الوصف</td>
+</tr>
+<tr>
+<td><code>feature/new-login-</code></td>
+<td>❌</td>
+<td>شرطة في نهاية الوصف</td>
+</tr>
+<tr>
+<td><code>release/v1.-2.0</code></td>
+<td>❌</td>
+<td>شرطة مجاورة لنقطة</td>
+</tr>
+<tr>
+<td><code>fix/header bug</code></td>
+<td>❌</td>
+<td>المسافات غير مسموحة</td>
+</tr>
+<tr>
+<td><code>fix/header_bug</code></td>
+<td>❌</td>
+<td>الشرطات السفلية غير مسموحة</td>
+</tr>
+<tr>
+<td><code>unknown/some-task</code></td>
+<td>❌</td>
+<td>نوع بادئة غير معروف</td>
+</tr>
+</tbody>
+</table>
+<h2 id="الخلاصة">الخلاصة</h2>
+<ul>
+<li><strong>تواصل واضح</strong>: يكفي اسم الفرع وحده لفهم غرض التغيير البرمجي بوضوح.</li>
+<li><strong>ملائم للأتمتة</strong>: يرتبط بسهولة بعمليات الأتمتة (مثل سير عمل مختلف لـ <code>feature</code> و<code>release</code> وغيرهما).</li>
+<li><strong>قابلية التوسّع</strong>: يعمل جيدًا في الفرق الكبيرة حيث يعمل مطوّرون كثيرون على مهام مختلفة في الوقت نفسه.</li>
+</ul>
+<p>باختصار، صُمّم Conventional Branch لتحسين تنظيم المشروع والتواصل والأتمتة ضمن سير عمل Git.</p>
+<h2 id="الأدوات">الأدوات</h2>
+<p>استخدم هذه الأدوات لتبنّي Conventional Branch وتطبيقها في مشروعك:</p>
+<ul>
+  <li>
+    <a href="https://github.com/commit-check/commit-check">commit-check</a>:
+    تفحص أسماء الفروع ورسائل الإيداع وبيانات Git الوصفية المتعلقة بها محليًا.
+  </li>
+  <li>
+    <a href="https://github.com/commit-check/commit-check-action">commit-check-action</a>:
+    تتحقق من أسماء الفروع تلقائيًا في GitHub Actions.
+  </li>
+  <li>
+    <a href="https://github.com/conventional-branch/conventional-branch/blob/main/skills/conventional-branch/SKILL.md">Conventional Branch Skill</a>:
+    تعلّم مساعدي البرمجة بالذكاء الاصطناعي كيف ينشئون أسماء فروع صالحة وفق Conventional Branch.
+  </li>
+  
+</ul><p>ثبّت المهارة بالأمر:</p>
+<pre data-snippet="agent_skill"><code class="language-bash">npx skills add conventional-branch/conventional-branch --skill conventional-branch</code></pre>
+
+<h2 id="الأسئلة-الشائعة">الأسئلة الشائعة</h2>
+<h3 id="ما-علاقة-conventional-branch-بـ-conventional-commits">ما علاقة Conventional Branch بـ Conventional Commits؟</h3>
+<p>استُلهم Conventional Branch من <a href="https://www.conventionalcommits.org">Conventional Commits</a> ويتّبع فلسفة مشابهة: إضفاء بنية يقرؤها البشر والآلات على بيانات Git الوصفية. فبينما يوحّد Conventional Commits رسائل الإيداع، يوحّد Conventional Branch أسماء الفروع. وتكمّل المواصفتان إحداهما الأخرى بشكل طبيعي.</p>
+<h3 id="لماذا-لا-تكون-أنواع-الفروع-مفصلة-مثل-conventional-commits-مثل-build-وci-وdocs-وstyle-وrefactor">لماذا لا تكون أنواع الفروع مفصّلة مثل Conventional Commits (مثل <code>build</code> و<code>ci</code> و<code>docs</code> و<code>style</code> و<code>refactor</code>)؟</h3>
+<p>تختلف الفروع عن الإيداعات، فهي مؤقتة وتُستخدم أساسًا حتى تُدمج. وإدخال أنواع كثيرة للفروع أمر لا حاجة إليه، وسيجعلها أصعب في الإدارة والتذكّر.</p>
+<h3 id="هل-يمكنني-تعريف-أنواع-فروع-خاصة-بي-غير-المدرجة">هل يمكنني تعريف أنواع فروع خاصة بي غير المدرجة؟</h3>
+<p>نعم. تحدّد المواصفة مجموعة موصى بها من الأنواع، لكن يمكن للفرق تعريف أنواع مخصّصة إضافية تناسب سير عملها. ومن المهم مع ذلك توثيق الأنواع المخصّصة بوضوح، ليكون جميع أعضاء الفريق والأدوات المؤتمتة على علم بها.</p>
+<h3 id="كيف-أتعامل-مع-الفروع-طويلة-الأمد-مثل-develop-أو-staging">كيف أتعامل مع الفروع طويلة الأمد مثل <code>develop</code> أو <code>staging</code>؟</h3>
+<p>فروع التكامل أو البيئات طويلة الأمد التي هي جزء من المواصفة الأساسية (انظر قاعدة <code>trunk-branch</code> في القواعد النحوية) مثل <code>main</code> أو <code>master</code> أو <code>develop</code> تُعامَل فروعًا رئيسية ولا تحتاج إلى بادئة. ويجوز للفرق أيضًا أن تختار، اصطلاحًا، معاملة فروع طويلة الأمد أخرى (مثل <code>staging</code> أو <code>production</code>) كفروع «شبه رئيسية»، لكن هذه امتدادات خاصة بالفريق خارج القواعد النحوية الرسمية. وفي جميع الأحوال، ينبغي تسمية هذه الفروع بشكل متّسق في مشروعك.</p>
+<h3 id="ما-الأدوات-التي-يمكن-استخدامها-لاكتشاف-عدم-التزام-أحد-أعضاء-الفريق-بهذه-المواصفة-تلقائيا">ما الأدوات التي يمكن استخدامها لاكتشاف عدم التزام أحد أعضاء الفريق بهذه المواصفة تلقائيًا؟</h3>
+<p>يمكنك استخدام <a href="https://github.com/commit-check/commit-check">commit-check</a> للتحقق من مواصفة الفروع، أو <a href="https://github.com/commit-check/commit-check-action">commit-check-action</a> إن كانت شيفرتك مستضافة على GitHub.</p>
+
+    </article>
+  </div>
+</section>
+
+</main><footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="brand brand--footer" href="/ar/" aria-label="الصفحة الرئيسية لـ Conventional Branch">
+          <span class="brand__mark"><svg class="branch-mark" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
+</span>
+          <span class="brand__name">Conventional Branch</span>
+        </a>
+      </div>
+      <nav class="site-footer__nav" aria-label="التذييل">
+        <div class="footer-col">
+          <p class="footer-col__title">المواصفة</p>
+          <a href="/ar/">1.1.0 — الحالي</a>
+          <a href="/ar/v1.0.0/">1.0.0 — مؤرشف</a>
+          <a href="/spec.json">spec.json</a>
+          <a href="/schema/v1/spec.schema.json">مخطط JSON</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col__title">التبنّي</p>
+          <a href="/enforce/">التطبيق</a>
+          <a href="/about/#tooling-for-conventional-branch">الأدوات</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/skills/conventional-branch/SKILL.md">مهارة الوكيل</a>
+          <a href="/about/#how-to-adopt">الشارة</a>
+          <a href="/about/#projects-using-conventional-branch">المتبنّون</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col__title">المشروع</p>
+          <a href="https://github.com/conventional-branch/conventional-branch">GitHub</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CONTRIBUTING.md">المساهمة</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CHANGELOG.md">سجل التغييرات</a>
+          <a href="https://github.com/conventional-branch/conventional-branch/blob/main/CONTRIBUTING.md#registering-a-new-ai-agent-prefix">سجّل بادئة وكيل</a>
+          <a href="https://github.com/sponsors/conventional-branch">ادعم المشروع</a>
+        </div>
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <p>الترخيص <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · مشتق من <a href="https://www.conventionalcommits.org">Conventional Commits</a> · أنشأه ويصونه <a href="https://shenxianpeng.dev">Xianpeng Shen</a></p>
+      <a class="site-footer__github" href="https://github.com/conventional-branch/conventional-branch" aria-label="Conventional Branch على GitHub"><svg class="github" viewBox="0 0 128 128">
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M64 5.103c-33.347 0-60.388 27.035-60.388 60.388 0 26.682 17.303 49.317 41.297 57.303 3.017.56 4.125-1.31 4.125-2.905 0-1.44-.056-6.197-.082-11.243-16.8 3.653-20.345-7.125-20.345-7.125-2.747-6.98-6.705-8.836-6.705-8.836-5.48-3.748.413-3.67.413-3.67 6.063.425 9.257 6.223 9.257 6.223 5.386 9.23 14.127 6.562 17.573 5.02.542-3.903 2.107-6.568 3.834-8.076-13.413-1.525-27.514-6.704-27.514-29.843 0-6.593 2.36-11.98 6.223-16.21-.628-1.52-2.695-7.662.584-15.98 0 0 5.07-1.623 16.61 6.19C53.7 35 58.867 34.327 64 34.304c5.13.023 10.3.694 15.127 2.033 11.526-7.813 16.59-6.19 16.59-6.19 3.287 8.317 1.22 14.46.593 15.98 3.872 4.23 6.215 9.617 6.215 16.21 0 23.194-14.127 28.3-27.574 29.796 2.167 1.874 4.097 5.55 4.097 11.183 0 8.08-.07 14.583-.07 16.572 0 1.607 1.088 3.49 4.148 2.897 23.98-7.994 41.263-30.622 41.263-57.294C124.388 32.14 97.35 5.104 64 5.104z"></path>
+  <path
+    d="M26.484 91.806c-.133.3-.605.39-1.035.185-.44-.196-.685-.605-.543-.906.13-.31.603-.395 1.04-.188.44.197.69.61.537.91zm-.743-.55M28.93 94.535c-.287.267-.85.143-1.232-.28-.396-.42-.47-.983-.177-1.254.298-.266.844-.14 1.24.28.394.426.472.984.17 1.255zm-.575-.618M31.312 98.012c-.37.258-.976.017-1.35-.52-.37-.538-.37-1.183.01-1.44.373-.258.97-.025 1.35.507.368.545.368 1.19-.01 1.452zm0 0M34.573 101.373c-.33.365-1.036.267-1.552-.23-.527-.487-.674-1.18-.343-1.544.336-.366 1.045-.264 1.564.23.527.486.686 1.18.333 1.543zm0 0M39.073 103.324c-.147.473-.825.688-1.51.486-.683-.207-1.13-.76-.99-1.238.14-.477.823-.7 1.512-.485.683.206 1.13.756.988 1.237zm0 0M44.016 103.685c.017.498-.563.91-1.28.92-.723.017-1.308-.387-1.315-.877 0-.503.568-.91 1.29-.924.717-.013 1.306.387 1.306.88zm0 0M48.614 102.903c.086.485-.413.984-1.126 1.117-.7.13-1.35-.172-1.44-.653-.086-.498.422-.997 1.122-1.126.714-.123 1.354.17 1.444.663zm0 0"></path>
+</svg>
+<span class="mono">conventional-branch</span></a>
+    </div>
+  </div>
+</footer>
+<script src="/js/bundle.js" defer></script>
+
+</body>
+</html>
