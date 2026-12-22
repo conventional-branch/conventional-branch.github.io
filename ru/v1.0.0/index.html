@@ -185,8 +185,14 @@
       <h1 id="hero-title" class="hero__title">Conventional Branch</h1>
       <p class="hero__lead">Спецификация для добавления человеко- и машиночитаемого смысла к веткам</p>
     </div>
-    <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
-</span>
+    <div class="hero__example" style="--chars: 22">
+      <p class="hero__name">feature<span class="hero__slash">/</span>add-login-page</p>
+      <div class="hero__brackets" aria-hidden="true">
+        <span class="bracket" style="--len: 7"><span class="bracket__label">тип</span></span>
+        <span class="bracket bracket--sep"></span>
+        <span class="bracket" style="--len: 14"><span class="bracket__label">описание</span></span>
+      </div>
+    </div>
   </div>
 </section>
 <section id="spec" class="spec" aria-label="Спецификация">
@@ -418,17 +424,17 @@
 <pre data-snippet="agent_skill"><code class="language-bash">npx skills add conventional-branch/conventional-branch --skill conventional-branch</code></pre>
 
 <h2 id="часто-задаваемые-вопросы">Часто задаваемые вопросы</h2>
-<h3 id="как-conventional-branch-соотносится-с-conventional-commits">Как Conventional Branch соотносится с Conventional Commits?</h3>
+<details class="faq"><summary><h3 id="как-conventional-branch-соотносится-с-conventional-commits">Как Conventional Branch соотносится с Conventional Commits?</h3></summary>
 <p>Conventional Branch вдохновлён <a href="https://www.conventionalcommits.org">Conventional Commits</a> и следует схожей философии: привнести структуру, читаемую людьми и машинами, в метаданные Git. Conventional Commits стандартизирует сообщения коммитов, а Conventional Branch стандартизирует имена веток. Обе спецификации естественным образом дополняют друг друга.</p>
-<h3 id="почему-типы-веток-не-так-детализированы-как-conventional-commits-например-build-ci-docs-style-refactor">Почему типы веток не так детализированы, как Conventional Commits (например, <code>build</code>, <code>ci</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>)?</h3>
+</details><details class="faq"><summary><h3 id="почему-типы-веток-не-так-детализированы-как-conventional-commits-например-build-ci-docs-style-refactor">Почему типы веток не так детализированы, как Conventional Commits (например, <code>build</code>, <code>ci</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>)?</h3></summary>
 <p>Ветки отличаются от коммитов — они временные и используются в основном до слияния. Введение слишком большого количества типов веток было бы лишним и усложняло бы их управление и запоминание.</p>
-<h3 id="могу-ли-я-определить-собственные-типы-веток-помимо-перечисленных">Могу ли я определить собственные типы веток помимо перечисленных?</h3>
+</details><details class="faq"><summary><h3 id="могу-ли-я-определить-собственные-типы-веток-помимо-перечисленных">Могу ли я определить собственные типы веток помимо перечисленных?</h3></summary>
 <p>Да. Спецификация определяет рекомендуемый набор типов, но команды могут определять дополнительные пользовательские типы для своего рабочего процесса. Однако важно чётко документировать пользовательские типы, чтобы все члены команды и автоматизированные инструменты были осведомлены о них.</p>
-<h3 id="как-следует-обращаться-с-долгоживущими-ветками-такими-как-develop-или-staging">Как следует обращаться с долгоживущими ветками, такими как <code>develop</code> или <code>staging</code>?</h3>
+</details><details class="faq"><summary><h3 id="как-следует-обращаться-с-долгоживущими-ветками-такими-как-develop-или-staging">Как следует обращаться с долгоживущими ветками, такими как <code>develop</code> или <code>staging</code>?</h3></summary>
 <p>Долгоживущие интеграционные или средовые ветки (например, <code>develop</code>, <code>staging</code>, <code>production</code>) рассматриваются как основные ветки и не требуют префикса. В формальной грамматике ABNF к trunk‑веткам относятся только <code>main</code>/<code>master</code>/<code>develop</code>; использование дополнительных долгоживущих веток (таких как <code>staging</code>, <code>production</code> и т.п.) как trunk‑веток является командным расширением за пределами базовой спецификации и должно быть явно задокументировано. Их следует именовать последовательно во всём проекте.</p>
-<h3 id="какие-инструменты-можно-использовать-для-автоматического-определения-того-что-член-команды-не-соответствует-данной-спецификации">Какие инструменты можно использовать для автоматического определения того, что член команды не соответствует данной спецификации?</h3>
+</details><details class="faq"><summary><h3 id="какие-инструменты-можно-использовать-для-автоматического-определения-того-что-член-команды-не-соответствует-данной-спецификации">Какие инструменты можно использовать для автоматического определения того, что член команды не соответствует данной спецификации?</h3></summary>
 <p>Вы можете использовать <a href="https://github.com/commit-check/commit-check">commit-check</a> для проверки спецификации веток или <a href="https://github.com/commit-check/commit-check-action">commit-check-action</a>, если ваш код размещён на GitHub.</p>
-
+</details>
     </article>
   </div>
 </section>

@@ -181,13 +181,21 @@
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__title">Conventional Branch</h1>
       <p class="hero__lead">A specification for adding human and machine readable meaning to branch names</p>
-      <div class="hero__actions">
-        <a class="button button--primary" href="#spec">Read the specification</a>
-        <a class="button button--secondary" href="/enforce/">Enforce it in your repo</a>
+    </div>
+    <div class="hero__example" style="--chars: 22">
+      <p class="hero__name">feature<span class="hero__slash">/</span>add-login-page</p>
+      <div class="hero__brackets" aria-hidden="true">
+        <span class="bracket" style="--len: 7"><span class="bracket__label">type</span></span>
+        <span class="bracket bracket--sep"></span>
+        <span class="bracket" style="--len: 14"><span class="bracket__label">description</span></span>
       </div>
     </div>
-    <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
-</span>
+    <a class="hero__try" href="#checker">Try a branch name<svg class="icon icon--arrow-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+</a>
+    <div class="hero__actions">
+      <a class="button button--primary" href="#spec">Read the specification</a>
+      <a class="button button--secondary" href="/enforce/">Enforce it in your repo</a>
+    </div>
   </div>
 </section>
 <section class="adopters" aria-labelledby="adopters-label">
@@ -198,18 +206,6 @@
       <li><a href="https://github.com/ministryofjustice/hmpps-electronic-monitoring-data-insights-ui/blob/main/AGENTS.md">UK Ministry of Justice</a></li>
       <li><a href="https://github.com/ONSdigital/scalelink/blob/develop/docs/branch_and_deploy_guide.md">UK Office for National Statistics</a></li>
       <li><a href="https://github.com/ORNLSlicer/ORNLSlicer/blob/develop/docs/contributing/conventional-branch.md">Oak Ridge National Laboratory</a></li>
-      <li><a href="https://github.com/cadet/CADET-RDM/blob/main/CONTRIBUTING.md">Forschungszentrum Jülich</a></li>
-      <li><a href="https://github.com/ByteDance-Seed/cryofm/blob/main/CONTRIBUTING.md">ByteDance Seed</a></li>
-      <li><a href="https://github.com/neondatabase/ui/blob/main/CONTRIBUTING.md">Neon</a></li>
-      <li><a href="https://github.com/quarkusio/pt.quarkus.io/blob/main/CONTRIBUTING.md">Quarkus</a></li>
-      <li><a href="https://github.com/ror-community/ror-site/blob/master/README.md">Research Organization Registry</a></li>
-      <li><a href="https://github.com/RSE-Sheffield/SORT/blob/main/CONTRIBUTING.md">University of Sheffield</a></li>
-      <li><a href="https://github.com/ansible/metrics-utility/blob/devel/docs/CONTRIBUTING.md">Ansible</a></li>
-      <li><a href="https://github.com/sanity-io/sdk/blob/main/CONTRIBUTING.md">Sanity</a></li>
-      <li><a href="https://github.com/Enedis-OSS/tic4eebus/blob/main/CONTRIBUTING.md">Enedis</a></li>
-      <li><a href="https://github.com/bcgov/nr-pies/blob/main/branch.helper.mts">Government of British Columbia</a></li>
-      <li><a href="https://github.com/incubateur-ademe/territoires-en-transitions/blob/main/README.md">ADEME</a></li>
-      <li><a href="https://github.com/amagovpt/udata-pt/blob/main/CLAUDE.md">ARTE Portugal</a></li>
       <li class="adopters__all"><a href="/about/#projects-using-conventional-branch">All adopters<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
 </a></li>
     </ul>
@@ -516,7 +512,7 @@ Edit this page on GitHub</a>
 <pre data-snippet="agent_skill"><code class="language-bash">npx skills add conventional-branch/conventional-branch --skill conventional-branch</code></pre>
 
 <h2 id="faq">FAQ</h2>
-<h3 id="what-is-a-branch-name">What is a branch name?</h3>
+<details class="faq"><summary><h3 id="what-is-a-branch-name">What is a branch name?</h3></summary>
 <p>A branch name is the label Git gives a line of development, such as <code>main</code> or <code>feature/add-login-page</code>; Git keeps it as a ref under <code>refs/heads/</code>. Git accepts a wide range of names, so on its own a branch name says nothing reliable about the work on it. Conventional Branch gives it a structure, <code>&lt;type&gt;/&lt;description&gt;</code>: a type that says what the work is for, then a short, lowercase description with words separated by hyphens. For example:</p>
 <ul>
 <li><code>feature/add-login-page</code></li>
@@ -524,14 +520,14 @@ Edit this page on GitHub</a>
 <li><code>release/v1.2.0</code></li>
 </ul>
 <p>Trunk branches (<code>main</code>, <code>master</code>, <code>develop</code>) take no prefix.</p>
-<h3 id="how-should-i-name-a-feature-branch">How should I name a feature branch?</h3>
+</details><details class="faq"><summary><h3 id="how-should-i-name-a-feature-branch">How should I name a feature branch?</h3></summary>
 <p>Start it with <code>feature/</code>, or the short alias <code>feat/</code>, and describe the feature after the slash. If the work has a ticket in your project management tool, include its number. For example:</p>
 <ul>
 <li><code>feature/add-login-page</code></li>
 <li><code>feat/add-login-page</code></li>
 <li><code>feature/issue-123-new-login</code></li>
 </ul>
-<h3 id="what-is-a-chore-branch">What is a chore branch?</h3>
+</details><details class="faq"><summary><h3 id="what-is-a-chore-branch">What is a chore branch?</h3></summary>
 <p>A <code>chore/</code> branch is for non-code tasks, such as updating dependencies or documentation. Branch types are deliberately fewer than Conventional Commits types (see below), so this kind of maintenance goes under <code>chore/</code>. For example:</p>
 <ul>
 <li><code>chore/update-dependencies</code></li>
@@ -539,7 +535,7 @@ Edit this page on GitHub</a>
 <li><code>chore/update-generated-files</code></li>
 </ul>
 <p>Some dependency bots, such as Renovate, can be set to use the prefix too; see <a href="/enforce/#name-them-to-fit">Bots and automation</a>.</p>
-<h3 id="how-should-i-name-a-release-branch">How should I name a release branch?</h3>
+</details><details class="faq"><summary><h3 id="how-should-i-name-a-release-branch">How should I name a release branch?</h3></summary>
 <p>Use <code>release/</code> followed by what the branch prepares, typically the version number. Dots are allowed, but not at the start or end of the description, and not next to a hyphen:</p>
 <ul>
 <li><code>release/v1.2.0</code> — valid</li>
@@ -547,26 +543,26 @@ Edit this page on GitHub</a>
 <li><code>release/v1.-2.0</code> — invalid: hyphen next to a dot</li>
 </ul>
 <p>A consistent prefix also lets a pipeline act on <code>release/*</code>, for example to deploy automatically from release branches.</p>
-<h3 id="how-should-i-name-a-hotfix-branch">How should I name a hotfix branch?</h3>
+</details><details class="faq"><summary><h3 id="how-should-i-name-a-hotfix-branch">How should I name a hotfix branch?</h3></summary>
 <p>Use <code>hotfix/</code> for an urgent fix, and <code>bugfix/</code> (or <code>fix/</code>) for one that is not. Describe what is being fixed, and include the ticket number if there is one. For example:</p>
 <ul>
 <li><code>hotfix/security-patch</code></li>
 <li><code>hotfix/issue-123-security-patch</code></li>
 <li><code>bugfix/fix-header-bug</code>, for a fix that is not urgent</li>
 </ul>
-<h3 id="how-does-conventional-branch-relate-to-conventional-commits">How does Conventional Branch relate to Conventional Commits?</h3>
+</details><details class="faq"><summary><h3 id="how-does-conventional-branch-relate-to-conventional-commits">How does Conventional Branch relate to Conventional Commits?</h3></summary>
 <p>Conventional Branch is inspired by <a href="https://www.conventionalcommits.org">Conventional Commits</a> and follows a similar philosophy: bring human- and machine-readable structure to Git metadata. While Conventional Commits standardizes commit messages, Conventional Branch standardizes branch names. The two specifications complement each other naturally.</p>
-<h3 id="did-conventional-branch-invent-these-prefixes">Did Conventional Branch invent these prefixes?</h3>
+</details><details class="faq"><summary><h3 id="did-conventional-branch-invent-these-prefixes">Did Conventional Branch invent these prefixes?</h3></summary>
 <p>No. Prefixes such as <code>feature/</code>, <code>hotfix/</code> and <code>release/</code> were popularized around 2010 by the <a href="https://github.com/nvie/gitflow">git-flow</a> tooling, and they are the defaults in tools such as <a href="https://support.atlassian.com/bitbucket-cloud/docs/configure-a-projects-branching-model/">Bitbucket&rsquo;s branching model</a>. Conventional Branch builds on that practice rather than replacing it. What it adds is a precise definition that people and tools can share: a fixed set of types, a formal grammar, a validation regex published in <a href="/spec.json"><code>spec.json</code></a>, and conformance cases, so that every validator accepts exactly the same names.</p>
-<h3 id="why-arent-branch-types-as-detailed-as-conventional-commits-eg-build-ci-docs-style-refactor">Why aren&rsquo;t branch types as detailed as Conventional Commits (e.g., <code>build</code>, <code>ci</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>)?</h3>
+</details><details class="faq"><summary><h3 id="why-arent-branch-types-as-detailed-as-conventional-commits-eg-build-ci-docs-style-refactor">Why aren&rsquo;t branch types as detailed as Conventional Commits (e.g., <code>build</code>, <code>ci</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>)?</h3></summary>
 <p>Branches are different from commits—they are temporary and mainly used until merged. Introducing too many types for branches would be unnecessary and would make them harder to manage and remember.</p>
-<h3 id="can-i-define-my-own-branch-types-beyond-the-ones-listed">Can I define my own branch types beyond the ones listed?</h3>
+</details><details class="faq"><summary><h3 id="can-i-define-my-own-branch-types-beyond-the-ones-listed">Can I define my own branch types beyond the ones listed?</h3></summary>
 <p>Yes, as a team-level extension. The types in the grammar are the ones every conforming tool accepts, so a branch such as <code>unknown/some-task</code> is invalid under the specification itself. A team that needs more types (say, <code>experiment/</code>) should list them explicitly in its validator (for example, <code>allow_branch_types</code> in <a href="/enforce/#commit-check">commit-check</a>) and document them, so that team members and automated tooling agree on them. The specification&rsquo;s own repository, for instance, adds <code>dependabot/</code> to its <a href="https://github.com/conventional-branch/conventional-branch/blob/main/commit-check.toml">commit-check configuration</a> for the branches Dependabot opens.</p>
-<h3 id="why-must-branch-names-be-lowercase">Why must branch names be lowercase?</h3>
+</details><details class="faq"><summary><h3 id="why-must-branch-names-be-lowercase">Why must branch names be lowercase?</h3></summary>
 <p>For two reasons. First, Git usually stores branch refs as files under <code>.git/refs/heads/</code>, and the default file systems on macOS and Windows are case-insensitive: <code>Feature/login</code> and <code>feature/login</code> map to the same path there but are two different branches on Linux, so a repository that allows both can behave differently from one clone to the next. Second, a single spelling is easier to type, search and match: a tool that triggers on <code>release/*</code> doesn&rsquo;t also have to anticipate <code>Release/*</code>.</p>
-<h3 id="what-are-the-main-differences-between-v110-and-v100">What are the main differences between v1.1.0 and v1.0.0?</h3>
+</details><details class="faq"><summary><h3 id="what-are-the-main-differences-between-v110-and-v100">What are the main differences between v1.1.0 and v1.0.0?</h3></summary>
 <p>v1.1.0 adds <strong>AI Agent Source Prefixes</strong> as the primary new feature (see the next FAQ entry for why these were introduced). It also ships a versioned website with a version switcher so users can browse both the v1.0.0 and v1.1.0 specifications. All existing v1.0.0 branch names remain fully valid — no breaking changes.</p>
-<h3 id="why-add-ai-agent-source-prefixes">Why add AI Agent Source Prefixes?</h3>
+</details><details class="faq"><summary><h3 id="why-add-ai-agent-source-prefixes">Why add AI Agent Source Prefixes?</h3></summary>
 <p>AI coding agents (GitHub Copilot, Cursor, Claude Code, OpenAI Codex, etc.) are increasingly used to generate code and create pull requests. Each agent uses its own branch prefix (e.g., <code>copilot/</code>, <code>cursor/</code>). By standardizing these prefixes in the Conventional Branch specification, we enable:</p>
 <ol>
 <li><strong>Quick identification</strong> — reviewers and tools can immediately recognize AI-generated PRs</li>
@@ -574,32 +570,29 @@ Edit this page on GitHub</a>
 <li><strong>A registration standard</strong> — new AI agents can adopt a documented prefix instead of inventing ad-hoc patterns</li>
 </ol>
 <p>The <code>ai/</code> generic prefix is available for any AI agent that does not have a dedicated prefix, or for teams who prefer a vendor-neutral identifier. This is the key new feature released in <strong>v1.1.0</strong> — for a full summary of changes between versions, see the FAQ entry above.</p>
-<h3 id="my-ai-agent-names-branches-claude-or-codex-how-do-i-get-feature-instead">My AI agent names branches <code>claude/…</code> or <code>codex/…</code>. How do I get <code>feature/…</code> instead?</h3>
+</details><details class="faq"><summary><h3 id="my-ai-agent-names-branches-claude-or-codex-how-do-i-get-feature-instead">My AI agent names branches <code>claude/…</code> or <code>codex/…</code>. How do I get <code>feature/…</code> instead?</h3></summary>
 <p>Add this sentence to <code>AGENTS.md</code>, and to <code>CLAUDE.md</code> too if your repository has one:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">Branch names follow [<span class="nt">Conventional Branch</span>](<span class="na">https://conventionalbranch.org/</span>):
 </span></span><span class="line"><span class="cl">pick the type from the work (`feature/`, <span class="sb">`bugfix/`</span>, <span class="sb">`chore/`</span>...),
 </span></span><span class="line"><span class="cl">never your agent name.
 </span></span></code></pre></div><p>The full snippet is on the <a href="/enforce/#ai-coding-agents">enforcement page</a>.</p>
-<h3 id="how-should-i-handle-long-lived-branches-like-develop-or-staging">How should I handle long-lived branches like <code>develop</code> or <code>staging</code>?</h3>
+</details><details class="faq"><summary><h3 id="how-should-i-handle-long-lived-branches-like-develop-or-staging">How should I handle long-lived branches like <code>develop</code> or <code>staging</code>?</h3></summary>
 <p>Long-lived integration or environment branches that are part of the core specification (see the <code>trunk-branch</code> rule in the grammar) such as <code>main</code>, <code>master</code>, or <code>develop</code> are treated as trunk branches and do not require a prefix. Teams may additionally choose to treat other long-lived branches (for example, <code>staging</code> or <code>production</code>) as “trunk-like” branches by convention, but these are team-specific extensions outside the formal grammar. In all cases, such branches should be named consistently across your project.</p>
-<h3 id="what-tools-can-be-used-to-automatically-identify-if-a-team-member-does-not-meet-this-specification">What tools can be used to automatically identify if a team member does not meet this specification?</h3>
+</details><details class="faq"><summary><h3 id="what-tools-can-be-used-to-automatically-identify-if-a-team-member-does-not-meet-this-specification">What tools can be used to automatically identify if a team member does not meet this specification?</h3></summary>
 <p>You can use <a href="https://github.com/commit-check/commit-check">commit-check</a> to check branch specification or <a href="https://github.com/commit-check/commit-check-action">commit-check-action</a> if your code is hosted on GitHub.</p>
-
+</details>
     </article>
   </div>
 </section>
-<section class="checker" aria-labelledby="checker-label" data-checker>
+<section id="checker" class="checker" aria-labelledby="checker-label" data-checker>
   <div class="container">
     <div class="checker__top">
       <h2 id="checker-label" class="checker__label"><label for="checker-input">Try a branch name</label></h2>
       <div class="checker__examples" role="group" aria-label="Examples">
         <span class="checker__examples-label" aria-hidden="true">Examples</span>
         <button type="button" class="chip" data-example="fix/header-bug">fix/header-bug</button>
-        <button type="button" class="chip" data-example="release/v1.2.0">release/v1.2.0</button>
-        <button type="button" class="chip" data-example="claude/refactor-auth-flow">claude/refactor-auth-flow</button>
         <button type="button" class="chip" data-example="main">main</button>
         <button type="button" class="chip" data-example="Feature/Add-Login">Feature/Add-Login</button>
-        <button type="button" class="chip" data-example="feature/new--login">feature/new--login</button>
       </div>
     </div>
 
@@ -614,25 +607,11 @@ Edit this page on GitHub</a>
     </div>
 
     <div class="checker__result">
-      <div class="checker__readings" data-readings>
-        <div class="reading">
-          <span class="reading__label">A person reads</span>
-          <p class="reading__person" data-person>A new feature: <em>“add login page”</em></p>
-        </div>
-        <div class="reading">
-          <span class="reading__label">A machine parses</span>
-          <pre class="reading__json" data-json>{
-  <span class="tok-k">"type"</span>: <span class="tok-s">"feature"</span>,
-  <span class="tok-k">"category"</span>: <span class="tok-s">"purpose"</span>,
-  <span class="tok-k">"description"</span>: <span class="tok-s">"add-login-page"</span>
-}</pre>
-        </div>
-        <div class="reading">
-          <span class="reading__label">A pipeline can</span>
-          <p class="reading__pipeline" data-pipeline>Run the full test suite; deploy a preview environment.</p>
-          <span class="reading__note">A common mapping — adapt it to your own pipeline.</span>
-        </div>
-      </div>
+      <p id="checker-status" class="checker__status" data-status>
+        <span class="checker__status-icon"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
+</span>
+        <span data-status-text>Conforms to Conventional Branch 1.1.0</span>
+      </p>
       <div class="checker__error" data-error hidden>
         <span class="checker__error-icon"><svg class="icon icon--x-circle" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
 </span>
@@ -645,21 +624,10 @@ Edit this page on GitHub</a>
       <div class="checker__empty" data-empty hidden>
         <p>Type a branch name — for example <span class="mono">feature/add-login-page</span></p>
       </div>
-    </div>
-
-    <div class="checker__foot">
-      <p id="checker-status" class="checker__status" data-status>
-        <span class="checker__status-icon checker__status-icon--ok"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
-</span>
-        <span class="checker__status-icon checker__status-icon--bad"><svg class="icon icon--x-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
-</span>
-        <span data-status-text>Conforms to Conventional Branch 1.1.0</span>
-      </p>
-      <p class="checker__note">Checked in your browser against the regex published in <a href="/spec.json">spec.json</a> — the same one every enforcement config uses.</p>
       <span class="visually-hidden" role="status" aria-live="polite" data-announce></span>
     </div>
   </div>
-  <script type="application/json" data-checker-data>{"labels":{"missing":"missing type/","trunk":"trunk branch"},"messages":{"chars":"Only a–z, 0–9, hyphens and dots are allowed.","doubleDot":"Consecutive dots aren’t allowed.","doubleHyphen":"Consecutive hyphens aren’t allowed.","empty":"The description is empty — say what the work does.","grammar":"This doesn’t match the grammar.","hyphenDot":"A hyphen can’t sit next to a dot.","leading":"The description can’t start with a hyphen or a dot.","missingType":"Missing a type. Names take the form \u003ctype\u003e/\u003cdescription\u003e.","slash":"Use one slash only, between the type and the description.","space":"Spaces aren’t allowed — join words with hyphens.","trailing":"The description can’t end with a hyphen or a dot.","underscore":"Underscores aren’t allowed — use hyphens between words.","unknownType":"“{type}/” isn’t one of the Conventional Branch types.","uppercase":"Uppercase letters aren’t allowed — branch names are lowercase."},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"Doesn’t conform to Conventional Branch 1.1.0","ok":"Conforms to Conventional Branch 1.1.0","waiting":"Waiting for a branch name"},"trunk":["main","master","develop"],"trunkReading":{"human":"no prefix needed","person":"The trunk","pipeline":"Treat it as the integration target that every other branch merges into."},"types":[{"aliases":["feat"],"category":"purpose","person":"A new feature","pipeline":"Run the full test suite; deploy a preview environment.","type":"feature"},{"aliases":["fix"],"category":"purpose","person":"A bug fix","pipeline":"Run the regression tests.","type":"bugfix"},{"aliases":[],"category":"purpose","person":"An urgent fix","pipeline":"Require a security scan or an extra approval before merge.","type":"hotfix"},{"aliases":[],"category":"purpose","person":"Release preparation","pipeline":"Trigger the release-candidate pipeline; deploy to staging.","type":"release"},{"aliases":[],"category":"purpose","person":"A chore","pipeline":"Skip the preview deployment.","type":"chore"},{"aliases":[],"category":"ai-source","person":"Work by an AI agent","pipeline":"Run a heavier security, license and lint suite; require a human approval.","type":"ai"},{"aliases":[],"category":"ai-source","person":"Work by Claude Code","pipeline":"Run a heavier security, license and lint suite; require a human approval.","type":"claude"},{"aliases":[],"category":"ai-source","person":"Work by OpenAI Codex","pipeline":"Run a heavier security, license and lint suite; require a human approval.","type":"codex"},{"aliases":[],"category":"ai-source","person":"Work by GitHub Copilot","pipeline":"Run a heavier security, license and lint suite; require a human approval.","type":"copilot"},{"aliases":[],"category":"ai-source","person":"Work by Cursor","pipeline":"Run a heavier security, license and lint suite; require a human approval.","type":"cursor"}]}</script>
+  <script type="application/json" data-checker-data>{"labels":{"missing":"missing type/","trunk":"trunk branch"},"messages":{"chars":"Only a–z, 0–9, hyphens and dots are allowed.","doubleDot":"Consecutive dots aren’t allowed.","doubleHyphen":"Consecutive hyphens aren’t allowed.","empty":"The description is empty — say what the work does.","grammar":"This doesn’t match the grammar.","hyphenDot":"A hyphen can’t sit next to a dot.","leading":"The description can’t start with a hyphen or a dot.","missingType":"Missing a type. Names take the form \u003ctype\u003e/\u003cdescription\u003e.","slash":"Use one slash only, between the type and the description.","space":"Spaces aren’t allowed — join words with hyphens.","trailing":"The description can’t end with a hyphen or a dot.","underscore":"Underscores aren’t allowed — use hyphens between words.","unknownType":"“{type}/” isn’t one of the Conventional Branch types.","uppercase":"Uppercase letters aren’t allowed — branch names are lowercase."},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"Doesn’t conform to Conventional Branch 1.1.0","ok":"Conforms to Conventional Branch 1.1.0","waiting":"Waiting for a branch name"},"trunk":["main","master","develop"],"types":[{"aliases":["feat"],"type":"feature"},{"aliases":["fix"],"type":"bugfix"},{"aliases":[],"type":"hotfix"},{"aliases":[],"type":"release"},{"aliases":[],"type":"chore"},{"aliases":[],"type":"ai"},{"aliases":[],"type":"claude"},{"aliases":[],"type":"codex"},{"aliases":[],"type":"copilot"},{"aliases":[],"type":"cursor"}]}</script>
 </section>
 <section class="section" id="why" aria-labelledby="why-title">
   <div class="container">
@@ -667,19 +635,9 @@ Edit this page on GitHub</a>
       <h2 id="why-title" class="section__title">Why it exists</h2>
       <p class="section__lead">Most teams already have a branch naming habit, but it lives in someone’s head and is enforced by hand in code review. Conventional Branch writes it down precisely enough for people to follow and for tools to check.</p>
     </div>
-    <ul class="principles">
-      <li class="principle">
-        <h3 class="principle__title">Stable versions</h3>
-        <p class="principle__body">Each release is frozen the day it’s published. Pin <code>/v1.1.0/spec.json</code> and nothing your tools accept changes until you choose to upgrade.</p>
-      </li>
-      <li class="principle">
-        <h3 class="principle__title">Tested examples</h3>
-        <p class="principle__body">A conformance suite runs on every pull request. The examples in all 12 languages, the badge, llms.txt and every copy-paste config are tested against spec.json, so none of them can drift.</p>
-      </li>
-    </ul>
   </div>
 </section>
-<section class="section section--paper2" id="adopt" aria-labelledby="adopt-title">
+<section class="section section--tight" id="adopt" aria-labelledby="adopt-title">
   <div class="container">
     <div class="section__head">
       <h2 id="adopt-title" class="section__title">Adopt it in three steps</h2>

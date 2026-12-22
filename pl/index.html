@@ -181,13 +181,21 @@
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__title">Conventional Branch</h1>
       <p class="hero__lead">Specyfikacja dodawania znaczenia czytelnego dla ludzi i maszyn do gałęzi</p>
-      <div class="hero__actions">
-        <a class="button button--primary" href="#spec">Przeczytaj specyfikację</a>
-        <a class="button button--secondary" href="/enforce/">Wdróż w swoim repozytorium</a>
+    </div>
+    <div class="hero__example" style="--chars: 22">
+      <p class="hero__name">feature<span class="hero__slash">/</span>add-login-page</p>
+      <div class="hero__brackets" aria-hidden="true">
+        <span class="bracket" style="--len: 7"><span class="bracket__label">typ</span></span>
+        <span class="bracket bracket--sep"></span>
+        <span class="bracket" style="--len: 14"><span class="bracket__label">opis</span></span>
       </div>
     </div>
-    <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
-</span>
+    <a class="hero__try" href="#checker">Wypróbuj nazwę gałęzi<svg class="icon icon--arrow-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+</a>
+    <div class="hero__actions">
+      <a class="button button--primary" href="#spec">Przeczytaj specyfikację</a>
+      <a class="button button--secondary" href="/enforce/">Wdróż w swoim repozytorium</a>
+    </div>
   </div>
 </section>
 <section class="adopters" aria-labelledby="adopters-label">
@@ -198,18 +206,6 @@
       <li><a href="https://github.com/ministryofjustice/hmpps-electronic-monitoring-data-insights-ui/blob/main/AGENTS.md">UK Ministry of Justice</a></li>
       <li><a href="https://github.com/ONSdigital/scalelink/blob/develop/docs/branch_and_deploy_guide.md">UK Office for National Statistics</a></li>
       <li><a href="https://github.com/ORNLSlicer/ORNLSlicer/blob/develop/docs/contributing/conventional-branch.md">Oak Ridge National Laboratory</a></li>
-      <li><a href="https://github.com/cadet/CADET-RDM/blob/main/CONTRIBUTING.md">Forschungszentrum Jülich</a></li>
-      <li><a href="https://github.com/ByteDance-Seed/cryofm/blob/main/CONTRIBUTING.md">ByteDance Seed</a></li>
-      <li><a href="https://github.com/neondatabase/ui/blob/main/CONTRIBUTING.md">Neon</a></li>
-      <li><a href="https://github.com/quarkusio/pt.quarkus.io/blob/main/CONTRIBUTING.md">Quarkus</a></li>
-      <li><a href="https://github.com/ror-community/ror-site/blob/master/README.md">Research Organization Registry</a></li>
-      <li><a href="https://github.com/RSE-Sheffield/SORT/blob/main/CONTRIBUTING.md">University of Sheffield</a></li>
-      <li><a href="https://github.com/ansible/metrics-utility/blob/devel/docs/CONTRIBUTING.md">Ansible</a></li>
-      <li><a href="https://github.com/sanity-io/sdk/blob/main/CONTRIBUTING.md">Sanity</a></li>
-      <li><a href="https://github.com/Enedis-OSS/tic4eebus/blob/main/CONTRIBUTING.md">Enedis</a></li>
-      <li><a href="https://github.com/bcgov/nr-pies/blob/main/branch.helper.mts">Government of British Columbia</a></li>
-      <li><a href="https://github.com/incubateur-ademe/territoires-en-transitions/blob/main/README.md">ADEME</a></li>
-      <li><a href="https://github.com/amagovpt/udata-pt/blob/main/CLAUDE.md">ARTE Portugal</a></li>
       <li class="adopters__all"><a href="/about/#projects-using-conventional-branch">Wszyscy użytkownicy<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
 </a></li>
     </ul>
@@ -516,7 +512,7 @@ Edytuj tę stronę na GitHubie</a>
 <pre data-snippet="agent_skill"><code class="language-bash">npx skills add conventional-branch/conventional-branch --skill conventional-branch</code></pre>
 
 <h2 id="faq">FAQ</h2>
-<h3 id="czym-jest-nazwa-gałęzi">Czym jest nazwa gałęzi?</h3>
+<details class="faq"><summary><h3 id="czym-jest-nazwa-gałęzi">Czym jest nazwa gałęzi?</h3></summary>
 <p>Nazwa gałęzi to etykieta, którą Git nadaje linii rozwoju, na przykład <code>main</code> lub <code>feature/add-login-page</code>; Git przechowuje ją jako referencję (ref) w <code>refs/heads/</code>. Git akceptuje bardzo różne nazwy, więc sama nazwa gałęzi nie mówi nic pewnego o pracy, która się na niej odbywa. Conventional Branch nadaje jej strukturę <code>&lt;typ&gt;/&lt;opis&gt;</code>: typ, który mówi, czemu służy praca, a po nim krótki opis małymi literami, ze słowami oddzielonymi myślnikami. Na przykład:</p>
 <ul>
 <li><code>feature/add-login-page</code></li>
@@ -524,14 +520,14 @@ Edytuj tę stronę na GitHubie</a>
 <li><code>release/v1.2.0</code></li>
 </ul>
 <p>Gałęzie główne (<code>main</code>, <code>master</code>, <code>develop</code>) nie używają prefiksu.</p>
-<h3 id="jak-nazwać-gałąź-feature">Jak nazwać gałąź feature?</h3>
+</details><details class="faq"><summary><h3 id="jak-nazwać-gałąź-feature">Jak nazwać gałąź feature?</h3></summary>
 <p>Zacznij ją od <code>feature/</code> lub krótkiego aliasu <code>feat/</code> i opisz funkcję po ukośniku. Jeśli praca ma bilet w twoim narzędziu zarządzania projektami, dołącz jego numer. Na przykład:</p>
 <ul>
 <li><code>feature/add-login-page</code></li>
 <li><code>feat/add-login-page</code></li>
 <li><code>feature/issue-123-new-login</code></li>
 </ul>
-<h3 id="czym-jest-gałąź-chore">Czym jest gałąź chore?</h3>
+</details><details class="faq"><summary><h3 id="czym-jest-gałąź-chore">Czym jest gałąź chore?</h3></summary>
 <p>Gałąź <code>chore/</code> służy do zadań niezwiązanych z kodem, takich jak aktualizacja zależności lub dokumentacji. Typów gałęzi jest celowo mniej niż typów Conventional Commits (zobacz niżej), więc tego rodzaju prace utrzymaniowe trafiają do <code>chore/</code>. Na przykład:</p>
 <ul>
 <li><code>chore/update-dependencies</code></li>
@@ -539,7 +535,7 @@ Edytuj tę stronę na GitHubie</a>
 <li><code>chore/update-generated-files</code></li>
 </ul>
 <p>Niektóre boty aktualizujące zależności, takie jak Renovate, również można skonfigurować tak, aby używały tego prefiksu; zobacz <a href="/enforce/#name-them-to-fit">Boty i automatyzacja</a>.</p>
-<h3 id="jak-nazwać-gałąź-release">Jak nazwać gałąź release?</h3>
+</details><details class="faq"><summary><h3 id="jak-nazwać-gałąź-release">Jak nazwać gałąź release?</h3></summary>
 <p>Użyj <code>release/</code>, a po nim tego, co gałąź przygotowuje, zwykle numeru wersji. Kropki są dozwolone, ale nie na początku ani na końcu opisu i nie obok myślnika:</p>
 <ul>
 <li><code>release/v1.2.0</code> — prawidłowa</li>
@@ -547,26 +543,26 @@ Edytuj tę stronę na GitHubie</a>
 <li><code>release/v1.-2.0</code> — nieprawidłowa: myślnik obok kropki</li>
 </ul>
 <p>Spójny prefiks pozwala też potokowi reagować na <code>release/*</code>, na przykład automatycznie wdrażać z gałęzi wydania.</p>
-<h3 id="jak-nazwać-gałąź-hotfix">Jak nazwać gałąź hotfix?</h3>
+</details><details class="faq"><summary><h3 id="jak-nazwać-gałąź-hotfix">Jak nazwać gałąź hotfix?</h3></summary>
 <p>Użyj <code>hotfix/</code> dla pilnej poprawki, a <code>bugfix/</code> (lub <code>fix/</code>) dla poprawki, która nie jest pilna. Opisz, co jest poprawiane, i dołącz numer biletu, jeśli istnieje. Na przykład:</p>
 <ul>
 <li><code>hotfix/security-patch</code></li>
 <li><code>hotfix/issue-123-security-patch</code></li>
 <li><code>bugfix/fix-header-bug</code> — dla poprawki, która nie jest pilna</li>
 </ul>
-<h3 id="jak-conventional-branch-ma-się-do-conventional-commits">Jak Conventional Branch ma się do Conventional Commits?</h3>
+</details><details class="faq"><summary><h3 id="jak-conventional-branch-ma-się-do-conventional-commits">Jak Conventional Branch ma się do Conventional Commits?</h3></summary>
 <p>Conventional Branch jest zainspirowany przez <a href="https://www.conventionalcommits.org">Conventional Commits</a> i podąża za podobną filozofią: wprowadzenie struktury czytelnej dla ludzi i maszyn do metadanych Git. Podczas gdy Conventional Commits standaryzuje wiadomości commitów, Conventional Branch standaryzuje nazwy gałęzi. Obie specyfikacje naturalnie się uzupełniają.</p>
-<h3 id="czy-conventional-branch-wymyśliło-te-prefiksy">Czy Conventional Branch wymyśliło te prefiksy?</h3>
+</details><details class="faq"><summary><h3 id="czy-conventional-branch-wymyśliło-te-prefiksy">Czy Conventional Branch wymyśliło te prefiksy?</h3></summary>
 <p>Nie. Prefiksy takie jak <code>feature/</code>, <code>hotfix/</code> i <code>release/</code> spopularyzowało około 2010 roku narzędzie <a href="https://github.com/nvie/gitflow">git-flow</a>; są też domyślne w narzędziach takich jak <a href="https://support.atlassian.com/bitbucket-cloud/docs/configure-a-projects-branching-model/">model gałęzi Bitbucket</a>. Conventional Branch opiera się na tej praktyce, zamiast ją zastępować. Dodaje precyzyjną definicję, którą mogą współdzielić ludzie i narzędzia: stały zestaw typów, formalną gramatykę, wyrażenie regularne do walidacji opublikowane w <a href="/spec.json"><code>spec.json</code></a> oraz przypadki zgodności, dzięki czemu każdy walidator akceptuje dokładnie te same nazwy.</p>
-<h3 id="dlaczego-typy-gałęzi-nie-są-tak-szczegółowe-jak-w-conventional-commits-np-build-ci-docs-style-refactor">Dlaczego typy gałęzi nie są tak szczegółowe jak w Conventional Commits (np. <code>build</code>, <code>ci</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>)?</h3>
+</details><details class="faq"><summary><h3 id="dlaczego-typy-gałęzi-nie-są-tak-szczegółowe-jak-w-conventional-commits-np-build-ci-docs-style-refactor">Dlaczego typy gałęzi nie są tak szczegółowe jak w Conventional Commits (np. <code>build</code>, <code>ci</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>)?</h3></summary>
 <p>Gałęzie różnią się od commitów — są tymczasowe i używane głównie do momentu scalenia. Wprowadzenie zbyt wielu typów dla gałęzi byłoby niepotrzebne i utrudniłoby ich zarządzanie oraz zapamiętywanie.</p>
-<h3 id="czy-mogę-zdefiniować-własne-typy-gałęzi-poza-wymienionymi">Czy mogę zdefiniować własne typy gałęzi poza wymienionymi?</h3>
+</details><details class="faq"><summary><h3 id="czy-mogę-zdefiniować-własne-typy-gałęzi-poza-wymienionymi">Czy mogę zdefiniować własne typy gałęzi poza wymienionymi?</h3></summary>
 <p>Tak, jako rozszerzenie na poziomie zespołu. Typy w gramatyce to te, które akceptuje każde zgodne narzędzie, dlatego gałąź taka jak <code>unknown/some-task</code> jest nieprawidłowa według samej specyfikacji. Zespół, który potrzebuje dodatkowych typów (np. <code>experiment/</code>), powinien jawnie dodać je do swojego walidatora (na przykład w <code>allow_branch_types</code> w <a href="/enforce/#commit-check">commit-check</a>) i opisać je w dokumentacji, aby członkowie zespołu i zautomatyzowane narzędzia działali zgodnie. Na przykład repozytorium samej specyfikacji dodaje w swojej <a href="https://github.com/conventional-branch/conventional-branch/blob/main/commit-check.toml">konfiguracji commit-check</a> typ <code>dependabot/</code> dla gałęzi tworzonych przez Dependabot.</p>
-<h3 id="dlaczego-nazwy-gałęzi-muszą-być-pisane-małymi-literami">Dlaczego nazwy gałęzi muszą być pisane małymi literami?</h3>
+</details><details class="faq"><summary><h3 id="dlaczego-nazwy-gałęzi-muszą-być-pisane-małymi-literami">Dlaczego nazwy gałęzi muszą być pisane małymi literami?</h3></summary>
 <p>Z dwóch powodów. Po pierwsze, Git zwykle przechowuje referencje gałęzi jako pliki w <code>.git/refs/heads/</code>, a domyślne systemy plików macOS i Windows nie rozróżniają wielkości liter: <code>Feature/login</code> i <code>feature/login</code> wskazują tam tę samą ścieżkę, a w Linuksie są dwiema różnymi gałęziami. Repozytorium, które dopuszcza obie formy, może więc zachowywać się różnie w zależności od klonu. Po drugie, jedna pisownia jest łatwiejsza do wpisania, wyszukania i dopasowania: narzędzie uruchamiane dla <code>release/*</code> nie musi uwzględniać także <code>Release/*</code>.</p>
-<h3 id="jakie-są-główne-różnice-między-v110-a-v100">Jakie są główne różnice między v1.1.0 a v1.0.0?</h3>
+</details><details class="faq"><summary><h3 id="jakie-są-główne-różnice-między-v110-a-v100">Jakie są główne różnice między v1.1.0 a v1.0.0?</h3></summary>
 <p>v1.1.0 dodaje <strong>Prefiksy źródła agenta AI</strong> jako główną nową funkcję (dlaczego je wprowadzono, wyjaśnia następne pytanie w FAQ). Oferuje również witrynę z wersjonowaniem z przełącznikiem wersji, umożliwiającym użytkownikom przeglądanie specyfikacji v1.0.0 i v1.1.0. Wszystkie istniejące nazwy gałęzi v1.0.0 pozostają w pełni ważne — bez zmian łamiących zgodność.</p>
-<h3 id="dlaczego-dodać-prefiksy-źródła-agenta-ai">Dlaczego dodać prefiksy źródła agenta AI?</h3>
+</details><details class="faq"><summary><h3 id="dlaczego-dodać-prefiksy-źródła-agenta-ai">Dlaczego dodać prefiksy źródła agenta AI?</h3></summary>
 <p>Agenci kodujący AI (GitHub Copilot, Cursor, Claude Code, OpenAI Codex itp.) są coraz częściej używani do generowania kodu i tworzenia pull requestów. Każdy agent używa własnego prefiksu gałęzi (np. <code>copilot/</code>, <code>cursor/</code>). Poprzez standaryzację tych prefiksów w specyfikacji Conventional Branch, umożliwiamy:</p>
 <ol>
 <li><strong>Szybką identyfikację</strong> — recenzenci i narzędzia mogą natychmiast rozpoznać PRy generowane przez AI</li>
@@ -574,32 +570,29 @@ Edytuj tę stronę na GitHubie</a>
 <li><strong>Standard rejestracji</strong> — nowi agenci AI mogą przyjąć udokumentowany prefiks zamiast wymyślać tymczasowe wzorce</li>
 </ol>
 <p>Generyczny prefiks <code>ai/</code> jest dostępny dla każdego agenta AI bez dedykowanego prefiksu lub dla zespołów, które preferują neutralnego dostawcę. To kluczowa nowa funkcja wydana w <strong>v1.1.0</strong> — pełne podsumowanie zmian między wersjami znajduje się w powyższym pytaniu FAQ.</p>
-<h3 id="mój-agent-ai-nazywa-gałęzie-claude-lub-codex-jak-uzyskać-feature">Mój agent AI nazywa gałęzie <code>claude/…</code> lub <code>codex/…</code>. Jak uzyskać <code>feature/…</code>?</h3>
+</details><details class="faq"><summary><h3 id="mój-agent-ai-nazywa-gałęzie-claude-lub-codex-jak-uzyskać-feature">Mój agent AI nazywa gałęzie <code>claude/…</code> lub <code>codex/…</code>. Jak uzyskać <code>feature/…</code>?</h3></summary>
 <p>Dodaj tę instrukcję do <code>AGENTS.md</code>, a także do <code>CLAUDE.md</code>, jeśli jest w Twoim repozytorium:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">Branch names follow [<span class="nt">Conventional Branch</span>](<span class="na">https://conventionalbranch.org/</span>):
 </span></span><span class="line"><span class="cl">pick the type from the work (`feature/`, <span class="sb">`bugfix/`</span>, <span class="sb">`chore/`</span>...),
 </span></span><span class="line"><span class="cl">never your agent name.
 </span></span></code></pre></div><p>Pełny fragment znajdziesz na <a href="/enforce/#ai-coding-agents">stronie o egzekwowaniu</a>.</p>
-<h3 id="jak-radzić-sobie-z-długo-żyjącymi-gałęziami-takimi-jak-develop-lub-staging">Jak radzić sobie z długo żyjącymi gałęziami, takimi jak <code>develop</code> lub <code>staging</code>?</h3>
+</details><details class="faq"><summary><h3 id="jak-radzić-sobie-z-długo-żyjącymi-gałęziami-takimi-jak-develop-lub-staging">Jak radzić sobie z długo żyjącymi gałęziami, takimi jak <code>develop</code> lub <code>staging</code>?</h3></summary>
 <p>Długo żyjące gałęzie integracyjne lub środowiskowe (np. <code>develop</code>, <code>staging</code>, <code>production</code>) są w praktyce często traktowane jak gałęzie główne i nie wymagają prefiksu, o ile w danym projekcie zostanie to jasno ustalone. Formalna gramatyka ABNF definiuje jednak gałąź główną (<code>trunk-branch</code>) jedynie jako <code>main</code>, <code>master</code> lub <code>develop</code>, a dodatkowe nazwy (takie jak <code>staging</code> czy <code>production</code>) są opcjonalnymi konwencjami specyficznymi dla projektu, które należy odpowiednio udokumentować i skonfigurować w narzędziach.</p>
-<h3 id="jakich-narzędzi-można-użyć-aby-automatycznie-sprawdzić-czy-członek-zespołu-nie-spełnia-tej-specyfikacji">Jakich narzędzi można użyć, aby automatycznie sprawdzić, czy członek zespołu nie spełnia tej specyfikacji?</h3>
+</details><details class="faq"><summary><h3 id="jakich-narzędzi-można-użyć-aby-automatycznie-sprawdzić-czy-członek-zespołu-nie-spełnia-tej-specyfikacji">Jakich narzędzi można użyć, aby automatycznie sprawdzić, czy członek zespołu nie spełnia tej specyfikacji?</h3></summary>
 <p>Możesz użyć <a href="https://github.com/commit-check/commit-check">commit-check</a> do sprawdzania specyfikacji gałęzi lub <a href="https://github.com/commit-check/commit-check-action">commit-check-action</a>, jeśli twój kod jest hostowany na GitHub.</p>
-
+</details>
     </article>
   </div>
 </section>
-<section class="checker" aria-labelledby="checker-label" data-checker>
+<section id="checker" class="checker" aria-labelledby="checker-label" data-checker>
   <div class="container">
     <div class="checker__top">
       <h2 id="checker-label" class="checker__label"><label for="checker-input">Wypróbuj nazwę gałęzi</label></h2>
       <div class="checker__examples" role="group" aria-label="Przykłady">
         <span class="checker__examples-label" aria-hidden="true">Przykłady</span>
         <button type="button" class="chip" data-example="fix/header-bug">fix/header-bug</button>
-        <button type="button" class="chip" data-example="release/v1.2.0">release/v1.2.0</button>
-        <button type="button" class="chip" data-example="claude/refactor-auth-flow">claude/refactor-auth-flow</button>
         <button type="button" class="chip" data-example="main">main</button>
         <button type="button" class="chip" data-example="Feature/Add-Login">Feature/Add-Login</button>
-        <button type="button" class="chip" data-example="feature/new--login">feature/new--login</button>
       </div>
     </div>
 
@@ -614,25 +607,11 @@ Edytuj tę stronę na GitHubie</a>
     </div>
 
     <div class="checker__result">
-      <div class="checker__readings" data-readings>
-        <div class="reading">
-          <span class="reading__label">Człowiek czyta</span>
-          <p class="reading__person" data-person>Nowa funkcja: <em>“add login page”</em></p>
-        </div>
-        <div class="reading">
-          <span class="reading__label">Maszyna parsuje</span>
-          <pre class="reading__json" data-json>{
-  <span class="tok-k">"type"</span>: <span class="tok-s">"feature"</span>,
-  <span class="tok-k">"category"</span>: <span class="tok-s">"purpose"</span>,
-  <span class="tok-k">"description"</span>: <span class="tok-s">"add-login-page"</span>
-}</pre>
-        </div>
-        <div class="reading">
-          <span class="reading__label">Pipeline może</span>
-          <p class="reading__pipeline" data-pipeline>Uruchom pełny zestaw testów; wdróż środowisko podglądu.</p>
-          <span class="reading__note">Typowe przypisanie — dostosuj je do własnego pipeline’u.</span>
-        </div>
-      </div>
+      <p id="checker-status" class="checker__status" data-status>
+        <span class="checker__status-icon"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
+</span>
+        <span data-status-text>Zgodna z Conventional Branch 1.1.0</span>
+      </p>
       <div class="checker__error" data-error hidden>
         <span class="checker__error-icon"><svg class="icon icon--x-circle" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
 </span>
@@ -645,21 +624,10 @@ Edytuj tę stronę na GitHubie</a>
       <div class="checker__empty" data-empty hidden>
         <p>Wpisz nazwę gałęzi, na przykład <span class="mono">feature/add-login-page</span></p>
       </div>
-    </div>
-
-    <div class="checker__foot">
-      <p id="checker-status" class="checker__status" data-status>
-        <span class="checker__status-icon checker__status-icon--ok"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
-</span>
-        <span class="checker__status-icon checker__status-icon--bad"><svg class="icon icon--x-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
-</span>
-        <span data-status-text>Zgodna z Conventional Branch 1.1.0</span>
-      </p>
-      <p class="checker__note">Sprawdzane w przeglądarce wyrażeniem regularnym opublikowanym w <a href="/spec.json">spec.json</a> — tym samym, którego używa każda konfiguracja egzekwowania.</p>
       <span class="visually-hidden" role="status" aria-live="polite" data-announce></span>
     </div>
   </div>
-  <script type="application/json" data-checker-data>{"labels":{"missing":"brak type/","trunk":"gałąź główna"},"messages":{"chars":"Dozwolone są tylko a–z, 0–9, łączniki i kropki.","doubleDot":"Kolejne kropki są niedozwolone.","doubleHyphen":"Kolejne łączniki są niedozwolone.","empty":"Opis jest pusty — napisz, co robi ta praca.","grammar":"Nie pasuje do gramatyki.","hyphenDot":"Łącznik nie może stać obok kropki.","leading":"Opis nie może zaczynać się łącznikiem ani kropką.","missingType":"Brak typu. Nazwy mają postać \u003ctype\u003e/\u003cdescription\u003e.","slash":"Tylko jeden ukośnik, między typem a opisem.","space":"Spacje są niedozwolone — łącz słowa łącznikami.","trailing":"Opis nie może kończyć się łącznikiem ani kropką.","underscore":"Podkreślenia są niedozwolone — używaj łączników między słowami.","unknownType":"„{type}/” nie jest jednym z typów Conventional Branch.","uppercase":"Wielkie litery są niedozwolone — nazwy gałęzi pisze się małymi literami."},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"Niezgodna z Conventional Branch 1.1.0","ok":"Zgodna z Conventional Branch 1.1.0","waiting":"Czekam na nazwę gałęzi"},"trunk":["main","master","develop"],"trunkReading":{"human":"prefiks niepotrzebny","person":"Gałąź główna","pipeline":"Traktuj ją jako cel integracji, do którego scalane są wszystkie inne gałęzie."},"types":[{"aliases":["feat"],"category":"purpose","person":"Nowa funkcja","pipeline":"Uruchom pełny zestaw testów; wdróż środowisko podglądu.","type":"feature"},{"aliases":["fix"],"category":"purpose","person":"Poprawka błędu","pipeline":"Uruchom testy regresji.","type":"bugfix"},{"aliases":[],"category":"purpose","person":"Pilna poprawka","pipeline":"Przed scaleniem wymagaj skanu bezpieczeństwa lub dodatkowej akceptacji.","type":"hotfix"},{"aliases":[],"category":"purpose","person":"Przygotowanie wydania","pipeline":"Uruchom pipeline kandydata do wydania; wdróż na staging.","type":"release"},{"aliases":[],"category":"purpose","person":"Prace porządkowe","pipeline":"Pomiń wdrożenie podglądu.","type":"chore"},{"aliases":[],"category":"ai-source","person":"Praca agenta AI","pipeline":"Uruchom surowsze kontrole bezpieczeństwa, licencji i lint; wymagaj akceptacji człowieka.","type":"ai"},{"aliases":[],"category":"ai-source","person":"Praca agenta Claude Code","pipeline":"Uruchom surowsze kontrole bezpieczeństwa, licencji i lint; wymagaj akceptacji człowieka.","type":"claude"},{"aliases":[],"category":"ai-source","person":"Praca agenta OpenAI Codex","pipeline":"Uruchom surowsze kontrole bezpieczeństwa, licencji i lint; wymagaj akceptacji człowieka.","type":"codex"},{"aliases":[],"category":"ai-source","person":"Praca agenta GitHub Copilot","pipeline":"Uruchom surowsze kontrole bezpieczeństwa, licencji i lint; wymagaj akceptacji człowieka.","type":"copilot"},{"aliases":[],"category":"ai-source","person":"Praca agenta Cursor","pipeline":"Uruchom surowsze kontrole bezpieczeństwa, licencji i lint; wymagaj akceptacji człowieka.","type":"cursor"}]}</script>
+  <script type="application/json" data-checker-data>{"labels":{"missing":"brak type/","trunk":"gałąź główna"},"messages":{"chars":"Dozwolone są tylko a–z, 0–9, łączniki i kropki.","doubleDot":"Kolejne kropki są niedozwolone.","doubleHyphen":"Kolejne łączniki są niedozwolone.","empty":"Opis jest pusty — napisz, co robi ta praca.","grammar":"Nie pasuje do gramatyki.","hyphenDot":"Łącznik nie może stać obok kropki.","leading":"Opis nie może zaczynać się łącznikiem ani kropką.","missingType":"Brak typu. Nazwy mają postać \u003ctype\u003e/\u003cdescription\u003e.","slash":"Tylko jeden ukośnik, między typem a opisem.","space":"Spacje są niedozwolone — łącz słowa łącznikami.","trailing":"Opis nie może kończyć się łącznikiem ani kropką.","underscore":"Podkreślenia są niedozwolone — używaj łączników między słowami.","unknownType":"„{type}/” nie jest jednym z typów Conventional Branch.","uppercase":"Wielkie litery są niedozwolone — nazwy gałęzi pisze się małymi literami."},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"Niezgodna z Conventional Branch 1.1.0","ok":"Zgodna z Conventional Branch 1.1.0","waiting":"Czekam na nazwę gałęzi"},"trunk":["main","master","develop"],"types":[{"aliases":["feat"],"type":"feature"},{"aliases":["fix"],"type":"bugfix"},{"aliases":[],"type":"hotfix"},{"aliases":[],"type":"release"},{"aliases":[],"type":"chore"},{"aliases":[],"type":"ai"},{"aliases":[],"type":"claude"},{"aliases":[],"type":"codex"},{"aliases":[],"type":"copilot"},{"aliases":[],"type":"cursor"}]}</script>
 </section>
 <section class="section" id="why" aria-labelledby="why-title">
   <div class="container">
@@ -667,19 +635,9 @@ Edytuj tę stronę na GitHubie</a>
       <h2 id="why-title" class="section__title">Po co to jest</h2>
       <p class="section__lead">Większość zespołów ma już zwyczaj nazywania gałęzi, ale istnieje on tylko w czyjejś głowie i jest egzekwowany ręcznie podczas code review. Conventional Branch zapisuje go na tyle precyzyjnie, że ludzie mogą go stosować, a narzędzia sprawdzać.</p>
     </div>
-    <ul class="principles">
-      <li class="principle">
-        <h3 class="principle__title">Stabilne wersje</h3>
-        <p class="principle__body">Każde wydanie zostaje zamrożone w dniu publikacji. Przypnij <code>/v1.1.0/spec.json</code>, a to, co akceptują twoje narzędzia, nie zmieni się, dopóki sam nie zdecydujesz o aktualizacji.</p>
-      </li>
-      <li class="principle">
-        <h3 class="principle__title">Przetestowane przykłady</h3>
-        <p class="principle__body">Przy każdym pull requeście uruchamia się zestaw testów zgodności. Przykłady we wszystkich 12 językach, odznaka, llms.txt i każda konfiguracja do skopiowania są testowane względem spec.json, więc żadne z nich nie może się rozjechać.</p>
-      </li>
-    </ul>
   </div>
 </section>
-<section class="section section--paper2" id="adopt" aria-labelledby="adopt-title">
+<section class="section section--tight" id="adopt" aria-labelledby="adopt-title">
   <div class="container">
     <div class="section__head">
       <h2 id="adopt-title" class="section__title">Wdróż w trzech krokach</h2>

@@ -185,8 +185,14 @@
       <h1 id="hero-title" class="hero__title">Conventional Branch</h1>
       <p class="hero__lead">Une spécification pour ajouter un sens lisible par l&#39;humain et la machine aux branches</p>
     </div>
-    <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
-</span>
+    <div class="hero__example" style="--chars: 22">
+      <p class="hero__name">feature<span class="hero__slash">/</span>add-login-page</p>
+      <div class="hero__brackets" aria-hidden="true">
+        <span class="bracket" style="--len: 7"><span class="bracket__label">type</span></span>
+        <span class="bracket bracket--sep"></span>
+        <span class="bracket" style="--len: 14"><span class="bracket__label">description</span></span>
+      </div>
+    </div>
   </div>
 </section>
 <section id="spec" class="spec" aria-label="La spécification">
@@ -418,17 +424,17 @@ Modifier cette page sur GitHub</a>
 <pre data-snippet="agent_skill"><code class="language-bash">npx skills add conventional-branch/conventional-branch --skill conventional-branch</code></pre>
 
 <h2 id="faq">FAQ</h2>
-<h3 id="comment-conventional-branch-se-rapporte-t-il-à-conventional-commits-">Comment Conventional Branch se rapporte-t-il à Conventional Commits ?</h3>
+<details class="faq"><summary><h3 id="comment-conventional-branch-se-rapporte-t-il-à-conventional-commits-">Comment Conventional Branch se rapporte-t-il à Conventional Commits ?</h3></summary>
 <p>Conventional Branch est inspiré par <a href="https://www.conventionalcommits.org">Conventional Commits</a> et suit une philosophie similaire : apporter une structure lisible par les humains et les machines aux métadonnées Git. Tandis que Conventional Commits standardise les messages de commit, Conventional Branch standardise les noms de branches. Les deux spécifications se complètent naturellement.</p>
-<h3 id="pourquoi-les-types-de-branches-ne-sont-ils-pas-aussi-détaillés-que-les-conventional-commits-par-ex-build-ci-docs-style-refactor-">Pourquoi les types de branches ne sont-ils pas aussi détaillés que les Conventional Commits (par ex. <code>build</code>, <code>ci</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>) ?</h3>
+</details><details class="faq"><summary><h3 id="pourquoi-les-types-de-branches-ne-sont-ils-pas-aussi-détaillés-que-les-conventional-commits-par-ex-build-ci-docs-style-refactor-">Pourquoi les types de branches ne sont-ils pas aussi détaillés que les Conventional Commits (par ex. <code>build</code>, <code>ci</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>) ?</h3></summary>
 <p>Les branches sont différentes des commits : elles sont temporaires et principalement utilisées jusqu&rsquo;à leur fusion. Introduire trop de types pour les branches serait inutile et rendrait leur gestion et mémorisation plus difficiles.</p>
-<h3 id="puis-je-définir-mes-propres-types-de-branches-au-delà-de-ceux-listés-">Puis-je définir mes propres types de branches au-delà de ceux listés ?</h3>
+</details><details class="faq"><summary><h3 id="puis-je-définir-mes-propres-types-de-branches-au-delà-de-ceux-listés-">Puis-je définir mes propres types de branches au-delà de ceux listés ?</h3></summary>
 <p>Oui. La spécification définit un ensemble de types recommandés, mais les équipes peuvent définir des types personnalisés supplémentaires pour leur flux de travail. Il est cependant important de documenter clairement les types personnalisés afin que tous les membres de l&rsquo;équipe et les outils automatisés en soient informés.</p>
-<h3 id="comment-gérer-les-branches-à-longue-durée-de-vie-comme-develop-ou-staging-">Comment gérer les branches à longue durée de vie comme <code>develop</code> ou <code>staging</code> ?</h3>
+</details><details class="faq"><summary><h3 id="comment-gérer-les-branches-à-longue-durée-de-vie-comme-develop-ou-staging-">Comment gérer les branches à longue durée de vie comme <code>develop</code> ou <code>staging</code> ?</h3></summary>
 <p>Les branches d&rsquo;intégration ou d&rsquo;environnement à longue durée de vie (par ex., <code>develop</code> ou, de façon spécifique au projet, <code>staging</code>, <code>production</code>) sont traitées comme des branches principales et ne nécessitent pas de préfixe. Dans la grammaire formelle ci‑dessus, seules les branches <code>main</code>/<code>master</code>/<code>develop</code> sont normalisées en tant que <code>trunk-branch</code> ; d&rsquo;autres noms comme <code>staging</code> ou <code>production</code> relèvent d&rsquo;extensions propres au projet et doivent être documentés et configurés explicitement dans les outils de validation. Elles doivent être nommées de manière cohérente dans tout le projet.</p>
-<h3 id="quels-outils-peuvent-être-utilisés-pour-identifier-automatiquement-si-un-membre-de-léquipe-ne-respecte-pas-cette-spécification-">Quels outils peuvent être utilisés pour identifier automatiquement si un membre de l&rsquo;équipe ne respecte pas cette spécification ?</h3>
+</details><details class="faq"><summary><h3 id="quels-outils-peuvent-être-utilisés-pour-identifier-automatiquement-si-un-membre-de-léquipe-ne-respecte-pas-cette-spécification-">Quels outils peuvent être utilisés pour identifier automatiquement si un membre de l&rsquo;équipe ne respecte pas cette spécification ?</h3></summary>
 <p>Vous pouvez utiliser <a href="https://github.com/commit-check/commit-check">commit-check</a> pour vérifier la spécification des branches ou <a href="https://github.com/commit-check/commit-check-action">commit-check-action</a> si vos codes sont hébergés sur GitHub.</p>
-
+</details>
     </article>
   </div>
 </section>

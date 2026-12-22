@@ -185,8 +185,14 @@
       <h1 id="hero-title" class="hero__title">Conventional Branch</h1>
       <p class="hero__lead">ข้อกำหนดสำหรับการเพิ่มความหมายที่ทั้งมนุษย์และเครื่องจักรสามารถอ่านได้ให้กับชื่อ Branch</p>
     </div>
-    <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
-</span>
+    <div class="hero__example" style="--chars: 22">
+      <p class="hero__name">feature<span class="hero__slash">/</span>add-login-page</p>
+      <div class="hero__brackets" aria-hidden="true">
+        <span class="bracket" style="--len: 7"><span class="bracket__label">type</span></span>
+        <span class="bracket bracket--sep"></span>
+        <span class="bracket" style="--len: 14"><span class="bracket__label">description</span></span>
+      </div>
+    </div>
   </div>
 </section>
 <section id="spec" class="spec" aria-label="ข้อกำหนด">
@@ -418,17 +424,17 @@
 <pre data-snippet="agent_skill"><code class="language-bash">npx skills add conventional-branch/conventional-branch --skill conventional-branch</code></pre>
 
 <h2 id="คำถามทพบบอย">คำถามที่พบบ่อย</h2>
-<h3 id="conventional-branch-มความเกยวของกบ-conventional-commits-อยางไร">Conventional Branch มีความเกี่ยวข้องกับ Conventional Commits อย่างไร?</h3>
+<details class="faq"><summary><h3 id="conventional-branch-มความเกยวของกบ-conventional-commits-อยางไร">Conventional Branch มีความเกี่ยวข้องกับ Conventional Commits อย่างไร?</h3></summary>
 <p>Conventional Branch ได้รับแรงบันดาลใจมาจาก <a href="https://www.conventionalcommits.org">Conventional Commits</a> และปฏิบัติตามปรัชญาที่คล้ายคลึงกัน นั่นคือ การนำโครงสร้างที่ทั้งมนุษย์และเครื่องจักรสามารถอ่านได้มาใช้กับข้อมูลเมตา (Metadata) ของ Git ในขณะที่ Conventional Commits เป็นการสร้างมาตรฐานให้กับข้อความการคอมมิต (Commit messages) ตัว Conventional Branch จะเป็นการสร้างมาตรฐานให้กับชื่อ Branch ซึ่งข้อกำหนดทั้งสองนี้ต่างช่วยเสริมซึ่งกันและกันได้อย่างลงตัว</p>
-<h3 id="ทำไมประเภทของ-branch-ถงไมละเอยดเทา-conventional-commits-เชน-build-ci-docs-style-refactor">ทำไมประเภทของ Branch ถึงไม่ละเอียดเท่า Conventional Commits (เช่น <code>build</code>, <code>ci</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>)?</h3>
+</details><details class="faq"><summary><h3 id="ทำไมประเภทของ-branch-ถงไมละเอยดเทา-conventional-commits-เชน-build-ci-docs-style-refactor">ทำไมประเภทของ Branch ถึงไม่ละเอียดเท่า Conventional Commits (เช่น <code>build</code>, <code>ci</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>)?</h3></summary>
 <p>Branch มีความแตกต่างจากการคอมมิต (Commits) — Branch เป็นเพียงสิ่งชั่วคราวและส่วนใหญ่จะถูกใช้งานจนกว่าจะถูกนำไปรวม (Merged) เท่านั้น การแนะนำประเภทของ Branch ให้มีมากเกินไปนั้นถือเป็นสิ่งไม่จำเป็น และจะทำให้ยากต่อการจัดการและการจดจำ</p>
-<h3 id="ฉนสามารถกำหนดประเภทของ-branch-ดวยตวเองนอกเหนอจากรายการทระบไวไดหรอไม">ฉันสามารถกำหนดประเภทของ Branch ด้วยตัวเองนอกเหนือจากรายการที่ระบุไว้ได้หรือไม่?</h3>
+</details><details class="faq"><summary><h3 id="ฉนสามารถกำหนดประเภทของ-branch-ดวยตวเองนอกเหนอจากรายการทระบไวไดหรอไม">ฉันสามารถกำหนดประเภทของ Branch ด้วยตัวเองนอกเหนือจากรายการที่ระบุไว้ได้หรือไม่?</h3></summary>
 <p>ได้ ข้อกำหนดนี้เป็นเพียงการกำหนดชุดประเภทที่แนะนำไว้ แต่ละทีมสามารถกำหนดประเภทเพิ่มเติมที่ปรับแต่งเองเพื่อให้สอดคล้องกับเวิร์กโฟลว์ของตนได้ อย่างไรก็ตาม สิ่งสำคัญคือต้องจัดทำเอกสารสำหรับประเภทที่ปรับแต่งขึ้นมาใหม่อย่างชัดเจน เพื่อให้สมาชิกทุกคนในทีมและเครื่องมืออัตโนมัติต่างๆ รับทราบตรงกัน</p>
-<h3 id="ฉนควรจดการกบ-branch-ทมอายยาวนานอยาง-develop-หรอ-staging-อยางไร">ฉันควรจัดการกับ Branch ที่มีอายุยาวนานอย่าง <code>develop</code> หรือ <code>staging</code> อย่างไร?</h3>
+</details><details class="faq"><summary><h3 id="ฉนควรจดการกบ-branch-ทมอายยาวนานอยาง-develop-หรอ-staging-อยางไร">ฉันควรจัดการกับ Branch ที่มีอายุยาวนานอย่าง <code>develop</code> หรือ <code>staging</code> อย่างไร?</h3></summary>
 <p>Branch สำหรับการรวมโค้ดหรือสำหรับสภาพแวดล้อม (Environment branches) ที่มีอายุการใช้งานยาวนาน ซึ่งเป็นส่วนหนึ่งของข้อกำหนดหลัก (อ้างอิงถึงกฎ <code>trunk-branch</code> ในไวยากรณ์) เช่น <code>main</code>, <code>master</code> หรือ <code>develop</code> จะถูกจัดให้เป็น Branch หลัก (Trunk branches) และไม่จำเป็นต้องมีคำนำหน้า (Prefix) นอกจากนี้ แต่ละทีมยังอาจเลือกที่จะกำหนด Branch ที่มีอายุการใช้งานยาวนานอื่นๆ (ตัวอย่างเช่น <code>staging</code> หรือ <code>production</code>) ให้เป็น Branch ที่มีสถานะเสมือน Branch หลัก (“Trunk-like” branches) ตามธรรมเนียมปฏิบัติได้ แต่สิ่งเหล่านี้ถือเป็นส่วนขยายที่ขึ้นอยู่กับแต่ละทีมซึ่งอยู่นอกเหนือจากข้อกำหนดของรูปแบบไวยากรณ์ อย่างไรก็ตาม ในทุกกรณี Branch เหล่านี้ควรได้รับการตั้งชื่ออย่างสม่ำเสมอในทุกภาคส่วนของโปรเจกต์ของคุณ</p>
-<h3 id="มเครองมอใดบางทสามารถใชตรวจสอบไดโดยอตโนมตหากสมาชกในทมไมไดทำตามขอกำหนดน">มีเครื่องมือใดบ้างที่สามารถใช้ตรวจสอบได้โดยอัตโนมัติหากสมาชิกในทีมไม่ได้ทำตามข้อกำหนดนี้?</h3>
+</details><details class="faq"><summary><h3 id="มเครองมอใดบางทสามารถใชตรวจสอบไดโดยอตโนมตหากสมาชกในทมไมไดทำตามขอกำหนดน">มีเครื่องมือใดบ้างที่สามารถใช้ตรวจสอบได้โดยอัตโนมัติหากสมาชิกในทีมไม่ได้ทำตามข้อกำหนดนี้?</h3></summary>
 <p>คุณสามารถใช้ <a href="https://github.com/commit-check/commit-check">commit-check</a> เพื่อตรวจสอบข้อกำหนดของ Branch หรือใช้ <a href="https://github.com/commit-check/commit-check-action">commit-check-action</a> หากโค้ดของคุณถูกฝากไว้บน GitHub</p>
-
+</details>
     </article>
   </div>
 </section>

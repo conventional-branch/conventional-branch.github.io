@@ -181,13 +181,21 @@
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__title">Conventional Branch</h1>
       <p class="hero__lead">مواصفة لإضفاء معنى يقرؤه البشر والآلات على أسماء الفروع</p>
-      <div class="hero__actions">
-        <a class="button button--primary" href="#spec">اقرأ المواصفة</a>
-        <a class="button button--secondary" href="/enforce/">طبّقها في مستودعك</a>
+    </div>
+    <div class="hero__example" style="--chars: 22">
+      <p class="hero__name">feature<span class="hero__slash">/</span>add-login-page</p>
+      <div class="hero__brackets" aria-hidden="true">
+        <span class="bracket" style="--len: 7"><span class="bracket__label">النوع</span></span>
+        <span class="bracket bracket--sep"></span>
+        <span class="bracket" style="--len: 14"><span class="bracket__label">الوصف</span></span>
       </div>
     </div>
-    <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
-</span>
+    <a class="hero__try" href="#checker">جرّب اسم فرع<svg class="icon icon--arrow-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+</a>
+    <div class="hero__actions">
+      <a class="button button--primary" href="#spec">اقرأ المواصفة</a>
+      <a class="button button--secondary" href="/enforce/">طبّقها في مستودعك</a>
+    </div>
   </div>
 </section>
 <section class="adopters" aria-labelledby="adopters-label">
@@ -198,18 +206,6 @@
       <li><a href="https://github.com/ministryofjustice/hmpps-electronic-monitoring-data-insights-ui/blob/main/AGENTS.md">UK Ministry of Justice</a></li>
       <li><a href="https://github.com/ONSdigital/scalelink/blob/develop/docs/branch_and_deploy_guide.md">UK Office for National Statistics</a></li>
       <li><a href="https://github.com/ORNLSlicer/ORNLSlicer/blob/develop/docs/contributing/conventional-branch.md">Oak Ridge National Laboratory</a></li>
-      <li><a href="https://github.com/cadet/CADET-RDM/blob/main/CONTRIBUTING.md">Forschungszentrum Jülich</a></li>
-      <li><a href="https://github.com/ByteDance-Seed/cryofm/blob/main/CONTRIBUTING.md">ByteDance Seed</a></li>
-      <li><a href="https://github.com/neondatabase/ui/blob/main/CONTRIBUTING.md">Neon</a></li>
-      <li><a href="https://github.com/quarkusio/pt.quarkus.io/blob/main/CONTRIBUTING.md">Quarkus</a></li>
-      <li><a href="https://github.com/ror-community/ror-site/blob/master/README.md">Research Organization Registry</a></li>
-      <li><a href="https://github.com/RSE-Sheffield/SORT/blob/main/CONTRIBUTING.md">University of Sheffield</a></li>
-      <li><a href="https://github.com/ansible/metrics-utility/blob/devel/docs/CONTRIBUTING.md">Ansible</a></li>
-      <li><a href="https://github.com/sanity-io/sdk/blob/main/CONTRIBUTING.md">Sanity</a></li>
-      <li><a href="https://github.com/Enedis-OSS/tic4eebus/blob/main/CONTRIBUTING.md">Enedis</a></li>
-      <li><a href="https://github.com/bcgov/nr-pies/blob/main/branch.helper.mts">Government of British Columbia</a></li>
-      <li><a href="https://github.com/incubateur-ademe/territoires-en-transitions/blob/main/README.md">ADEME</a></li>
-      <li><a href="https://github.com/amagovpt/udata-pt/blob/main/CLAUDE.md">ARTE Portugal</a></li>
       <li class="adopters__all"><a href="/about/#projects-using-conventional-branch">كل المتبنّين<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
 </a></li>
     </ul>
@@ -516,7 +512,7 @@
 <pre data-snippet="agent_skill"><code class="language-bash">npx skills add conventional-branch/conventional-branch --skill conventional-branch</code></pre>
 
 <h2 id="الأسئلة-الشائعة">الأسئلة الشائعة</h2>
-<h3 id="ما-اسم-الفرع">ما اسم الفرع؟</h3>
+<details class="faq"><summary><h3 id="ما-اسم-الفرع">ما اسم الفرع؟</h3></summary>
 <p>اسم الفرع هو التسمية التي يمنحها Git لخط تطوير، مثل <code>main</code> أو <code>feature/add-login-page</code>؛ ويحفظه Git مرجعًا (ref) تحت <code>refs/heads/</code>. يقبل Git طيفًا واسعًا من الأسماء، لذا فاسم الفرع وحده لا يقول شيئًا موثوقًا عن العمل فيه. يمنحه Conventional Branch بنيةً هي <code>&lt;type&gt;/&lt;description&gt;</code>: نوع يبيّن غرض العمل، ثم وصف قصير بأحرف صغيرة تفصل الشرطات بين كلماته. مثلًا:</p>
 <ul>
 <li><code>feature/add-login-page</code></li>
@@ -524,14 +520,14 @@
 <li><code>release/v1.2.0</code></li>
 </ul>
 <p>الفروع الرئيسية (<code>main</code> و<code>master</code> و<code>develop</code>) لا تأخذ بادئة.</p>
-<h3 id="كيف-أسمي-فرع-ميزة">كيف أسمّي فرع ميزة؟</h3>
+</details><details class="faq"><summary><h3 id="كيف-أسمي-فرع-ميزة">كيف أسمّي فرع ميزة؟</h3></summary>
 <p>ابدأه بـ <code>feature/</code> أو بالاختصار <code>feat/</code>، وصِف الميزة بعد الشرطة المائلة. وإن كان للعمل تذكرة في أداة إدارة المشاريع لديك، فأدرج رقمها. مثلًا:</p>
 <ul>
 <li><code>feature/add-login-page</code></li>
 <li><code>feat/add-login-page</code></li>
 <li><code>feature/issue-123-new-login</code></li>
 </ul>
-<h3 id="ما-فرع-الصيانة-chore">ما فرع الصيانة (chore)؟</h3>
+</details><details class="faq"><summary><h3 id="ما-فرع-الصيانة-chore">ما فرع الصيانة (chore)؟</h3></summary>
 <p>فرع <code>chore/</code> مخصّص للمهام غير البرمجية، مثل تحديث الاعتماديات أو التوثيق. أنواع الفروع أقل عمدًا من أنواع Conventional Commits (انظر أدناه)، لذا يندرج هذا النوع من الصيانة تحت <code>chore/</code>. مثلًا:</p>
 <ul>
 <li><code>chore/update-dependencies</code></li>
@@ -539,7 +535,7 @@
 <li><code>chore/update-generated-files</code></li>
 </ul>
 <p>ويمكن ضبط بعض روبوتات الاعتماديات، مثل Renovate، لتستخدم هذه البادئة أيضًا؛ انظر <a href="/enforce/#name-them-to-fit">الروبوتات والأتمتة</a>.</p>
-<h3 id="كيف-أسمي-فرع-إصدار">كيف أسمّي فرع إصدار؟</h3>
+</details><details class="faq"><summary><h3 id="كيف-أسمي-فرع-إصدار">كيف أسمّي فرع إصدار؟</h3></summary>
 <p>استخدم <code>release/</code> متبوعة بما يُحضّره الفرع، وعادةً رقم الإصدار. النقاط مسموحة، لكن ليس في بداية الوصف أو نهايته، ولا بجوار شرطة:</p>
 <ul>
 <li><code>release/v1.2.0</code> — صالح</li>
@@ -547,26 +543,26 @@
 <li><code>release/v1.-2.0</code> — غير صالح: شرطة بجوار نقطة</li>
 </ul>
 <p>وتتيح البادئة المتّسقة أيضًا لخط الإنتاج أن يتصرّف بناءً على <code>release/*</code>، مثلًا للنشر التلقائي من فروع الإصدار.</p>
-<h3 id="كيف-أسمي-فرع-إصلاح-عاجل">كيف أسمّي فرع إصلاح عاجل؟</h3>
+</details><details class="faq"><summary><h3 id="كيف-أسمي-فرع-إصلاح-عاجل">كيف أسمّي فرع إصلاح عاجل؟</h3></summary>
 <p>استخدم <code>hotfix/</code> للإصلاح العاجل، و<code>bugfix/</code> (أو <code>fix/</code>) لما ليس عاجلًا. صِف ما يُصلَح، وأدرج رقم التذكرة إن وُجد. مثلًا:</p>
 <ul>
 <li><code>hotfix/security-patch</code></li>
 <li><code>hotfix/issue-123-security-patch</code></li>
 <li><code>bugfix/fix-header-bug</code>، لإصلاح غير عاجل</li>
 </ul>
-<h3 id="ما-علاقة-conventional-branch-بـ-conventional-commits">ما علاقة Conventional Branch بـ Conventional Commits؟</h3>
+</details><details class="faq"><summary><h3 id="ما-علاقة-conventional-branch-بـ-conventional-commits">ما علاقة Conventional Branch بـ Conventional Commits؟</h3></summary>
 <p>استُلهم Conventional Branch من <a href="https://www.conventionalcommits.org">Conventional Commits</a> ويتّبع فلسفة مشابهة: إضفاء بنية يقرؤها البشر والآلات على بيانات Git الوصفية. فبينما يوحّد Conventional Commits رسائل الإيداع، يوحّد Conventional Branch أسماء الفروع. وتكمّل المواصفتان إحداهما الأخرى بشكل طبيعي.</p>
-<h3 id="هل-اخترع-conventional-branch-هذه-البادئات">هل اخترع Conventional Branch هذه البادئات؟</h3>
+</details><details class="faq"><summary><h3 id="هل-اخترع-conventional-branch-هذه-البادئات">هل اخترع Conventional Branch هذه البادئات؟</h3></summary>
 <p>لا. انتشرت بادئات مثل <code>feature/</code> و<code>hotfix/</code> و<code>release/</code> نحو عام 2010 بفضل أدوات <a href="https://github.com/nvie/gitflow">git-flow</a>، وهي الإعدادات الافتراضية في أدوات مثل <a href="https://support.atlassian.com/bitbucket-cloud/docs/configure-a-projects-branching-model/">نموذج التفريع في Bitbucket</a>. يبني Conventional Branch على هذه الممارسة بدل أن يستبدلها. وما يضيفه تعريفٌ دقيق يتشاركه الناس والأدوات: مجموعة ثابتة من الأنواع، وقواعد نحوية رسمية، وتعبير نمطي للتحقق منشور في <a href="/spec.json"><code>spec.json</code></a>، وحالات اختبار توافق، بحيث يقبل كل مُدقِّق الأسماء نفسها بالضبط.</p>
-<h3 id="لماذا-لا-تكون-أنواع-الفروع-مفصلة-مثل-conventional-commits-مثل-build-وci-وdocs-وstyle-وrefactor">لماذا لا تكون أنواع الفروع مفصّلة مثل Conventional Commits (مثل <code>build</code> و<code>ci</code> و<code>docs</code> و<code>style</code> و<code>refactor</code>)؟</h3>
+</details><details class="faq"><summary><h3 id="لماذا-لا-تكون-أنواع-الفروع-مفصلة-مثل-conventional-commits-مثل-build-وci-وdocs-وstyle-وrefactor">لماذا لا تكون أنواع الفروع مفصّلة مثل Conventional Commits (مثل <code>build</code> و<code>ci</code> و<code>docs</code> و<code>style</code> و<code>refactor</code>)؟</h3></summary>
 <p>تختلف الفروع عن الإيداعات، فهي مؤقتة وتُستخدم أساسًا حتى تُدمج. وإدخال أنواع كثيرة للفروع أمر لا حاجة إليه، وسيجعلها أصعب في الإدارة والتذكّر.</p>
-<h3 id="هل-يمكنني-تعريف-أنواع-فروع-خاصة-بي-غير-المدرجة">هل يمكنني تعريف أنواع فروع خاصة بي غير المدرجة؟</h3>
+</details><details class="faq"><summary><h3 id="هل-يمكنني-تعريف-أنواع-فروع-خاصة-بي-غير-المدرجة">هل يمكنني تعريف أنواع فروع خاصة بي غير المدرجة؟</h3></summary>
 <p>نعم، امتدادًا على مستوى الفريق. الأنواع الواردة في القواعد النحوية هي التي تقبلها كل أداة متوافقة، لذا فإن فرعًا مثل <code>unknown/some-task</code> غير صالح وفق المواصفة نفسها. وينبغي للفريق الذي يحتاج إلى أنواع أخرى (لنقل <code>experiment/</code>) أن يدرجها صراحةً في المُدقِّق الذي يستخدمه (مثل <code>allow_branch_types</code> في <a href="/enforce/#commit-check">commit-check</a>) وأن يوثّقها، ليتّفق عليها أعضاء الفريق والأدوات المؤتمتة. فمستودع المواصفة نفسه، مثلًا، يضيف <code>dependabot/</code> إلى <a href="https://github.com/conventional-branch/conventional-branch/blob/main/commit-check.toml">إعدادات commit-check</a> الخاصة به للفروع التي يفتحها Dependabot.</p>
-<h3 id="لماذا-يجب-أن-تكون-أسماء-الفروع-بأحرف-صغيرة">لماذا يجب أن تكون أسماء الفروع بأحرف صغيرة؟</h3>
+</details><details class="faq"><summary><h3 id="لماذا-يجب-أن-تكون-أسماء-الفروع-بأحرف-صغيرة">لماذا يجب أن تكون أسماء الفروع بأحرف صغيرة؟</h3></summary>
 <p>لسببين. الأول أن Git يحفظ مراجع الفروع عادةً ملفاتٍ تحت <code>.git/refs/heads/</code>، وأنظمة الملفات الافتراضية على macOS وWindows لا تميّز حالة الأحرف: فـ <code>Feature/login</code> و<code>feature/login</code> يشيران إلى المسار نفسه هناك، لكنهما فرعان مختلفان على Linux، فقد يتصرّف مستودع يسمح بكليهما بشكل مختلف من نسخة إلى أخرى. والثاني أن التهجئة الواحدة أسهل في الكتابة والبحث والمطابقة: فالأداة التي تعمل على <code>release/*</code> لا تحتاج أيضًا إلى توقّع <code>Release/*</code>.</p>
-<h3 id="ما-الفروق-الرئيسية-بين-v110-وv100">ما الفروق الرئيسية بين v1.1.0 وv1.0.0؟</h3>
+</details><details class="faq"><summary><h3 id="ما-الفروق-الرئيسية-بين-v110-وv100">ما الفروق الرئيسية بين v1.1.0 وv1.0.0؟</h3></summary>
 <p>يضيف v1.1.0 <strong>بادئات مصدر وكلاء الذكاء الاصطناعي</strong> ميزةً جديدةً رئيسية (انظر السؤال التالي لمعرفة سبب إضافتها). كما يأتي بموقع إلكتروني متعدد الإصدارات مع مبدّل إصدارات، ليتمكّن المستخدمون من تصفّح مواصفتَي v1.0.0 وv1.1.0 كلتيهما. وتبقى جميع أسماء الفروع الصالحة في v1.0.0 صالحة تمامًا — دون أي تغييرات كاسرة.</p>
-<h3 id="لماذا-أضيفت-بادئات-مصدر-وكلاء-الذكاء-الاصطناعي">لماذا أُضيفت بادئات مصدر وكلاء الذكاء الاصطناعي؟</h3>
+</details><details class="faq"><summary><h3 id="لماذا-أضيفت-بادئات-مصدر-وكلاء-الذكاء-الاصطناعي">لماذا أُضيفت بادئات مصدر وكلاء الذكاء الاصطناعي؟</h3></summary>
 <p>يتزايد استخدام وكلاء البرمجة بالذكاء الاصطناعي (GitHub Copilot وCursor وClaude Code وOpenAI Codex وغيرها) لتوليد الشيفرة وإنشاء طلبات الدمج. ويستخدم كل وكيل بادئة فرع خاصة به (مثل <code>copilot/</code> و<code>cursor/</code>). وبتوحيد هذه البادئات في مواصفة Conventional Branch نُتيح:</p>
 <ol>
 <li><strong>التعرّف السريع</strong> — يستطيع المراجعون والأدوات التعرّف فورًا على طلبات الدمج المولّدة بالذكاء الاصطناعي</li>
@@ -574,32 +570,29 @@
 <li><strong>معيار للتسجيل</strong> — يمكن لوكلاء الذكاء الاصطناعي الجدد تبنّي بادئة موثّقة بدل ابتكار أنماط ارتجالية</li>
 </ol>
 <p>البادئة العامة <code>ai/</code> متاحة لأي وكيل ذكاء اصطناعي ليست له بادئة مخصّصة، أو للفرق التي تفضّل معرّفًا محايدًا لا يرتبط بجهة. وهذه هي الميزة الجديدة الرئيسية في <strong>v1.1.0</strong> — ولملخّص كامل للتغييرات بين الإصدارات، انظر السؤال السابق.</p>
-<h3 id="وكيل-الذكاء-الاصطناعي-يسمي-الفروع-claude-أو-codex-كيف-أجعله-يستخدم-feature">وكيل الذكاء الاصطناعي يسمّي الفروع <code>claude/…</code> أو <code>codex/…</code>. كيف أجعله يستخدم <code>feature/…</code>؟</h3>
+</details><details class="faq"><summary><h3 id="وكيل-الذكاء-الاصطناعي-يسمي-الفروع-claude-أو-codex-كيف-أجعله-يستخدم-feature">وكيل الذكاء الاصطناعي يسمّي الفروع <code>claude/…</code> أو <code>codex/…</code>. كيف أجعله يستخدم <code>feature/…</code>؟</h3></summary>
 <p>أضف هذا التوجيه إلى <code>AGENTS.md</code>، وإلى <code>CLAUDE.md</code> أيضًا إن كان موجودًا في مستودعك:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">Branch names follow [<span class="nt">Conventional Branch</span>](<span class="na">https://conventionalbranch.org/</span>):
 </span></span><span class="line"><span class="cl">pick the type from the work (`feature/`, <span class="sb">`bugfix/`</span>, <span class="sb">`chore/`</span>...),
 </span></span><span class="line"><span class="cl">never your agent name.
 </span></span></code></pre></div><p>المقتطف الكامل في <a href="/enforce/#ai-coding-agents">صفحة التطبيق</a>.</p>
-<h3 id="كيف-أتعامل-مع-الفروع-طويلة-الأمد-مثل-develop-أو-staging">كيف أتعامل مع الفروع طويلة الأمد مثل <code>develop</code> أو <code>staging</code>؟</h3>
+</details><details class="faq"><summary><h3 id="كيف-أتعامل-مع-الفروع-طويلة-الأمد-مثل-develop-أو-staging">كيف أتعامل مع الفروع طويلة الأمد مثل <code>develop</code> أو <code>staging</code>؟</h3></summary>
 <p>فروع التكامل أو البيئات طويلة الأمد التي هي جزء من المواصفة الأساسية (انظر قاعدة <code>trunk-branch</code> في القواعد النحوية) مثل <code>main</code> أو <code>master</code> أو <code>develop</code> تُعامَل فروعًا رئيسية ولا تحتاج إلى بادئة. ويجوز للفرق أيضًا أن تختار، اصطلاحًا، معاملة فروع طويلة الأمد أخرى (مثل <code>staging</code> أو <code>production</code>) كفروع «شبه رئيسية»، لكن هذه امتدادات خاصة بالفريق خارج القواعد النحوية الرسمية. وفي جميع الأحوال، ينبغي تسمية هذه الفروع بشكل متّسق في مشروعك.</p>
-<h3 id="ما-الأدوات-التي-يمكن-استخدامها-لاكتشاف-عدم-التزام-أحد-أعضاء-الفريق-بهذه-المواصفة-تلقائيا">ما الأدوات التي يمكن استخدامها لاكتشاف عدم التزام أحد أعضاء الفريق بهذه المواصفة تلقائيًا؟</h3>
+</details><details class="faq"><summary><h3 id="ما-الأدوات-التي-يمكن-استخدامها-لاكتشاف-عدم-التزام-أحد-أعضاء-الفريق-بهذه-المواصفة-تلقائيا">ما الأدوات التي يمكن استخدامها لاكتشاف عدم التزام أحد أعضاء الفريق بهذه المواصفة تلقائيًا؟</h3></summary>
 <p>يمكنك استخدام <a href="https://github.com/commit-check/commit-check">commit-check</a> للتحقق من مواصفة الفروع، أو <a href="https://github.com/commit-check/commit-check-action">commit-check-action</a> إن كانت شيفرتك مستضافة على GitHub.</p>
-
+</details>
     </article>
   </div>
 </section>
-<section class="checker" aria-labelledby="checker-label" data-checker>
+<section id="checker" class="checker" aria-labelledby="checker-label" data-checker>
   <div class="container">
     <div class="checker__top">
       <h2 id="checker-label" class="checker__label"><label for="checker-input">جرّب اسم فرع</label></h2>
       <div class="checker__examples" role="group" aria-label="أمثلة">
         <span class="checker__examples-label" aria-hidden="true">أمثلة</span>
         <button type="button" class="chip" data-example="fix/header-bug">fix/header-bug</button>
-        <button type="button" class="chip" data-example="release/v1.2.0">release/v1.2.0</button>
-        <button type="button" class="chip" data-example="claude/refactor-auth-flow">claude/refactor-auth-flow</button>
         <button type="button" class="chip" data-example="main">main</button>
         <button type="button" class="chip" data-example="Feature/Add-Login">Feature/Add-Login</button>
-        <button type="button" class="chip" data-example="feature/new--login">feature/new--login</button>
       </div>
     </div>
 
@@ -614,25 +607,11 @@
     </div>
 
     <div class="checker__result">
-      <div class="checker__readings" data-readings>
-        <div class="reading">
-          <span class="reading__label">ما يفهمه الشخص</span>
-          <p class="reading__person" data-person>ميزة جديدة: <em>“add login page”</em></p>
-        </div>
-        <div class="reading">
-          <span class="reading__label">ما تحلّله الآلة</span>
-          <pre class="reading__json" data-json>{
-  <span class="tok-k">"type"</span>: <span class="tok-s">"feature"</span>,
-  <span class="tok-k">"category"</span>: <span class="tok-s">"purpose"</span>,
-  <span class="tok-k">"description"</span>: <span class="tok-s">"add-login-page"</span>
-}</pre>
-        </div>
-        <div class="reading">
-          <span class="reading__label">ما يمكن لخط الإنتاج فعله</span>
-          <p class="reading__pipeline" data-pipeline>شغّل مجموعة الاختبارات كاملة، وانشر بيئة معاينة.</p>
-          <span class="reading__note">تعيين شائع — عدّله ليناسب خط الإنتاج لديك.</span>
-        </div>
-      </div>
+      <p id="checker-status" class="checker__status" data-status>
+        <span class="checker__status-icon"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
+</span>
+        <span data-status-text>يتوافق مع Conventional Branch 1.1.0</span>
+      </p>
       <div class="checker__error" data-error hidden>
         <span class="checker__error-icon"><svg class="icon icon--x-circle" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
 </span>
@@ -645,21 +624,10 @@
       <div class="checker__empty" data-empty hidden>
         <p>اكتب اسم فرع — مثلًا <span class="mono">feature/add-login-page</span></p>
       </div>
-    </div>
-
-    <div class="checker__foot">
-      <p id="checker-status" class="checker__status" data-status>
-        <span class="checker__status-icon checker__status-icon--ok"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
-</span>
-        <span class="checker__status-icon checker__status-icon--bad"><svg class="icon icon--x-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
-</span>
-        <span data-status-text>يتوافق مع Conventional Branch 1.1.0</span>
-      </p>
-      <p class="checker__note">يُفحص في متصفحك مقابل التعبير النمطي المنشور في <a href="/spec.json">spec.json</a> — وهو نفسه الذي تستخدمه كل إعدادات التطبيق.</p>
       <span class="visually-hidden" role="status" aria-live="polite" data-announce></span>
     </div>
   </div>
-  <script type="application/json" data-checker-data>{"labels":{"missing":"النوع/ مفقود","trunk":"فرع رئيسي"},"messages":{"chars":"المسموح فقط a–z و0–9 والشرطات والنقاط.","doubleDot":"النقاط المتتالية غير مسموحة.","doubleHyphen":"الشرطات المتتالية غير مسموحة.","empty":"الوصف فارغ — اذكر ما يفعله العمل.","grammar":"هذا لا يطابق القواعد النحوية.","hyphenDot":"لا يمكن أن تجاور الشرطة نقطة.","leading":"لا يمكن أن يبدأ الوصف بشرطة أو نقطة.","missingType":"النوع مفقود. تأتي الأسماء بالصيغة \u003ctype\u003e/\u003cdescription\u003e.","slash":"استخدم شرطة مائلة واحدة فقط، بين النوع والوصف.","space":"المسافات غير مسموحة — صِل الكلمات بشرطات.","trailing":"لا يمكن أن ينتهي الوصف بشرطة أو نقطة.","underscore":"الشرطات السفلية غير مسموحة — استخدم الشرطات بين الكلمات.","unknownType":"«{type}/» ليس من أنواع Conventional Branch.","uppercase":"الأحرف الكبيرة غير مسموحة — أسماء الفروع بأحرف صغيرة."},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"لا يتوافق مع Conventional Branch 1.1.0","ok":"يتوافق مع Conventional Branch 1.1.0","waiting":"بانتظار اسم فرع"},"trunk":["main","master","develop"],"trunkReading":{"human":"لا يحتاج إلى بادئة","person":"الفرع الرئيسي","pipeline":"عامله على أنه هدف الدمج الذي تُدمج فيه كل الفروع الأخرى."},"types":[{"aliases":["feat"],"category":"purpose","person":"ميزة جديدة","pipeline":"شغّل مجموعة الاختبارات كاملة، وانشر بيئة معاينة.","type":"feature"},{"aliases":["fix"],"category":"purpose","person":"إصلاح خلل","pipeline":"شغّل اختبارات التراجع.","type":"bugfix"},{"aliases":[],"category":"purpose","person":"إصلاح عاجل","pipeline":"اشترط فحصًا أمنيًا أو موافقة إضافية قبل الدمج.","type":"hotfix"},{"aliases":[],"category":"purpose","person":"تحضير إصدار","pipeline":"شغّل خط إنتاج الإصدار المرشّح، وانشر إلى بيئة التجهيز.","type":"release"},{"aliases":[],"category":"purpose","person":"مهمة صيانة","pipeline":"تخطَّ نشر المعاينة.","type":"chore"},{"aliases":[],"category":"ai-source","person":"عمل أنجزه وكيل ذكاء اصطناعي","pipeline":"شغّل مجموعة أشمل من فحوص الأمان والتراخيص والتنسيق، واشترط موافقة بشرية.","type":"ai"},{"aliases":[],"category":"ai-source","person":"عمل أنجزه Claude Code","pipeline":"شغّل مجموعة أشمل من فحوص الأمان والتراخيص والتنسيق، واشترط موافقة بشرية.","type":"claude"},{"aliases":[],"category":"ai-source","person":"عمل أنجزه OpenAI Codex","pipeline":"شغّل مجموعة أشمل من فحوص الأمان والتراخيص والتنسيق، واشترط موافقة بشرية.","type":"codex"},{"aliases":[],"category":"ai-source","person":"عمل أنجزه GitHub Copilot","pipeline":"شغّل مجموعة أشمل من فحوص الأمان والتراخيص والتنسيق، واشترط موافقة بشرية.","type":"copilot"},{"aliases":[],"category":"ai-source","person":"عمل أنجزه Cursor","pipeline":"شغّل مجموعة أشمل من فحوص الأمان والتراخيص والتنسيق، واشترط موافقة بشرية.","type":"cursor"}]}</script>
+  <script type="application/json" data-checker-data>{"labels":{"missing":"النوع/ مفقود","trunk":"فرع رئيسي"},"messages":{"chars":"المسموح فقط a–z و0–9 والشرطات والنقاط.","doubleDot":"النقاط المتتالية غير مسموحة.","doubleHyphen":"الشرطات المتتالية غير مسموحة.","empty":"الوصف فارغ — اذكر ما يفعله العمل.","grammar":"هذا لا يطابق القواعد النحوية.","hyphenDot":"لا يمكن أن تجاور الشرطة نقطة.","leading":"لا يمكن أن يبدأ الوصف بشرطة أو نقطة.","missingType":"النوع مفقود. تأتي الأسماء بالصيغة \u003ctype\u003e/\u003cdescription\u003e.","slash":"استخدم شرطة مائلة واحدة فقط، بين النوع والوصف.","space":"المسافات غير مسموحة — صِل الكلمات بشرطات.","trailing":"لا يمكن أن ينتهي الوصف بشرطة أو نقطة.","underscore":"الشرطات السفلية غير مسموحة — استخدم الشرطات بين الكلمات.","unknownType":"«{type}/» ليس من أنواع Conventional Branch.","uppercase":"الأحرف الكبيرة غير مسموحة — أسماء الفروع بأحرف صغيرة."},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"لا يتوافق مع Conventional Branch 1.1.0","ok":"يتوافق مع Conventional Branch 1.1.0","waiting":"بانتظار اسم فرع"},"trunk":["main","master","develop"],"types":[{"aliases":["feat"],"type":"feature"},{"aliases":["fix"],"type":"bugfix"},{"aliases":[],"type":"hotfix"},{"aliases":[],"type":"release"},{"aliases":[],"type":"chore"},{"aliases":[],"type":"ai"},{"aliases":[],"type":"claude"},{"aliases":[],"type":"codex"},{"aliases":[],"type":"copilot"},{"aliases":[],"type":"cursor"}]}</script>
 </section>
 <section class="section" id="why" aria-labelledby="why-title">
   <div class="container">
@@ -667,19 +635,9 @@
       <h2 id="why-title" class="section__title">لماذا وُجدت</h2>
       <p class="section__lead">لدى معظم الفرق عادة في تسمية الفروع، لكنها تعيش في رأس أحدهم وتُفرض يدويًا في مراجعة الشيفرة. تدوّنها Conventional Branch بدقة تكفي ليتّبعها الناس وتفحصها الأدوات.</p>
     </div>
-    <ul class="principles">
-      <li class="principle">
-        <h3 class="principle__title">إصدارات ثابتة</h3>
-        <p class="principle__body">يُجمَّد كل إصدار يوم نشره. ثبّت <code>/v1.1.0/spec.json</code> ولن يتغير شيء مما تقبله أدواتك حتى تختار الترقية.</p>
-      </li>
-      <li class="principle">
-        <h3 class="principle__title">أمثلة مختبرة</h3>
-        <p class="principle__body">تعمل مجموعة اختبارات توافق مع كل طلب دمج. تُختبر الأمثلة بكل اللغات الـ12، والشارة، وllms.txt، وكل إعداد جاهز للنسخ مقابل spec.json، فلا يحيد أيٌّ منها.</p>
-      </li>
-    </ul>
   </div>
 </section>
-<section class="section section--paper2" id="adopt" aria-labelledby="adopt-title">
+<section class="section section--tight" id="adopt" aria-labelledby="adopt-title">
   <div class="container">
     <div class="section__head">
       <h2 id="adopt-title" class="section__title">تبنَّها في ثلاث خطوات</h2>

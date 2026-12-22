@@ -185,8 +185,14 @@
       <h1 id="hero-title" class="hero__title">Conventional Branch</h1>
       <p class="hero__lead">مواصفة لإضفاء معنى يقرؤه البشر والآلات على أسماء الفروع</p>
     </div>
-    <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
-</span>
+    <div class="hero__example" style="--chars: 22">
+      <p class="hero__name">feature<span class="hero__slash">/</span>add-login-page</p>
+      <div class="hero__brackets" aria-hidden="true">
+        <span class="bracket" style="--len: 7"><span class="bracket__label">النوع</span></span>
+        <span class="bracket bracket--sep"></span>
+        <span class="bracket" style="--len: 14"><span class="bracket__label">الوصف</span></span>
+      </div>
+    </div>
   </div>
 </section>
 <section id="spec" class="spec" aria-label="المواصفة">
@@ -418,17 +424,17 @@
 <pre data-snippet="agent_skill"><code class="language-bash">npx skills add conventional-branch/conventional-branch --skill conventional-branch</code></pre>
 
 <h2 id="الأسئلة-الشائعة">الأسئلة الشائعة</h2>
-<h3 id="ما-علاقة-conventional-branch-بـ-conventional-commits">ما علاقة Conventional Branch بـ Conventional Commits؟</h3>
+<details class="faq"><summary><h3 id="ما-علاقة-conventional-branch-بـ-conventional-commits">ما علاقة Conventional Branch بـ Conventional Commits؟</h3></summary>
 <p>استُلهم Conventional Branch من <a href="https://www.conventionalcommits.org">Conventional Commits</a> ويتّبع فلسفة مشابهة: إضفاء بنية يقرؤها البشر والآلات على بيانات Git الوصفية. فبينما يوحّد Conventional Commits رسائل الإيداع، يوحّد Conventional Branch أسماء الفروع. وتكمّل المواصفتان إحداهما الأخرى بشكل طبيعي.</p>
-<h3 id="لماذا-لا-تكون-أنواع-الفروع-مفصلة-مثل-conventional-commits-مثل-build-وci-وdocs-وstyle-وrefactor">لماذا لا تكون أنواع الفروع مفصّلة مثل Conventional Commits (مثل <code>build</code> و<code>ci</code> و<code>docs</code> و<code>style</code> و<code>refactor</code>)؟</h3>
+</details><details class="faq"><summary><h3 id="لماذا-لا-تكون-أنواع-الفروع-مفصلة-مثل-conventional-commits-مثل-build-وci-وdocs-وstyle-وrefactor">لماذا لا تكون أنواع الفروع مفصّلة مثل Conventional Commits (مثل <code>build</code> و<code>ci</code> و<code>docs</code> و<code>style</code> و<code>refactor</code>)؟</h3></summary>
 <p>تختلف الفروع عن الإيداعات، فهي مؤقتة وتُستخدم أساسًا حتى تُدمج. وإدخال أنواع كثيرة للفروع أمر لا حاجة إليه، وسيجعلها أصعب في الإدارة والتذكّر.</p>
-<h3 id="هل-يمكنني-تعريف-أنواع-فروع-خاصة-بي-غير-المدرجة">هل يمكنني تعريف أنواع فروع خاصة بي غير المدرجة؟</h3>
+</details><details class="faq"><summary><h3 id="هل-يمكنني-تعريف-أنواع-فروع-خاصة-بي-غير-المدرجة">هل يمكنني تعريف أنواع فروع خاصة بي غير المدرجة؟</h3></summary>
 <p>نعم. تحدّد المواصفة مجموعة موصى بها من الأنواع، لكن يمكن للفرق تعريف أنواع مخصّصة إضافية تناسب سير عملها. ومن المهم مع ذلك توثيق الأنواع المخصّصة بوضوح، ليكون جميع أعضاء الفريق والأدوات المؤتمتة على علم بها.</p>
-<h3 id="كيف-أتعامل-مع-الفروع-طويلة-الأمد-مثل-develop-أو-staging">كيف أتعامل مع الفروع طويلة الأمد مثل <code>develop</code> أو <code>staging</code>؟</h3>
+</details><details class="faq"><summary><h3 id="كيف-أتعامل-مع-الفروع-طويلة-الأمد-مثل-develop-أو-staging">كيف أتعامل مع الفروع طويلة الأمد مثل <code>develop</code> أو <code>staging</code>؟</h3></summary>
 <p>فروع التكامل أو البيئات طويلة الأمد التي هي جزء من المواصفة الأساسية (انظر قاعدة <code>trunk-branch</code> في القواعد النحوية) مثل <code>main</code> أو <code>master</code> أو <code>develop</code> تُعامَل فروعًا رئيسية ولا تحتاج إلى بادئة. ويجوز للفرق أيضًا أن تختار، اصطلاحًا، معاملة فروع طويلة الأمد أخرى (مثل <code>staging</code> أو <code>production</code>) كفروع «شبه رئيسية»، لكن هذه امتدادات خاصة بالفريق خارج القواعد النحوية الرسمية. وفي جميع الأحوال، ينبغي تسمية هذه الفروع بشكل متّسق في مشروعك.</p>
-<h3 id="ما-الأدوات-التي-يمكن-استخدامها-لاكتشاف-عدم-التزام-أحد-أعضاء-الفريق-بهذه-المواصفة-تلقائيا">ما الأدوات التي يمكن استخدامها لاكتشاف عدم التزام أحد أعضاء الفريق بهذه المواصفة تلقائيًا؟</h3>
+</details><details class="faq"><summary><h3 id="ما-الأدوات-التي-يمكن-استخدامها-لاكتشاف-عدم-التزام-أحد-أعضاء-الفريق-بهذه-المواصفة-تلقائيا">ما الأدوات التي يمكن استخدامها لاكتشاف عدم التزام أحد أعضاء الفريق بهذه المواصفة تلقائيًا؟</h3></summary>
 <p>يمكنك استخدام <a href="https://github.com/commit-check/commit-check">commit-check</a> للتحقق من مواصفة الفروع، أو <a href="https://github.com/commit-check/commit-check-action">commit-check-action</a> إن كانت شيفرتك مستضافة على GitHub.</p>
-
+</details>
     </article>
   </div>
 </section>

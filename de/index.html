@@ -181,13 +181,21 @@
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__title">Conventional Branch</h1>
       <p class="hero__lead">Eine Spezifikation zur Ergänzung von menschen- und maschinenlesbarer Bedeutung für Branches</p>
-      <div class="hero__actions">
-        <a class="button button--primary" href="#spec">Spezifikation lesen</a>
-        <a class="button button--secondary" href="/enforce/">Im eigenen Repo durchsetzen</a>
+    </div>
+    <div class="hero__example" style="--chars: 22">
+      <p class="hero__name">feature<span class="hero__slash">/</span>add-login-page</p>
+      <div class="hero__brackets" aria-hidden="true">
+        <span class="bracket" style="--len: 7"><span class="bracket__label">Typ</span></span>
+        <span class="bracket bracket--sep"></span>
+        <span class="bracket" style="--len: 14"><span class="bracket__label">Beschreibung</span></span>
       </div>
     </div>
-    <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
-</span>
+    <a class="hero__try" href="#checker">Branch-Namen testen<svg class="icon icon--arrow-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+</a>
+    <div class="hero__actions">
+      <a class="button button--primary" href="#spec">Spezifikation lesen</a>
+      <a class="button button--secondary" href="/enforce/">Im eigenen Repo durchsetzen</a>
+    </div>
   </div>
 </section>
 <section class="adopters" aria-labelledby="adopters-label">
@@ -198,18 +206,6 @@
       <li><a href="https://github.com/ministryofjustice/hmpps-electronic-monitoring-data-insights-ui/blob/main/AGENTS.md">UK Ministry of Justice</a></li>
       <li><a href="https://github.com/ONSdigital/scalelink/blob/develop/docs/branch_and_deploy_guide.md">UK Office for National Statistics</a></li>
       <li><a href="https://github.com/ORNLSlicer/ORNLSlicer/blob/develop/docs/contributing/conventional-branch.md">Oak Ridge National Laboratory</a></li>
-      <li><a href="https://github.com/cadet/CADET-RDM/blob/main/CONTRIBUTING.md">Forschungszentrum Jülich</a></li>
-      <li><a href="https://github.com/ByteDance-Seed/cryofm/blob/main/CONTRIBUTING.md">ByteDance Seed</a></li>
-      <li><a href="https://github.com/neondatabase/ui/blob/main/CONTRIBUTING.md">Neon</a></li>
-      <li><a href="https://github.com/quarkusio/pt.quarkus.io/blob/main/CONTRIBUTING.md">Quarkus</a></li>
-      <li><a href="https://github.com/ror-community/ror-site/blob/master/README.md">Research Organization Registry</a></li>
-      <li><a href="https://github.com/RSE-Sheffield/SORT/blob/main/CONTRIBUTING.md">University of Sheffield</a></li>
-      <li><a href="https://github.com/ansible/metrics-utility/blob/devel/docs/CONTRIBUTING.md">Ansible</a></li>
-      <li><a href="https://github.com/sanity-io/sdk/blob/main/CONTRIBUTING.md">Sanity</a></li>
-      <li><a href="https://github.com/Enedis-OSS/tic4eebus/blob/main/CONTRIBUTING.md">Enedis</a></li>
-      <li><a href="https://github.com/bcgov/nr-pies/blob/main/branch.helper.mts">Government of British Columbia</a></li>
-      <li><a href="https://github.com/incubateur-ademe/territoires-en-transitions/blob/main/README.md">ADEME</a></li>
-      <li><a href="https://github.com/amagovpt/udata-pt/blob/main/CLAUDE.md">ARTE Portugal</a></li>
       <li class="adopters__all"><a href="/about/#projects-using-conventional-branch">Alle Anwender<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
 </a></li>
     </ul>
@@ -516,7 +512,7 @@ Diese Seite auf GitHub bearbeiten</a>
 <pre data-snippet="agent_skill"><code class="language-bash">npx skills add conventional-branch/conventional-branch --skill conventional-branch</code></pre>
 
 <h2 id="faq">FAQ</h2>
-<h3 id="was-ist-ein-branch-name">Was ist ein Branch-Name?</h3>
+<details class="faq"><summary><h3 id="was-ist-ein-branch-name">Was ist ein Branch-Name?</h3></summary>
 <p>Ein Branch-Name ist die Bezeichnung, die Git einer Entwicklungslinie gibt, etwa <code>main</code> oder <code>feature/add-login-page</code>; Git speichert ihn als Ref unter <code>refs/heads/</code>. Git akzeptiert eine große Bandbreite an Namen, deshalb sagt ein Branch-Name für sich genommen nichts Verlässliches über die Arbeit darauf aus. Conventional Branch gibt ihm eine Struktur, <code>&lt;typ&gt;/&lt;beschreibung&gt;</code>: einen Typ, der angibt, wofür die Arbeit gedacht ist, gefolgt von einer kurzen, kleingeschriebenen Beschreibung, deren Wörter durch Bindestriche getrennt sind. Zum Beispiel:</p>
 <ul>
 <li><code>feature/add-login-page</code></li>
@@ -524,14 +520,14 @@ Diese Seite auf GitHub bearbeiten</a>
 <li><code>release/v1.2.0</code></li>
 </ul>
 <p>Trunk-Branches (<code>main</code>, <code>master</code>, <code>develop</code>) erhalten kein Präfix.</p>
-<h3 id="wie-sollte-ich-einen-feature-branch-benennen">Wie sollte ich einen Feature-Branch benennen?</h3>
+</details><details class="faq"><summary><h3 id="wie-sollte-ich-einen-feature-branch-benennen">Wie sollte ich einen Feature-Branch benennen?</h3></summary>
 <p>Beginnen Sie ihn mit <code>feature/</code> oder der Kurzform <code>feat/</code> und beschreiben Sie das Feature nach dem Schrägstrich. Gibt es für die Arbeit ein Ticket in Ihrem Projektmanagement-Tool, nehmen Sie dessen Nummer auf. Zum Beispiel:</p>
 <ul>
 <li><code>feature/add-login-page</code></li>
 <li><code>feat/add-login-page</code></li>
 <li><code>feature/issue-123-new-login</code></li>
 </ul>
-<h3 id="was-ist-ein-chore-branch">Was ist ein Chore-Branch?</h3>
+</details><details class="faq"><summary><h3 id="was-ist-ein-chore-branch">Was ist ein Chore-Branch?</h3></summary>
 <p>Ein <code>chore/</code>-Branch ist für Nicht-Code-Aufgaben gedacht, etwa das Aktualisieren von Abhängigkeiten oder Dokumentation. Es gibt bewusst weniger Branch-Typen als Typen in Conventional Commits (siehe unten), daher gehört diese Art von Wartung unter <code>chore/</code>. Zum Beispiel:</p>
 <ul>
 <li><code>chore/update-dependencies</code></li>
@@ -539,7 +535,7 @@ Diese Seite auf GitHub bearbeiten</a>
 <li><code>chore/update-generated-files</code></li>
 </ul>
 <p>Einige Bots für Abhängigkeiten, etwa Renovate, lassen sich ebenfalls so einstellen, dass sie das Präfix verwenden; siehe <a href="/enforce/#name-them-to-fit">Bots und Automatisierung</a>.</p>
-<h3 id="wie-sollte-ich-einen-release-branch-benennen">Wie sollte ich einen Release-Branch benennen?</h3>
+</details><details class="faq"><summary><h3 id="wie-sollte-ich-einen-release-branch-benennen">Wie sollte ich einen Release-Branch benennen?</h3></summary>
 <p>Verwenden Sie <code>release/</code>, gefolgt von dem, was der Branch vorbereitet, typischerweise die Versionsnummer. Punkte sind erlaubt, aber nicht am Anfang oder Ende der Beschreibung und nicht neben einem Bindestrich:</p>
 <ul>
 <li><code>release/v1.2.0</code> — gültig</li>
@@ -547,26 +543,26 @@ Diese Seite auf GitHub bearbeiten</a>
 <li><code>release/v1.-2.0</code> — ungültig: Bindestrich neben einem Punkt</li>
 </ul>
 <p>Ein einheitliches Präfix ermöglicht es außerdem einer Pipeline, auf <code>release/*</code> zu reagieren, zum Beispiel für die automatische Bereitstellung von Release-Branches.</p>
-<h3 id="wie-sollte-ich-einen-hotfix-branch-benennen">Wie sollte ich einen Hotfix-Branch benennen?</h3>
+</details><details class="faq"><summary><h3 id="wie-sollte-ich-einen-hotfix-branch-benennen">Wie sollte ich einen Hotfix-Branch benennen?</h3></summary>
 <p>Verwenden Sie <code>hotfix/</code> für eine dringende Korrektur und <code>bugfix/</code> (oder <code>fix/</code>) für eine, die nicht dringend ist. Beschreiben Sie, was behoben wird, und nehmen Sie die Ticket-Nummer auf, falls es eine gibt. Zum Beispiel:</p>
 <ul>
 <li><code>hotfix/security-patch</code></li>
 <li><code>hotfix/issue-123-security-patch</code></li>
 <li><code>bugfix/fix-header-bug</code> für eine Korrektur, die nicht dringend ist</li>
 </ul>
-<h3 id="wie-verhält-sich-conventional-branch-zu-conventional-commits">Wie verhält sich Conventional Branch zu Conventional Commits?</h3>
+</details><details class="faq"><summary><h3 id="wie-verhält-sich-conventional-branch-zu-conventional-commits">Wie verhält sich Conventional Branch zu Conventional Commits?</h3></summary>
 <p>Conventional Branch wurde von <a href="https://www.conventionalcommits.org">Conventional Commits</a> inspiriert und verfolgt eine ähnliche Philosophie: menschlich- und maschinenlesbaren Struktur in Git-Metadaten einzubringen. Während Conventional Commits Commit-Nachrichten standardisiert, standardisiert Conventional Branch Branch-Namen. Die beiden Spezifikationen ergänzen sich auf natürliche Weise.</p>
-<h3 id="hat-conventional-branch-diese-präfixe-erfunden">Hat Conventional Branch diese Präfixe erfunden?</h3>
+</details><details class="faq"><summary><h3 id="hat-conventional-branch-diese-präfixe-erfunden">Hat Conventional Branch diese Präfixe erfunden?</h3></summary>
 <p>Nein. Präfixe wie <code>feature/</code>, <code>hotfix/</code> und <code>release/</code> wurden um 2010 durch das <a href="https://github.com/nvie/gitflow">git-flow</a>-Tooling verbreitet und sind Standard in Werkzeugen wie dem <a href="https://support.atlassian.com/bitbucket-cloud/docs/configure-a-projects-branching-model/">Branching-Modell von Bitbucket</a>. Conventional Branch baut auf dieser Praxis auf, statt sie zu ersetzen. Es ergänzt eine präzise Definition, die Menschen und Werkzeuge teilen können: eine feste Menge von Typen, eine formale Grammatik, eine in <a href="/spec.json"><code>spec.json</code></a> veröffentlichte Validierungs-Regex und Konformitätsfälle, damit jeder Validator genau dieselben Namen akzeptiert.</p>
-<h3 id="warum-sind-branch-typen-nicht-so-detailliert-wie-conventional-commits-zb-build-ci-docs-style-refactor">Warum sind Branch-Typen nicht so detailliert wie Conventional Commits (z. B. <code>build</code>, <code>ci</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>)?</h3>
+</details><details class="faq"><summary><h3 id="warum-sind-branch-typen-nicht-so-detailliert-wie-conventional-commits-zb-build-ci-docs-style-refactor">Warum sind Branch-Typen nicht so detailliert wie Conventional Commits (z. B. <code>build</code>, <code>ci</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>)?</h3></summary>
 <p>Branches unterscheiden sich von Commits – sie sind temporär und werden hauptsächlich bis zum Merge verwendet. Zu viele Typen für Branches einzuführen, wäre unnötig und würde sie schwerer zu verwalten und zu merken machen.</p>
-<h3 id="kann-ich-eigene-branch-typen-über-die-aufgeführten-hinaus-definieren">Kann ich eigene Branch-Typen über die aufgeführten hinaus definieren?</h3>
+</details><details class="faq"><summary><h3 id="kann-ich-eigene-branch-typen-über-die-aufgeführten-hinaus-definieren">Kann ich eigene Branch-Typen über die aufgeführten hinaus definieren?</h3></summary>
 <p>Ja, als Erweiterung auf Teamebene. Die Typen in der Grammatik sind die, die jedes konforme Werkzeug akzeptiert; ein Branch wie <code>unknown/some-task</code> ist nach der Spezifikation selbst daher ungültig. Braucht ein Team weitere Typen (etwa <code>experiment/</code>), sollte es sie in seinem Validator ausdrücklich eintragen (zum Beispiel unter <code>allow_branch_types</code> in <a href="/enforce/#commit-check">commit-check</a>) und dokumentieren, damit Teammitglieder und automatisierte Werkzeuge übereinstimmen. Das Repository der Spezifikation selbst ergänzt zum Beispiel in seiner <a href="https://github.com/conventional-branch/conventional-branch/blob/main/commit-check.toml">commit-check-Konfiguration</a> <code>dependabot/</code> für die Branches, die Dependabot anlegt.</p>
-<h3 id="warum-müssen-branch-namen-kleingeschrieben-werden">Warum müssen Branch-Namen kleingeschrieben werden?</h3>
+</details><details class="faq"><summary><h3 id="warum-müssen-branch-namen-kleingeschrieben-werden">Warum müssen Branch-Namen kleingeschrieben werden?</h3></summary>
 <p>Aus zwei Gründen. Erstens speichert Git Branch-Referenzen meist als Dateien unter <code>.git/refs/heads/</code>, und die Standard-Dateisysteme von macOS und Windows unterscheiden nicht zwischen Groß- und Kleinschreibung: <code>Feature/login</code> und <code>feature/login</code> landen dort auf demselben Pfad, unter Linux sind es aber zwei verschiedene Branches. Ein Repository, das beides zulässt, kann sich deshalb von Klon zu Klon unterschiedlich verhalten. Zweitens ist eine einzige Schreibweise leichter zu tippen, zu suchen und abzugleichen: Ein Werkzeug, das auf <code>release/*</code> reagiert, muss nicht auch noch <code>Release/*</code> berücksichtigen.</p>
-<h3 id="was-sind-die-hauptunterschiede-zwischen-v110-und-v100">Was sind die Hauptunterschiede zwischen v1.1.0 und v1.0.0?</h3>
+</details><details class="faq"><summary><h3 id="was-sind-die-hauptunterschiede-zwischen-v110-und-v100">Was sind die Hauptunterschiede zwischen v1.1.0 und v1.0.0?</h3></summary>
 <p>v1.1.0 führt <strong>AI-Agenten-Quellpräfixe</strong> als wichtigstes neues Feature ein (siehe den nächsten FAQ-Eintrag für die Gründe). Außerdem bietet die versionierte Website einen Versionsumschalter, mit dem Benutzer sowohl die v1.0.0- als auch die v1.1.0-Spezifikation durchsuchen können. Alle vorhandenen v1.0.0-Branch-Namen bleiben vollständig gültig — keine breaking changes.</p>
-<h3 id="warum-ai-agenten-quellpräfixe-hinzufügen">Warum AI-Agenten-Quellpräfixe hinzufügen?</h3>
+</details><details class="faq"><summary><h3 id="warum-ai-agenten-quellpräfixe-hinzufügen">Warum AI-Agenten-Quellpräfixe hinzufügen?</h3></summary>
 <p>KI-Codierungsagenten (GitHub Copilot, Cursor, Claude Code, OpenAI Codex usw.) werden zunehmend zur Codegenerierung und Erstellung von Pull Requests eingesetzt. Jeder Agent verwendet sein eigenes Branch-Präfix (z. B. <code>copilot/</code>, <code>cursor/</code>). Durch die Standardisierung dieser Präfixe in der Conventional-Branch-Spezifikation ermöglichen wir:</p>
 <ol>
 <li><strong>Schnelle Identifikation</strong> — Prüfer und Tools können KI-generierte PRs sofort erkennen</li>
@@ -574,32 +570,29 @@ Diese Seite auf GitHub bearbeiten</a>
 <li><strong>Einen Registrierungsstandard</strong> — neue KI-Agenten können ein dokumentiertes Präfix übernehmen, anstatt Ad-hoc-Muster zu erfinden</li>
 </ol>
 <p>Der generische <code>ai/</code>-Präfix steht für jeden KI-Agenten ohne dedizierten Präfix zur Verfügung, oder für Teams, die einen anbieterneutralen Identifikator bevorzugen. Dies ist das wichtigste neue Feature, das in <strong>v1.1.0</strong> veröffentlicht wurde — eine vollständige Zusammenfassung der Änderungen zwischen den Versionen finden Sie im FAQ-Eintrag oben.</p>
-<h3 id="mein-ki-agent-nennt-branches-claude-oder-codex-wie-bekomme-ich-stattdessen-feature">Mein KI-Agent nennt Branches <code>claude/…</code> oder <code>codex/…</code>. Wie bekomme ich stattdessen <code>feature/…</code>?</h3>
+</details><details class="faq"><summary><h3 id="mein-ki-agent-nennt-branches-claude-oder-codex-wie-bekomme-ich-stattdessen-feature">Mein KI-Agent nennt Branches <code>claude/…</code> oder <code>codex/…</code>. Wie bekomme ich stattdessen <code>feature/…</code>?</h3></summary>
 <p>Fügen Sie <code>AGENTS.md</code> diesen Satz hinzu, und auch <code>CLAUDE.md</code>, falls Ihr Repository eine solche Datei enthält:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">Branch names follow [<span class="nt">Conventional Branch</span>](<span class="na">https://conventionalbranch.org/</span>):
 </span></span><span class="line"><span class="cl">pick the type from the work (`feature/`, <span class="sb">`bugfix/`</span>, <span class="sb">`chore/`</span>...),
 </span></span><span class="line"><span class="cl">never your agent name.
 </span></span></code></pre></div><p>Das vollständige Snippet steht auf der <a href="/enforce/#ai-coding-agents">Seite zur Durchsetzung</a>.</p>
-<h3 id="wie-soll-ich-mit-langlebigen-branches-wie-develop-oder-staging-umgehen">Wie soll ich mit langlebigen Branches wie <code>develop</code> oder <code>staging</code> umgehen?</h3>
+</details><details class="faq"><summary><h3 id="wie-soll-ich-mit-langlebigen-branches-wie-develop-oder-staging-umgehen">Wie soll ich mit langlebigen Branches wie <code>develop</code> oder <code>staging</code> umgehen?</h3></summary>
 <p>In der formalen Grammatik dieser Spezifikation sind nur <code>main</code>, <code>master</code> und <code>develop</code> explizit als Trunk-Branches definiert und benötigen kein Präfix. Als projektspezifische Erweiterung können Teams jedoch zusätzliche langlebige Integrations- oder Umgebungs-Branches (z. B. <code>staging</code>, <code>production</code>) ohne Präfix verwenden, sofern diese konsistent benannt und in den eingesetzten Tools entsprechend konfiguriert bzw. dokumentiert sind.</p>
-<h3 id="welche-tools-können-verwendet-werden-um-automatisch-zu-identifizieren-ob-ein-teammitglied-diese-spezifikation-nicht-erfüllt">Welche Tools können verwendet werden, um automatisch zu identifizieren, ob ein Teammitglied diese Spezifikation nicht erfüllt?</h3>
+</details><details class="faq"><summary><h3 id="welche-tools-können-verwendet-werden-um-automatisch-zu-identifizieren-ob-ein-teammitglied-diese-spezifikation-nicht-erfüllt">Welche Tools können verwendet werden, um automatisch zu identifizieren, ob ein Teammitglied diese Spezifikation nicht erfüllt?</h3></summary>
 <p>Sie können <a href="https://github.com/commit-check/commit-check">commit-check</a> verwenden, um die Branch-Spezifikation zu überprüfen, oder <a href="https://github.com/commit-check/commit-check-action">commit-check-action</a>, wenn Ihr Code auf GitHub gehostet wird.</p>
-
+</details>
     </article>
   </div>
 </section>
-<section class="checker" aria-labelledby="checker-label" data-checker>
+<section id="checker" class="checker" aria-labelledby="checker-label" data-checker>
   <div class="container">
     <div class="checker__top">
       <h2 id="checker-label" class="checker__label"><label for="checker-input">Branch-Namen testen</label></h2>
       <div class="checker__examples" role="group" aria-label="Beispiele">
         <span class="checker__examples-label" aria-hidden="true">Beispiele</span>
         <button type="button" class="chip" data-example="fix/header-bug">fix/header-bug</button>
-        <button type="button" class="chip" data-example="release/v1.2.0">release/v1.2.0</button>
-        <button type="button" class="chip" data-example="claude/refactor-auth-flow">claude/refactor-auth-flow</button>
         <button type="button" class="chip" data-example="main">main</button>
         <button type="button" class="chip" data-example="Feature/Add-Login">Feature/Add-Login</button>
-        <button type="button" class="chip" data-example="feature/new--login">feature/new--login</button>
       </div>
     </div>
 
@@ -614,25 +607,11 @@ Diese Seite auf GitHub bearbeiten</a>
     </div>
 
     <div class="checker__result">
-      <div class="checker__readings" data-readings>
-        <div class="reading">
-          <span class="reading__label">Ein Mensch liest</span>
-          <p class="reading__person" data-person>Ein neues Feature: <em>“add login page”</em></p>
-        </div>
-        <div class="reading">
-          <span class="reading__label">Eine Maschine parst</span>
-          <pre class="reading__json" data-json>{
-  <span class="tok-k">"type"</span>: <span class="tok-s">"feature"</span>,
-  <span class="tok-k">"category"</span>: <span class="tok-s">"purpose"</span>,
-  <span class="tok-k">"description"</span>: <span class="tok-s">"add-login-page"</span>
-}</pre>
-        </div>
-        <div class="reading">
-          <span class="reading__label">Eine Pipeline kann</span>
-          <p class="reading__pipeline" data-pipeline>Die komplette Testsuite ausführen; eine Vorschauumgebung bereitstellen.</p>
-          <span class="reading__note">Eine übliche Zuordnung – passen Sie sie an Ihre Pipeline an.</span>
-        </div>
-      </div>
+      <p id="checker-status" class="checker__status" data-status>
+        <span class="checker__status-icon"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
+</span>
+        <span data-status-text>Entspricht Conventional Branch 1.1.0</span>
+      </p>
       <div class="checker__error" data-error hidden>
         <span class="checker__error-icon"><svg class="icon icon--x-circle" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
 </span>
@@ -645,21 +624,10 @@ Diese Seite auf GitHub bearbeiten</a>
       <div class="checker__empty" data-empty hidden>
         <p>Geben Sie einen Branch-Namen ein, zum Beispiel <span class="mono">feature/add-login-page</span></p>
       </div>
-    </div>
-
-    <div class="checker__foot">
-      <p id="checker-status" class="checker__status" data-status>
-        <span class="checker__status-icon checker__status-icon--ok"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
-</span>
-        <span class="checker__status-icon checker__status-icon--bad"><svg class="icon icon--x-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
-</span>
-        <span data-status-text>Entspricht Conventional Branch 1.1.0</span>
-      </p>
-      <p class="checker__note">Im Browser geprüft gegen den in <a href="/spec.json">spec.json</a> veröffentlichten regulären Ausdruck – denselben, den jede Konfiguration zum Durchsetzen verwendet.</p>
       <span class="visually-hidden" role="status" aria-live="polite" data-announce></span>
     </div>
   </div>
-  <script type="application/json" data-checker-data>{"labels":{"missing":"type/ fehlt","trunk":"Trunk-Branch"},"messages":{"chars":"Erlaubt sind nur a–z, 0–9, Bindestriche und Punkte.","doubleDot":"Aufeinanderfolgende Punkte sind nicht erlaubt.","doubleHyphen":"Aufeinanderfolgende Bindestriche sind nicht erlaubt.","empty":"Die Beschreibung ist leer – sagen Sie, was die Arbeit tut.","grammar":"Das entspricht nicht der Grammatik.","hyphenDot":"Ein Bindestrich darf nicht neben einem Punkt stehen.","leading":"Die Beschreibung darf nicht mit einem Bindestrich oder Punkt beginnen.","missingType":"Der Typ fehlt. Namen haben die Form \u003ctype\u003e/\u003cdescription\u003e.","slash":"Nur ein Schrägstrich, zwischen Typ und Beschreibung.","space":"Leerzeichen sind nicht erlaubt – verbinden Sie Wörter mit Bindestrichen.","trailing":"Die Beschreibung darf nicht mit einem Bindestrich oder Punkt enden.","underscore":"Unterstriche sind nicht erlaubt – verwenden Sie Bindestriche zwischen Wörtern.","unknownType":"„{type}/“ ist keiner der Conventional-Branch-Typen.","uppercase":"Großbuchstaben sind nicht erlaubt – Branch-Namen werden kleingeschrieben."},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"Entspricht nicht Conventional Branch 1.1.0","ok":"Entspricht Conventional Branch 1.1.0","waiting":"Warte auf einen Branch-Namen"},"trunk":["main","master","develop"],"trunkReading":{"human":"kein Präfix nötig","person":"Der Trunk","pipeline":"Als Integrationsziel behandeln, in das alle anderen Branches gemergt werden."},"types":[{"aliases":["feat"],"category":"purpose","person":"Ein neues Feature","pipeline":"Die komplette Testsuite ausführen; eine Vorschauumgebung bereitstellen.","type":"feature"},{"aliases":["fix"],"category":"purpose","person":"Eine Fehlerbehebung","pipeline":"Die Regressionstests ausführen.","type":"bugfix"},{"aliases":[],"category":"purpose","person":"Eine dringende Korrektur","pipeline":"Vor dem Merge einen Sicherheitsscan oder eine zusätzliche Freigabe verlangen.","type":"hotfix"},{"aliases":[],"category":"purpose","person":"Release-Vorbereitung","pipeline":"Die Release-Candidate-Pipeline starten; auf Staging bereitstellen.","type":"release"},{"aliases":[],"category":"purpose","person":"Eine Routineaufgabe","pipeline":"Die Vorschau-Bereitstellung überspringen.","type":"chore"},{"aliases":[],"category":"ai-source","person":"Arbeit von einem KI-Agenten","pipeline":"Strengere Sicherheits-, Lizenz- und Lint-Prüfungen ausführen; eine menschliche Freigabe verlangen.","type":"ai"},{"aliases":[],"category":"ai-source","person":"Arbeit von Claude Code","pipeline":"Strengere Sicherheits-, Lizenz- und Lint-Prüfungen ausführen; eine menschliche Freigabe verlangen.","type":"claude"},{"aliases":[],"category":"ai-source","person":"Arbeit von OpenAI Codex","pipeline":"Strengere Sicherheits-, Lizenz- und Lint-Prüfungen ausführen; eine menschliche Freigabe verlangen.","type":"codex"},{"aliases":[],"category":"ai-source","person":"Arbeit von GitHub Copilot","pipeline":"Strengere Sicherheits-, Lizenz- und Lint-Prüfungen ausführen; eine menschliche Freigabe verlangen.","type":"copilot"},{"aliases":[],"category":"ai-source","person":"Arbeit von Cursor","pipeline":"Strengere Sicherheits-, Lizenz- und Lint-Prüfungen ausführen; eine menschliche Freigabe verlangen.","type":"cursor"}]}</script>
+  <script type="application/json" data-checker-data>{"labels":{"missing":"type/ fehlt","trunk":"Trunk-Branch"},"messages":{"chars":"Erlaubt sind nur a–z, 0–9, Bindestriche und Punkte.","doubleDot":"Aufeinanderfolgende Punkte sind nicht erlaubt.","doubleHyphen":"Aufeinanderfolgende Bindestriche sind nicht erlaubt.","empty":"Die Beschreibung ist leer – sagen Sie, was die Arbeit tut.","grammar":"Das entspricht nicht der Grammatik.","hyphenDot":"Ein Bindestrich darf nicht neben einem Punkt stehen.","leading":"Die Beschreibung darf nicht mit einem Bindestrich oder Punkt beginnen.","missingType":"Der Typ fehlt. Namen haben die Form \u003ctype\u003e/\u003cdescription\u003e.","slash":"Nur ein Schrägstrich, zwischen Typ und Beschreibung.","space":"Leerzeichen sind nicht erlaubt – verbinden Sie Wörter mit Bindestrichen.","trailing":"Die Beschreibung darf nicht mit einem Bindestrich oder Punkt enden.","underscore":"Unterstriche sind nicht erlaubt – verwenden Sie Bindestriche zwischen Wörtern.","unknownType":"„{type}/“ ist keiner der Conventional-Branch-Typen.","uppercase":"Großbuchstaben sind nicht erlaubt – Branch-Namen werden kleingeschrieben."},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"Entspricht nicht Conventional Branch 1.1.0","ok":"Entspricht Conventional Branch 1.1.0","waiting":"Warte auf einen Branch-Namen"},"trunk":["main","master","develop"],"types":[{"aliases":["feat"],"type":"feature"},{"aliases":["fix"],"type":"bugfix"},{"aliases":[],"type":"hotfix"},{"aliases":[],"type":"release"},{"aliases":[],"type":"chore"},{"aliases":[],"type":"ai"},{"aliases":[],"type":"claude"},{"aliases":[],"type":"codex"},{"aliases":[],"type":"copilot"},{"aliases":[],"type":"cursor"}]}</script>
 </section>
 <section class="section" id="why" aria-labelledby="why-title">
   <div class="container">
@@ -667,19 +635,9 @@ Diese Seite auf GitHub bearbeiten</a>
       <h2 id="why-title" class="section__title">Warum es das gibt</h2>
       <p class="section__lead">Die meisten Teams haben bereits eine Gewohnheit für Branch-Namen, aber sie steckt im Kopf einer Person und wird im Code-Review von Hand durchgesetzt. Conventional Branch schreibt sie so genau auf, dass Menschen ihr folgen und Werkzeuge sie prüfen können.</p>
     </div>
-    <ul class="principles">
-      <li class="principle">
-        <h3 class="principle__title">Stabile Versionen</h3>
-        <p class="principle__body">Jede Version wird am Tag ihrer Veröffentlichung eingefroren. Fixieren Sie <code>/v1.1.0/spec.json</code>, und was Ihre Werkzeuge akzeptieren, ändert sich erst, wenn Sie selbst aktualisieren.</p>
-      </li>
-      <li class="principle">
-        <h3 class="principle__title">Getestete Beispiele</h3>
-        <p class="principle__body">Bei jedem Pull Request läuft eine Konformitätstestsuite. Die Beispiele in allen 12 Sprachen, das Badge, llms.txt und jede Konfiguration zum Kopieren werden gegen spec.json getestet, sodass nichts davon abweichen kann.</p>
-      </li>
-    </ul>
   </div>
 </section>
-<section class="section section--paper2" id="adopt" aria-labelledby="adopt-title">
+<section class="section section--tight" id="adopt" aria-labelledby="adopt-title">
   <div class="container">
     <div class="section__head">
       <h2 id="adopt-title" class="section__title">In drei Schritten einführen</h2>

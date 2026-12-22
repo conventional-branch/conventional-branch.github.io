@@ -181,13 +181,21 @@
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__title">约定式分支</h1>
       <p class="hero__lead">一种用于给分支增加人机可读含义的规范</p>
-      <div class="hero__actions">
-        <a class="button button--primary" href="#spec">阅读规范</a>
-        <a class="button button--secondary" href="/enforce/">在你的仓库中启用</a>
+    </div>
+    <div class="hero__example" style="--chars: 22">
+      <p class="hero__name">feature<span class="hero__slash">/</span>add-login-page</p>
+      <div class="hero__brackets" aria-hidden="true">
+        <span class="bracket" style="--len: 7"><span class="bracket__label">类型</span></span>
+        <span class="bracket bracket--sep"></span>
+        <span class="bracket" style="--len: 14"><span class="bracket__label">描述</span></span>
       </div>
     </div>
-    <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
-</span>
+    <a class="hero__try" href="#checker">试一试分支名<svg class="icon icon--arrow-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+</a>
+    <div class="hero__actions">
+      <a class="button button--primary" href="#spec">阅读规范</a>
+      <a class="button button--secondary" href="/enforce/">在你的仓库中启用</a>
+    </div>
   </div>
 </section>
 <section class="adopters" aria-labelledby="adopters-label">
@@ -198,18 +206,6 @@
       <li><a href="https://github.com/ministryofjustice/hmpps-electronic-monitoring-data-insights-ui/blob/main/AGENTS.md">UK Ministry of Justice</a></li>
       <li><a href="https://github.com/ONSdigital/scalelink/blob/develop/docs/branch_and_deploy_guide.md">UK Office for National Statistics</a></li>
       <li><a href="https://github.com/ORNLSlicer/ORNLSlicer/blob/develop/docs/contributing/conventional-branch.md">Oak Ridge National Laboratory</a></li>
-      <li><a href="https://github.com/cadet/CADET-RDM/blob/main/CONTRIBUTING.md">Forschungszentrum Jülich</a></li>
-      <li><a href="https://github.com/ByteDance-Seed/cryofm/blob/main/CONTRIBUTING.md">ByteDance Seed</a></li>
-      <li><a href="https://github.com/neondatabase/ui/blob/main/CONTRIBUTING.md">Neon</a></li>
-      <li><a href="https://github.com/quarkusio/pt.quarkus.io/blob/main/CONTRIBUTING.md">Quarkus</a></li>
-      <li><a href="https://github.com/ror-community/ror-site/blob/master/README.md">Research Organization Registry</a></li>
-      <li><a href="https://github.com/RSE-Sheffield/SORT/blob/main/CONTRIBUTING.md">University of Sheffield</a></li>
-      <li><a href="https://github.com/ansible/metrics-utility/blob/devel/docs/CONTRIBUTING.md">Ansible</a></li>
-      <li><a href="https://github.com/sanity-io/sdk/blob/main/CONTRIBUTING.md">Sanity</a></li>
-      <li><a href="https://github.com/Enedis-OSS/tic4eebus/blob/main/CONTRIBUTING.md">Enedis</a></li>
-      <li><a href="https://github.com/bcgov/nr-pies/blob/main/branch.helper.mts">Government of British Columbia</a></li>
-      <li><a href="https://github.com/incubateur-ademe/territoires-en-transitions/blob/main/README.md">ADEME</a></li>
-      <li><a href="https://github.com/amagovpt/udata-pt/blob/main/CLAUDE.md">ARTE Portugal</a></li>
       <li class="adopters__all"><a href="/about/#projects-using-conventional-branch">全部采用者<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
 </a></li>
     </ul>
@@ -516,7 +512,7 @@
 <pre data-snippet="agent_skill"><code class="language-bash">npx skills add conventional-branch/conventional-branch --skill conventional-branch</code></pre>
 
 <h2 id="常见问题">常见问题</h2>
-<h3 id="什么是分支名称">什么是分支名称？</h3>
+<details class="faq"><summary><h3 id="什么是分支名称">什么是分支名称？</h3></summary>
 <p>分支名称是 Git 给一条开发线起的标签，例如 <code>main</code> 或 <code>feature/add-login-page</code>；Git 把它作为 <code>refs/heads/</code> 下的一个引用（ref）保存。Git 能接受的名称范围很广，所以分支名称本身并不能可靠地说明分支上在做什么工作。约定式分支为它规定了 <code>&lt;type&gt;/&lt;description&gt;</code> 的结构：先是说明工作用途的类型，然后是简短的小写描述，单词之间用连字符分隔。例如：</p>
 <ul>
 <li><code>feature/add-login-page</code></li>
@@ -524,14 +520,14 @@
 <li><code>release/v1.2.0</code></li>
 </ul>
 <p>主干分支（<code>main</code>、<code>master</code>、<code>develop</code>）不使用前缀。</p>
-<h3 id="feature-分支应该如何命名">feature 分支应该如何命名？</h3>
+</details><details class="faq"><summary><h3 id="feature-分支应该如何命名">feature 分支应该如何命名？</h3></summary>
 <p>以 <code>feature/</code> 或其简写形式 <code>feat/</code> 开头，在斜杠后描述该功能。如果这项工作在项目管理工具中有对应的工单，请包含工单编号。例如：</p>
 <ul>
 <li><code>feature/add-login-page</code></li>
 <li><code>feat/add-login-page</code></li>
 <li><code>feature/issue-123-new-login</code></li>
 </ul>
-<h3 id="什么是-chore-分支">什么是 chore 分支？</h3>
+</details><details class="faq"><summary><h3 id="什么是-chore-分支">什么是 chore 分支？</h3></summary>
 <p><code>chore/</code> 分支用于非代码任务，例如更新依赖项或文档。分支类型有意比 Conventional Commits 的类型少（见下文），因此这类维护工作都归入 <code>chore/</code>。例如：</p>
 <ul>
 <li><code>chore/update-dependencies</code></li>
@@ -539,7 +535,7 @@
 <li><code>chore/update-generated-files</code></li>
 </ul>
 <p>Renovate 等一些依赖更新机器人也可以配置为使用这个前缀；参见<a href="/enforce/#name-them-to-fit">机器人与自动化</a>。</p>
-<h3 id="release-分支应该如何命名">release 分支应该如何命名？</h3>
+</details><details class="faq"><summary><h3 id="release-分支应该如何命名">release 分支应该如何命名？</h3></summary>
 <p>使用 <code>release/</code>，后面跟上该分支要准备的内容，通常是版本号。可以使用点，但不能出现在描述的开头或结尾，也不能紧邻连字符：</p>
 <ul>
 <li><code>release/v1.2.0</code> — 有效</li>
@@ -547,26 +543,26 @@
 <li><code>release/v1.-2.0</code> — 无效：连字符紧邻点号</li>
 </ul>
 <p>统一的前缀还能让管道针对 <code>release/*</code> 触发操作，例如从发布分支自动部署。</p>
-<h3 id="hotfix-分支应该如何命名">hotfix 分支应该如何命名？</h3>
+</details><details class="faq"><summary><h3 id="hotfix-分支应该如何命名">hotfix 分支应该如何命名？</h3></summary>
 <p>紧急修复使用 <code>hotfix/</code>，不紧急的修复使用 <code>bugfix/</code>（或 <code>fix/</code>）。描述要修复的内容；如果有工单，请包含工单编号。例如：</p>
 <ul>
 <li><code>hotfix/security-patch</code></li>
 <li><code>hotfix/issue-123-security-patch</code></li>
 <li><code>bugfix/fix-header-bug</code>，用于不紧急的修复</li>
 </ul>
-<h3 id="约定式分支与约定式提交conventional-commits有什么关系">约定式分支与约定式提交（Conventional Commits）有什么关系？</h3>
+</details><details class="faq"><summary><h3 id="约定式分支与约定式提交conventional-commits有什么关系">约定式分支与约定式提交（Conventional Commits）有什么关系？</h3></summary>
 <p>约定式分支的灵感来源于 <a href="https://www.conventionalcommits.org">Conventional Commits</a>，遵循相似的理念：为 Git 元数据引入人机可读的结构。约定式提交规范化了提交信息，约定式分支规范化了分支名称。两者相辅相成，天然互补。</p>
-<h3 id="约定式分支发明了这些前缀吗">约定式分支发明了这些前缀吗？</h3>
+</details><details class="faq"><summary><h3 id="约定式分支发明了这些前缀吗">约定式分支发明了这些前缀吗？</h3></summary>
 <p>没有。<code>feature/</code>、<code>hotfix/</code>、<code>release/</code> 这类前缀在 2010 年前后由 <a href="https://github.com/nvie/gitflow">git-flow</a> 工具推广开来，也是 <a href="https://support.atlassian.com/bitbucket-cloud/docs/configure-a-projects-branching-model/">Bitbucket 分支模型</a>等工具的默认值。约定式分支建立在这一实践之上，而不是要取代它。它补充的是一份人和工具都能共用的精确定义：固定的类型集合、形式文法、发布在 <a href="/spec.json"><code>spec.json</code></a> 中的校验正则，以及一致性测试用例，让每个校验工具接受的名称完全相同。</p>
-<h3 id="为什么分支类型不像-conventional-commits例如-buildcidocsstylerefactor那么详细">为什么分支类型不像 Conventional Commits（例如 <code>build</code>、<code>ci</code>、<code>docs</code>、<code>style</code>、<code>refactor</code>）那么详细？</h3>
+</details><details class="faq"><summary><h3 id="为什么分支类型不像-conventional-commits例如-buildcidocsstylerefactor那么详细">为什么分支类型不像 Conventional Commits（例如 <code>build</code>、<code>ci</code>、<code>docs</code>、<code>style</code>、<code>refactor</code>）那么详细？</h3></summary>
 <p>分支与提交不同 —— 分支是临时的，大部分只出现在合并前。为分支引入过多类型是没有必要的，也会让管理和记忆变得更困难。</p>
-<h3 id="我可以定义规范列表之外的自定义分支类型吗">我可以定义规范列表之外的自定义分支类型吗？</h3>
+</details><details class="faq"><summary><h3 id="我可以定义规范列表之外的自定义分支类型吗">我可以定义规范列表之外的自定义分支类型吗？</h3></summary>
 <p>可以，作为团队层面的扩展。文法中列出的类型是所有符合规范的工具都会接受的类型，因此像 <code>unknown/some-task</code> 这样的分支按规范本身是无效的。如果团队需要更多类型（例如 <code>experiment/</code>），应在校验工具中显式列出它们（例如 <a href="/enforce/#commit-check">commit-check</a> 的 <code>allow_branch_types</code>），并写进文档，让团队成员和自动化工具保持一致。例如，本规范自己的仓库就在 <a href="https://github.com/conventional-branch/conventional-branch/blob/main/commit-check.toml">commit-check 配置</a>中为 Dependabot 创建的分支添加了 <code>dependabot/</code>。</p>
-<h3 id="为什么分支名称必须小写">为什么分支名称必须小写？</h3>
+</details><details class="faq"><summary><h3 id="为什么分支名称必须小写">为什么分支名称必须小写？</h3></summary>
 <p>有两个原因。第一，Git 通常把分支引用存成 <code>.git/refs/heads/</code> 下的文件，而 macOS 和 Windows 默认的文件系统不区分大小写：<code>Feature/login</code> 和 <code>feature/login</code> 在这些机器上指向同一个路径，在 Linux 上却是两个不同的分支，所以同时允许两种写法的仓库，在不同克隆中的行为可能不一致。第二，只有一种写法更容易输入、搜索和匹配：按 <code>release/*</code> 触发的工具不必再考虑 <code>Release/*</code>。</p>
-<h3 id="v110-与-v100-的主要区别是什么">v1.1.0 与 v1.0.0 的主要区别是什么？</h3>
+</details><details class="faq"><summary><h3 id="v110-与-v100-的主要区别是什么">v1.1.0 与 v1.0.0 的主要区别是什么？</h3></summary>
 <p>v1.1.0 的主要新特性是引入了 <strong>AI 智能体源前缀（AI Agent Source Prefixes）</strong>（具体原因见下一条常见问题）。同时，版本化网站增加了版本切换器，用户可以浏览 v1.0.0 和 v1.1.0 两种规范。所有现有的 v1.0.0 分支名称仍然完全有效 —— 没有不兼容的变更。</p>
-<h3 id="为什么要添加-ai-智能体源前缀ai-agent-source-prefixes">为什么要添加 AI 智能体源前缀（AI Agent Source Prefixes）？</h3>
+</details><details class="faq"><summary><h3 id="为什么要添加-ai-智能体源前缀ai-agent-source-prefixes">为什么要添加 AI 智能体源前缀（AI Agent Source Prefixes）？</h3></summary>
 <p>AI 编码智能体（GitHub Copilot、Cursor、Claude Code、OpenAI Codex 等）越来越多地被用于生成代码和创建 Pull Request。每个智能体都使用自己的分支前缀（例如 <code>copilot/</code>、<code>cursor/</code>）。通过在约定式分支规范中标准化这些前缀，我们可以实现：</p>
 <ol>
 <li><strong>快速识别</strong> — 审查者和工具可以立即识别 AI 生成的 PR</li>
@@ -574,32 +570,29 @@
 <li><strong>注册标准</strong> — 新的 AI 智能体可以采用已记录的 prefix，而不是自行创建临时的模式</li>
 </ol>
 <p><code>ai/</code> 通用前缀适用于没有专用前缀的 AI 智能体，或者适用于倾向于使用供应商无关标识符的团队。这是 <strong>v1.1.0</strong> 发布的关键新特性 —— 版本间变更的完整摘要请参见上一条常见问题。</p>
-<h3 id="ai-智能体把分支命名为-claude-或-codex怎样让它改用-feature">AI 智能体把分支命名为 <code>claude/…</code> 或 <code>codex/…</code>，怎样让它改用 <code>feature/…</code>？</h3>
+</details><details class="faq"><summary><h3 id="ai-智能体把分支命名为-claude-或-codex怎样让它改用-feature">AI 智能体把分支命名为 <code>claude/…</code> 或 <code>codex/…</code>，怎样让它改用 <code>feature/…</code>？</h3></summary>
 <p>在 <code>AGENTS.md</code> 里加上这句话；如果仓库里也有 <code>CLAUDE.md</code>，同样加上：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">Branch names follow [<span class="nt">Conventional Branch</span>](<span class="na">https://conventionalbranch.org/</span>):
 </span></span><span class="line"><span class="cl">pick the type from the work (`feature/`, <span class="sb">`bugfix/`</span>, <span class="sb">`chore/`</span>...),
 </span></span><span class="line"><span class="cl">never your agent name.
 </span></span></code></pre></div><p>完整片段见<a href="/enforce/#ai-coding-agents">启用页面</a>。</p>
-<h3 id="如何处理-develop-或-staging-等长期存在的分支">如何处理 <code>develop</code> 或 <code>staging</code> 等长期存在的分支？</h3>
+</details><details class="faq"><summary><h3 id="如何处理-develop-或-staging-等长期存在的分支">如何处理 <code>develop</code> 或 <code>staging</code> 等长期存在的分支？</h3></summary>
 <p>长期存在的集成或环境分支（如 <code>develop</code>，以及某些项目约定使用的 <code>staging</code>、<code>production</code> 等）通常被视为主干分支，不需要前缀，并应在整个项目中保持一致的命名。需要注意的是，在上文给出的 ABNF 语法中，<code>trunk-branch</code> 形式规则只包含 <code>main</code> / <code>master</code> / <code>develop</code>；<code>staging</code>、<code>production</code> 等仅作为各团队可选的长期分支示例，不属于该形式语法的一部分，语法校验工具可按需要在此基础上扩展支持。</p>
-<h3 id="如果团队成员不符合此规范可以使用哪些工具来自动识别">如果团队成员不符合此规范，可以使用哪些工具来自动识别？</h3>
+</details><details class="faq"><summary><h3 id="如果团队成员不符合此规范可以使用哪些工具来自动识别">如果团队成员不符合此规范，可以使用哪些工具来自动识别？</h3></summary>
 <p>你可以使用 <a href="https://github.com/commit-check/commit-check">commit-check</a> 来检查分支规范，或者如果你的代码托管在 GitHub 上，则使用 <a href="https://github.com/commit-check/commit-check-action">commit-check-action</a>。</p>
-
+</details>
     </article>
   </div>
 </section>
-<section class="checker" aria-labelledby="checker-label" data-checker>
+<section id="checker" class="checker" aria-labelledby="checker-label" data-checker>
   <div class="container">
     <div class="checker__top">
       <h2 id="checker-label" class="checker__label"><label for="checker-input">试一试分支名</label></h2>
       <div class="checker__examples" role="group" aria-label="示例">
         <span class="checker__examples-label" aria-hidden="true">示例</span>
         <button type="button" class="chip" data-example="fix/header-bug">fix/header-bug</button>
-        <button type="button" class="chip" data-example="release/v1.2.0">release/v1.2.0</button>
-        <button type="button" class="chip" data-example="claude/refactor-auth-flow">claude/refactor-auth-flow</button>
         <button type="button" class="chip" data-example="main">main</button>
         <button type="button" class="chip" data-example="Feature/Add-Login">Feature/Add-Login</button>
-        <button type="button" class="chip" data-example="feature/new--login">feature/new--login</button>
       </div>
     </div>
 
@@ -614,25 +607,11 @@
     </div>
 
     <div class="checker__result">
-      <div class="checker__readings" data-readings>
-        <div class="reading">
-          <span class="reading__label">人读到的</span>
-          <p class="reading__person" data-person>新功能: <em>“add login page”</em></p>
-        </div>
-        <div class="reading">
-          <span class="reading__label">机器解析出的</span>
-          <pre class="reading__json" data-json>{
-  <span class="tok-k">"type"</span>: <span class="tok-s">"feature"</span>,
-  <span class="tok-k">"category"</span>: <span class="tok-s">"purpose"</span>,
-  <span class="tok-k">"description"</span>: <span class="tok-s">"add-login-page"</span>
-}</pre>
-        </div>
-        <div class="reading">
-          <span class="reading__label">流水线可以</span>
-          <p class="reading__pipeline" data-pipeline>运行完整测试套件；部署预览环境。</p>
-          <span class="reading__note">常见的映射方式，可按你自己的流水线调整。</span>
-        </div>
-      </div>
+      <p id="checker-status" class="checker__status" data-status>
+        <span class="checker__status-icon"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
+</span>
+        <span data-status-text>符合约定式分支 1.1.0</span>
+      </p>
       <div class="checker__error" data-error hidden>
         <span class="checker__error-icon"><svg class="icon icon--x-circle" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
 </span>
@@ -645,21 +624,10 @@
       <div class="checker__empty" data-empty hidden>
         <p>输入一个分支名，例如 <span class="mono">feature/add-login-page</span></p>
       </div>
-    </div>
-
-    <div class="checker__foot">
-      <p id="checker-status" class="checker__status" data-status>
-        <span class="checker__status-icon checker__status-icon--ok"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
-</span>
-        <span class="checker__status-icon checker__status-icon--bad"><svg class="icon icon--x-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
-</span>
-        <span data-status-text>符合约定式分支 1.1.0</span>
-      </p>
-      <p class="checker__note">在你的浏览器中按 <a href="/spec.json">spec.json</a> 发布的正则表达式检查，与所有落地配置使用的是同一个。</p>
       <span class="visually-hidden" role="status" aria-live="polite" data-announce></span>
     </div>
   </div>
-  <script type="application/json" data-checker-data>{"labels":{"missing":"缺少 type/","trunk":"主干分支"},"messages":{"chars":"只允许 a–z、0–9、连字符和点。","doubleDot":"不允许连续的点。","doubleHyphen":"不允许连续的连字符。","empty":"描述为空，请写明这项工作做什么。","grammar":"不符合语法。","hyphenDot":"连字符不能与点相邻。","leading":"描述不能以连字符或点开头。","missingType":"缺少类型。分支名的格式是 \u003ctype\u003e/\u003cdescription\u003e。","slash":"只能有一个斜杠，位于类型和描述之间。","space":"不允许空格，请用连字符连接单词。","trailing":"描述不能以连字符或点结尾。","underscore":"不允许下划线，单词之间请用连字符。","unknownType":"“{type}/” 不是约定式分支的类型之一。","uppercase":"不允许大写字母，分支名一律小写。"},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"不符合约定式分支 1.1.0","ok":"符合约定式分支 1.1.0","waiting":"等待输入分支名"},"trunk":["main","master","develop"],"trunkReading":{"human":"无需前缀","person":"主干分支","pipeline":"作为集成目标，其他分支都合并到它。"},"types":[{"aliases":["feat"],"category":"purpose","person":"新功能","pipeline":"运行完整测试套件；部署预览环境。","type":"feature"},{"aliases":["fix"],"category":"purpose","person":"缺陷修复","pipeline":"运行回归测试。","type":"bugfix"},{"aliases":[],"category":"purpose","person":"紧急修复","pipeline":"合并前要求安全扫描或额外审批。","type":"hotfix"},{"aliases":[],"category":"purpose","person":"发布准备","pipeline":"触发候选发布流水线；部署到预发布环境。","type":"release"},{"aliases":[],"category":"purpose","person":"杂项工作","pipeline":"跳过预览部署。","type":"chore"},{"aliases":[],"category":"ai-source","person":"由 AI Agent 完成的工作","pipeline":"运行更严格的安全、许可证和 lint 检查；要求人工审批。","type":"ai"},{"aliases":[],"category":"ai-source","person":"由 Claude Code 完成的工作","pipeline":"运行更严格的安全、许可证和 lint 检查；要求人工审批。","type":"claude"},{"aliases":[],"category":"ai-source","person":"由 OpenAI Codex 完成的工作","pipeline":"运行更严格的安全、许可证和 lint 检查；要求人工审批。","type":"codex"},{"aliases":[],"category":"ai-source","person":"由 GitHub Copilot 完成的工作","pipeline":"运行更严格的安全、许可证和 lint 检查；要求人工审批。","type":"copilot"},{"aliases":[],"category":"ai-source","person":"由 Cursor 完成的工作","pipeline":"运行更严格的安全、许可证和 lint 检查；要求人工审批。","type":"cursor"}]}</script>
+  <script type="application/json" data-checker-data>{"labels":{"missing":"缺少 type/","trunk":"主干分支"},"messages":{"chars":"只允许 a–z、0–9、连字符和点。","doubleDot":"不允许连续的点。","doubleHyphen":"不允许连续的连字符。","empty":"描述为空，请写明这项工作做什么。","grammar":"不符合语法。","hyphenDot":"连字符不能与点相邻。","leading":"描述不能以连字符或点开头。","missingType":"缺少类型。分支名的格式是 \u003ctype\u003e/\u003cdescription\u003e。","slash":"只能有一个斜杠，位于类型和描述之间。","space":"不允许空格，请用连字符连接单词。","trailing":"描述不能以连字符或点结尾。","underscore":"不允许下划线，单词之间请用连字符。","unknownType":"“{type}/” 不是约定式分支的类型之一。","uppercase":"不允许大写字母，分支名一律小写。"},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"不符合约定式分支 1.1.0","ok":"符合约定式分支 1.1.0","waiting":"等待输入分支名"},"trunk":["main","master","develop"],"types":[{"aliases":["feat"],"type":"feature"},{"aliases":["fix"],"type":"bugfix"},{"aliases":[],"type":"hotfix"},{"aliases":[],"type":"release"},{"aliases":[],"type":"chore"},{"aliases":[],"type":"ai"},{"aliases":[],"type":"claude"},{"aliases":[],"type":"codex"},{"aliases":[],"type":"copilot"},{"aliases":[],"type":"cursor"}]}</script>
 </section>
 <section class="section" id="why" aria-labelledby="why-title">
   <div class="container">
@@ -667,19 +635,9 @@
       <h2 id="why-title" class="section__title">为什么需要它</h2>
       <p class="section__lead">大多数团队已经有分支命名习惯，但它只存在于某个人的脑子里，靠代码评审时人工把关。约定式分支把它写得足够精确，人可以照着做，工具也可以检查。</p>
     </div>
-    <ul class="principles">
-      <li class="principle">
-        <h3 class="principle__title">版本稳定</h3>
-        <p class="principle__body">每个版本在发布当天即冻结。固定使用 <code>/v1.1.0/spec.json</code>，在你主动升级之前，工具接受的内容不会变。</p>
-      </li>
-      <li class="principle">
-        <h3 class="principle__title">示例经过测试</h3>
-        <p class="principle__body">每个拉取请求都会运行一致性测试套件。全部 12 种语言中的示例、徽章、llms.txt 以及每一段可复制的配置都会对照 spec.json 测试，因此都不会走样。</p>
-      </li>
-    </ul>
   </div>
 </section>
-<section class="section section--paper2" id="adopt" aria-labelledby="adopt-title">
+<section class="section section--tight" id="adopt" aria-labelledby="adopt-title">
   <div class="container">
     <div class="section__head">
       <h2 id="adopt-title" class="section__title">三步采用</h2>

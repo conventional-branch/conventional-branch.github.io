@@ -181,13 +181,21 @@
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__title">Conventional Branch</h1>
       <p class="hero__lead">Спецификация для добавления человеко- и машиночитаемого смысла к веткам</p>
-      <div class="hero__actions">
-        <a class="button button--primary" href="#spec">Читать спецификацию</a>
-        <a class="button button--secondary" href="/enforce/">Внедрить в своём репозитории</a>
+    </div>
+    <div class="hero__example" style="--chars: 22">
+      <p class="hero__name">feature<span class="hero__slash">/</span>add-login-page</p>
+      <div class="hero__brackets" aria-hidden="true">
+        <span class="bracket" style="--len: 7"><span class="bracket__label">тип</span></span>
+        <span class="bracket bracket--sep"></span>
+        <span class="bracket" style="--len: 14"><span class="bracket__label">описание</span></span>
       </div>
     </div>
-    <span class="hero__mark"><svg class="branch-mark" width="180" height="180" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M44,9a7,7,0,1,0-9,6.7V16a6,6,0,0,1-6,6H21a10.3,10.3,0,0,0-6,2V15.7a7,7,0,1,0-4,0V32.3a7,7,0,1,0,4,0V32a6,6,0,0,1,6-6h8A10,10,0,0,0,39,16v-.3A7,7,0,0,0,44,9ZM10,9a3,3,0,0,1,6,0,3,3,0,0,1-6,0Zm6,30a3,3,0,1,1-3-3A2.9,2.9,0,0,1,16,39ZM37,12a2.9,2.9,0,0,1-3-3,3,3,0,0,1,6,0A2.9,2.9,0,0,1,37,12Z"/></svg>
-</span>
+    <a class="hero__try" href="#checker">Проверьте имя ветки<svg class="icon icon--arrow-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+</a>
+    <div class="hero__actions">
+      <a class="button button--primary" href="#spec">Читать спецификацию</a>
+      <a class="button button--secondary" href="/enforce/">Внедрить в своём репозитории</a>
+    </div>
   </div>
 </section>
 <section class="adopters" aria-labelledby="adopters-label">
@@ -198,18 +206,6 @@
       <li><a href="https://github.com/ministryofjustice/hmpps-electronic-monitoring-data-insights-ui/blob/main/AGENTS.md">UK Ministry of Justice</a></li>
       <li><a href="https://github.com/ONSdigital/scalelink/blob/develop/docs/branch_and_deploy_guide.md">UK Office for National Statistics</a></li>
       <li><a href="https://github.com/ORNLSlicer/ORNLSlicer/blob/develop/docs/contributing/conventional-branch.md">Oak Ridge National Laboratory</a></li>
-      <li><a href="https://github.com/cadet/CADET-RDM/blob/main/CONTRIBUTING.md">Forschungszentrum Jülich</a></li>
-      <li><a href="https://github.com/ByteDance-Seed/cryofm/blob/main/CONTRIBUTING.md">ByteDance Seed</a></li>
-      <li><a href="https://github.com/neondatabase/ui/blob/main/CONTRIBUTING.md">Neon</a></li>
-      <li><a href="https://github.com/quarkusio/pt.quarkus.io/blob/main/CONTRIBUTING.md">Quarkus</a></li>
-      <li><a href="https://github.com/ror-community/ror-site/blob/master/README.md">Research Organization Registry</a></li>
-      <li><a href="https://github.com/RSE-Sheffield/SORT/blob/main/CONTRIBUTING.md">University of Sheffield</a></li>
-      <li><a href="https://github.com/ansible/metrics-utility/blob/devel/docs/CONTRIBUTING.md">Ansible</a></li>
-      <li><a href="https://github.com/sanity-io/sdk/blob/main/CONTRIBUTING.md">Sanity</a></li>
-      <li><a href="https://github.com/Enedis-OSS/tic4eebus/blob/main/CONTRIBUTING.md">Enedis</a></li>
-      <li><a href="https://github.com/bcgov/nr-pies/blob/main/branch.helper.mts">Government of British Columbia</a></li>
-      <li><a href="https://github.com/incubateur-ademe/territoires-en-transitions/blob/main/README.md">ADEME</a></li>
-      <li><a href="https://github.com/amagovpt/udata-pt/blob/main/CLAUDE.md">ARTE Portugal</a></li>
       <li class="adopters__all"><a href="/about/#projects-using-conventional-branch">Все, кто использует<svg class="icon icon--arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
 </a></li>
     </ul>
@@ -516,7 +512,7 @@
 <pre data-snippet="agent_skill"><code class="language-bash">npx skills add conventional-branch/conventional-branch --skill conventional-branch</code></pre>
 
 <h2 id="часто-задаваемые-вопросы">Часто задаваемые вопросы</h2>
-<h3 id="что-такое-имя-ветки">Что такое имя ветки?</h3>
+<details class="faq"><summary><h3 id="что-такое-имя-ветки">Что такое имя ветки?</h3></summary>
 <p>Имя ветки — это метка, которую Git присваивает линии разработки, например <code>main</code> или <code>feature/add-login-page</code>; Git хранит его как ссылку (ref) в <code>refs/heads/</code>. Git принимает самые разные имена, поэтому само по себе имя ветки ничего надёжного о работе в ней не сообщает. Conventional Branch задаёт ему структуру <code>&lt;тип&gt;/&lt;описание&gt;</code>: тип, который говорит, для чего предназначена работа, а затем короткое описание строчными буквами, слова в котором разделены дефисами. Например:</p>
 <ul>
 <li><code>feature/add-login-page</code></li>
@@ -524,14 +520,14 @@
 <li><code>release/v1.2.0</code></li>
 </ul>
 <p>Основные ветки (<code>main</code>, <code>master</code>, <code>develop</code>) не используют префикс.</p>
-<h3 id="как-следует-называть-ветку-feature">Как следует называть ветку feature?</h3>
+</details><details class="faq"><summary><h3 id="как-следует-называть-ветку-feature">Как следует называть ветку feature?</h3></summary>
 <p>Начните её с <code>feature/</code> или с короткого псевдонима <code>feat/</code> и опишите функциональность после косой черты. Если для работы есть тикет в вашем инструменте управления проектами, включите его номер. Например:</p>
 <ul>
 <li><code>feature/add-login-page</code></li>
 <li><code>feat/add-login-page</code></li>
 <li><code>feature/issue-123-new-login</code></li>
 </ul>
-<h3 id="что-такое-ветка-chore">Что такое ветка chore?</h3>
+</details><details class="faq"><summary><h3 id="что-такое-ветка-chore">Что такое ветка chore?</h3></summary>
 <p>Ветка <code>chore/</code> предназначена для задач, не связанных с кодом, таких как обновление зависимостей или документации. Типов веток намеренно меньше, чем типов Conventional Commits (см. ниже), поэтому такие работы по сопровождению относятся к <code>chore/</code>. Например:</p>
 <ul>
 <li><code>chore/update-dependencies</code></li>
@@ -539,7 +535,7 @@
 <li><code>chore/update-generated-files</code></li>
 </ul>
 <p>Некоторые боты для обновления зависимостей, например Renovate, тоже можно настроить на этот префикс; см. <a href="/enforce/#name-them-to-fit">Боты и автоматизация</a>.</p>
-<h3 id="как-следует-называть-ветку-release">Как следует называть ветку release?</h3>
+</details><details class="faq"><summary><h3 id="как-следует-называть-ветку-release">Как следует называть ветку release?</h3></summary>
 <p>Используйте <code>release/</code>, а после него укажите то, что готовит ветка, обычно номер версии. Точки допускаются, но не в начале или в конце описания и не рядом с дефисом:</p>
 <ul>
 <li><code>release/v1.2.0</code> — допустимо</li>
@@ -547,26 +543,26 @@
 <li><code>release/v1.-2.0</code> — недопустимо: дефис рядом с точкой</li>
 </ul>
 <p>Единый префикс также позволяет конвейеру реагировать на <code>release/*</code>, например для автоматического развёртывания из веток релиза.</p>
-<h3 id="как-следует-называть-ветку-hotfix">Как следует называть ветку hotfix?</h3>
+</details><details class="faq"><summary><h3 id="как-следует-называть-ветку-hotfix">Как следует называть ветку hotfix?</h3></summary>
 <p>Используйте <code>hotfix/</code> для срочного исправления и <code>bugfix/</code> (или <code>fix/</code>) для несрочного. Опишите, что исправляется, и включите номер тикета, если он есть. Например:</p>
 <ul>
 <li><code>hotfix/security-patch</code></li>
 <li><code>hotfix/issue-123-security-patch</code></li>
 <li><code>bugfix/fix-header-bug</code> — для несрочного исправления</li>
 </ul>
-<h3 id="как-conventional-branch-соотносится-с-conventional-commits">Как Conventional Branch соотносится с Conventional Commits?</h3>
+</details><details class="faq"><summary><h3 id="как-conventional-branch-соотносится-с-conventional-commits">Как Conventional Branch соотносится с Conventional Commits?</h3></summary>
 <p>Conventional Branch вдохновлён <a href="https://www.conventionalcommits.org">Conventional Commits</a> и следует схожей философии: привнести структуру, читаемую людьми и машинами, в метаданные Git. Conventional Commits стандартизирует сообщения коммитов, а Conventional Branch стандартизирует имена веток. Обе спецификации естественным образом дополняют друг друга.</p>
-<h3 id="conventional-branch-придумал-эти-префиксы">Conventional Branch придумал эти префиксы?</h3>
+</details><details class="faq"><summary><h3 id="conventional-branch-придумал-эти-префиксы">Conventional Branch придумал эти префиксы?</h3></summary>
 <p>Нет. Такие префиксы, как <code>feature/</code>, <code>hotfix/</code> и <code>release/</code>, распространились около 2010 года благодаря инструменту <a href="https://github.com/nvie/gitflow">git-flow</a> и используются по умолчанию в таких инструментах, как <a href="https://support.atlassian.com/bitbucket-cloud/docs/configure-a-projects-branching-model/">модель ветвления Bitbucket</a>. Conventional Branch опирается на эту практику, а не заменяет её. Он добавляет точное определение, общее для людей и инструментов: фиксированный набор типов, формальную грамматику, регулярное выражение для проверки, опубликованное в <a href="/spec.json"><code>spec.json</code></a>, и тестовые случаи соответствия, чтобы любой валидатор принимал ровно одни и те же имена.</p>
-<h3 id="почему-типы-веток-не-так-детализированы-как-conventional-commits-например-build-ci-docs-style-refactor">Почему типы веток не так детализированы, как Conventional Commits (например, <code>build</code>, <code>ci</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>)?</h3>
+</details><details class="faq"><summary><h3 id="почему-типы-веток-не-так-детализированы-как-conventional-commits-например-build-ci-docs-style-refactor">Почему типы веток не так детализированы, как Conventional Commits (например, <code>build</code>, <code>ci</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>)?</h3></summary>
 <p>Ветки отличаются от коммитов — они временные и используются в основном до слияния. Введение слишком большого количества типов веток было бы лишним и усложняло бы их управление и запоминание.</p>
-<h3 id="могу-ли-я-определить-собственные-типы-веток-помимо-перечисленных">Могу ли я определить собственные типы веток помимо перечисленных?</h3>
+</details><details class="faq"><summary><h3 id="могу-ли-я-определить-собственные-типы-веток-помимо-перечисленных">Могу ли я определить собственные типы веток помимо перечисленных?</h3></summary>
 <p>Да, как расширение на уровне команды. Типы из грамматики — это те, которые принимает любой соответствующий спецификации инструмент, поэтому ветка вида <code>unknown/some-task</code> недопустима по самой спецификации. Если команде нужны дополнительные типы (например, <code>experiment/</code>), их следует явно указать в валидаторе (например, в <code>allow_branch_types</code> в <a href="/enforce/#commit-check">commit-check</a>) и задокументировать, чтобы участники команды и автоматизированные инструменты действовали согласованно. Например, репозиторий самой спецификации добавляет в свою <a href="https://github.com/conventional-branch/conventional-branch/blob/main/commit-check.toml">конфигурацию commit-check</a> тип <code>dependabot/</code> для веток, которые создаёт Dependabot.</p>
-<h3 id="почему-имена-веток-должны-быть-в-нижнем-регистре">Почему имена веток должны быть в нижнем регистре?</h3>
+</details><details class="faq"><summary><h3 id="почему-имена-веток-должны-быть-в-нижнем-регистре">Почему имена веток должны быть в нижнем регистре?</h3></summary>
 <p>По двум причинам. Во-первых, Git обычно хранит ссылки на ветки как файлы в <code>.git/refs/heads/</code>, а файловые системы macOS и Windows по умолчанию не различают регистр: <code>Feature/login</code> и <code>feature/login</code> там указывают на один и тот же путь, а в Linux это две разные ветки. Поэтому репозиторий, допускающий оба варианта, может вести себя по-разному в разных клонах. Во-вторых, одно написание проще набирать, искать и сопоставлять: инструменту, который срабатывает на <code>release/*</code>, не нужно учитывать ещё и <code>Release/*</code>.</p>
-<h3 id="в-чём-основные-различия-между-v110-и-v100">В чём основные различия между v1.1.0 и v1.0.0?</h3>
+</details><details class="faq"><summary><h3 id="в-чём-основные-различия-между-v110-и-v100">В чём основные различия между v1.1.0 и v1.0.0?</h3></summary>
 <p>v1.1.0 добавляет <strong>Префиксы источника ИИ-агента</strong> в качестве основной новой функции (см. следующий вопрос FAQ о том, почему они были введены). Он также включает версионированный веб-сайт с переключателем версий, позволяющим пользователям просматривать спецификации v1.0.0 и v1.1.0. Все существующие имена веток v1.0.0 остаются полностью действительными — без обратно несовместимых изменений.</p>
-<h3 id="зачем-добавлять-префиксы-источника-ии-агента">Зачем добавлять префиксы источника ИИ-агента?</h3>
+</details><details class="faq"><summary><h3 id="зачем-добавлять-префиксы-источника-ии-агента">Зачем добавлять префиксы источника ИИ-агента?</h3></summary>
 <p>ИИ-агенты кодирования (GitHub Copilot, Cursor, Claude Code, OpenAI Codex и др.) всё чаще используются для генерации кода и создания pull request. Каждый агент использует свой собственный префикс ветки (например, <code>copilot/</code>, <code>cursor/</code>). Стандартизируя эти префиксы в спецификации Conventional Branch, мы обеспечиваем:</p>
 <ol>
 <li><strong>Быструю идентификацию</strong> — рецензенты и инструменты могут немедленно распознать PR, созданные ИИ</li>
@@ -574,32 +570,29 @@
 <li><strong>Стандарт регистрации</strong> — новые ИИ-агенты могут принять документированный префикс вместо изобретения ситуативных шаблонов</li>
 </ol>
 <p>Универсальный префикс <code>ai/</code> доступен для любого ИИ-агента без выделенного префикса или для команд, которые предпочитают нейтральный по отношению к поставщику идентификатор. Это ключевая новая функция, выпущенная в <strong>v1.1.0</strong> — полную сводку изменений между версиями см. в FAQ выше.</p>
-<h3 id="мой-ии-агент-называет-ветки-claude-или-codex-как-получить-feature">Мой ИИ-агент называет ветки <code>claude/…</code> или <code>codex/…</code>. Как получить <code>feature/…</code>?</h3>
+</details><details class="faq"><summary><h3 id="мой-ии-агент-называет-ветки-claude-или-codex-как-получить-feature">Мой ИИ-агент называет ветки <code>claude/…</code> или <code>codex/…</code>. Как получить <code>feature/…</code>?</h3></summary>
 <p>Добавьте эту инструкцию в <code>AGENTS.md</code>, а также в <code>CLAUDE.md</code>, если он есть в вашем репозитории:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">Branch names follow [<span class="nt">Conventional Branch</span>](<span class="na">https://conventionalbranch.org/</span>):
 </span></span><span class="line"><span class="cl">pick the type from the work (`feature/`, <span class="sb">`bugfix/`</span>, <span class="sb">`chore/`</span>...),
 </span></span><span class="line"><span class="cl">never your agent name.
 </span></span></code></pre></div><p>Полный фрагмент — на <a href="/enforce/#ai-coding-agents">странице о применении</a>.</p>
-<h3 id="как-следует-обращаться-с-долгоживущими-ветками-такими-как-develop-или-staging">Как следует обращаться с долгоживущими ветками, такими как <code>develop</code> или <code>staging</code>?</h3>
+</details><details class="faq"><summary><h3 id="как-следует-обращаться-с-долгоживущими-ветками-такими-как-develop-или-staging">Как следует обращаться с долгоживущими ветками, такими как <code>develop</code> или <code>staging</code>?</h3></summary>
 <p>Долгоживущие интеграционные или средовые ветки (например, <code>develop</code>, <code>staging</code>, <code>production</code>) рассматриваются как основные ветки и не требуют префикса. В формальной грамматике ABNF к trunk‑веткам относятся только <code>main</code>/<code>master</code>/<code>develop</code>; использование дополнительных долгоживущих веток (таких как <code>staging</code>, <code>production</code> и т.п.) как trunk‑веток является командным расширением за пределами базовой спецификации и должно быть явно задокументировано. Их следует именовать последовательно во всём проекте.</p>
-<h3 id="какие-инструменты-можно-использовать-для-автоматического-определения-того-что-член-команды-не-соответствует-данной-спецификации">Какие инструменты можно использовать для автоматического определения того, что член команды не соответствует данной спецификации?</h3>
+</details><details class="faq"><summary><h3 id="какие-инструменты-можно-использовать-для-автоматического-определения-того-что-член-команды-не-соответствует-данной-спецификации">Какие инструменты можно использовать для автоматического определения того, что член команды не соответствует данной спецификации?</h3></summary>
 <p>Вы можете использовать <a href="https://github.com/commit-check/commit-check">commit-check</a> для проверки спецификации веток или <a href="https://github.com/commit-check/commit-check-action">commit-check-action</a>, если ваш код размещён на GitHub.</p>
-
+</details>
     </article>
   </div>
 </section>
-<section class="checker" aria-labelledby="checker-label" data-checker>
+<section id="checker" class="checker" aria-labelledby="checker-label" data-checker>
   <div class="container">
     <div class="checker__top">
       <h2 id="checker-label" class="checker__label"><label for="checker-input">Проверьте имя ветки</label></h2>
       <div class="checker__examples" role="group" aria-label="Примеры">
         <span class="checker__examples-label" aria-hidden="true">Примеры</span>
         <button type="button" class="chip" data-example="fix/header-bug">fix/header-bug</button>
-        <button type="button" class="chip" data-example="release/v1.2.0">release/v1.2.0</button>
-        <button type="button" class="chip" data-example="claude/refactor-auth-flow">claude/refactor-auth-flow</button>
         <button type="button" class="chip" data-example="main">main</button>
         <button type="button" class="chip" data-example="Feature/Add-Login">Feature/Add-Login</button>
-        <button type="button" class="chip" data-example="feature/new--login">feature/new--login</button>
       </div>
     </div>
 
@@ -614,25 +607,11 @@
     </div>
 
     <div class="checker__result">
-      <div class="checker__readings" data-readings>
-        <div class="reading">
-          <span class="reading__label">Человек читает</span>
-          <p class="reading__person" data-person>Новая функция: <em>“add login page”</em></p>
-        </div>
-        <div class="reading">
-          <span class="reading__label">Машина разбирает</span>
-          <pre class="reading__json" data-json>{
-  <span class="tok-k">"type"</span>: <span class="tok-s">"feature"</span>,
-  <span class="tok-k">"category"</span>: <span class="tok-s">"purpose"</span>,
-  <span class="tok-k">"description"</span>: <span class="tok-s">"add-login-page"</span>
-}</pre>
-        </div>
-        <div class="reading">
-          <span class="reading__label">Пайплайн может</span>
-          <p class="reading__pipeline" data-pipeline>Запустить полный набор тестов; развернуть среду предпросмотра.</p>
-          <span class="reading__note">Типичное сопоставление — адаптируйте его под свой пайплайн.</span>
-        </div>
-      </div>
+      <p id="checker-status" class="checker__status" data-status>
+        <span class="checker__status-icon"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
+</span>
+        <span data-status-text>Соответствует Conventional Branch 1.1.0</span>
+      </p>
       <div class="checker__error" data-error hidden>
         <span class="checker__error-icon"><svg class="icon icon--x-circle" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
 </span>
@@ -645,21 +624,10 @@
       <div class="checker__empty" data-empty hidden>
         <p>Введите имя ветки, например <span class="mono">feature/add-login-page</span></p>
       </div>
-    </div>
-
-    <div class="checker__foot">
-      <p id="checker-status" class="checker__status" data-status>
-        <span class="checker__status-icon checker__status-icon--ok"><svg class="icon icon--check-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
-</span>
-        <span class="checker__status-icon checker__status-icon--bad"><svg class="icon icon--x-circle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>
-</span>
-        <span data-status-text>Соответствует Conventional Branch 1.1.0</span>
-      </p>
-      <p class="checker__note">Проверено в вашем браузере по регулярному выражению, опубликованному в <a href="/spec.json">spec.json</a> — тому же, что использует каждая конфигурация внедрения.</p>
       <span class="visually-hidden" role="status" aria-live="polite" data-announce></span>
     </div>
   </div>
-  <script type="application/json" data-checker-data>{"labels":{"missing":"нет type/","trunk":"основная ветка"},"messages":{"chars":"Допустимы только a–z, 0–9, дефисы и точки.","doubleDot":"Несколько точек подряд недопустимы.","doubleHyphen":"Несколько дефисов подряд недопустимы.","empty":"Описание пустое — напишите, что делает эта работа.","grammar":"Не соответствует грамматике.","hyphenDot":"Дефис не может стоять рядом с точкой.","leading":"Описание не может начинаться с дефиса или точки.","missingType":"Нет типа. Имена имеют вид \u003ctype\u003e/\u003cdescription\u003e.","slash":"Допустима только одна косая черта — между типом и описанием.","space":"Пробелы недопустимы — соединяйте слова дефисами.","trailing":"Описание не может заканчиваться дефисом или точкой.","underscore":"Подчёркивания недопустимы — используйте дефисы между словами.","unknownType":"«{type}/» не входит в типы Conventional Branch.","uppercase":"Заглавные буквы недопустимы — имена веток пишутся строчными."},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"Не соответствует Conventional Branch 1.1.0","ok":"Соответствует Conventional Branch 1.1.0","waiting":"Ожидание имени ветки"},"trunk":["main","master","develop"],"trunkReading":{"human":"префикс не нужен","person":"Основная ветка","pipeline":"Считайте её целью интеграции, в которую сливаются все остальные ветки."},"types":[{"aliases":["feat"],"category":"purpose","person":"Новая функция","pipeline":"Запустить полный набор тестов; развернуть среду предпросмотра.","type":"feature"},{"aliases":["fix"],"category":"purpose","person":"Исправление ошибки","pipeline":"Запустить регрессионные тесты.","type":"bugfix"},{"aliases":[],"category":"purpose","person":"Срочное исправление","pipeline":"Требовать проверку безопасности или дополнительное одобрение перед слиянием.","type":"hotfix"},{"aliases":[],"category":"purpose","person":"Подготовка релиза","pipeline":"Запустить пайплайн релиз-кандидата; развернуть на staging.","type":"release"},{"aliases":[],"category":"purpose","person":"Рутинная задача","pipeline":"Пропустить развёртывание предпросмотра.","type":"chore"},{"aliases":[],"category":"ai-source","person":"Работа ИИ-агента","pipeline":"Запустить более строгие проверки безопасности, лицензий и линтеров; требовать одобрения человеком.","type":"ai"},{"aliases":[],"category":"ai-source","person":"Работа Claude Code","pipeline":"Запустить более строгие проверки безопасности, лицензий и линтеров; требовать одобрения человеком.","type":"claude"},{"aliases":[],"category":"ai-source","person":"Работа OpenAI Codex","pipeline":"Запустить более строгие проверки безопасности, лицензий и линтеров; требовать одобрения человеком.","type":"codex"},{"aliases":[],"category":"ai-source","person":"Работа GitHub Copilot","pipeline":"Запустить более строгие проверки безопасности, лицензий и линтеров; требовать одобрения человеком.","type":"copilot"},{"aliases":[],"category":"ai-source","person":"Работа Cursor","pipeline":"Запустить более строгие проверки безопасности, лицензий и линтеров; требовать одобрения человеком.","type":"cursor"}]}</script>
+  <script type="application/json" data-checker-data>{"labels":{"missing":"нет type/","trunk":"основная ветка"},"messages":{"chars":"Допустимы только a–z, 0–9, дефисы и точки.","doubleDot":"Несколько точек подряд недопустимы.","doubleHyphen":"Несколько дефисов подряд недопустимы.","empty":"Описание пустое — напишите, что делает эта работа.","grammar":"Не соответствует грамматике.","hyphenDot":"Дефис не может стоять рядом с точкой.","leading":"Описание не может начинаться с дефиса или точки.","missingType":"Нет типа. Имена имеют вид \u003ctype\u003e/\u003cdescription\u003e.","slash":"Допустима только одна косая черта — между типом и описанием.","space":"Пробелы недопустимы — соединяйте слова дефисами.","trailing":"Описание не может заканчиваться дефисом или точкой.","underscore":"Подчёркивания недопустимы — используйте дефисы между словами.","unknownType":"«{type}/» не входит в типы Conventional Branch.","uppercase":"Заглавные буквы недопустимы — имена веток пишутся строчными."},"regex":"^(?:main|master|develop|(?:feature|feat|bugfix|fix|hotfix|release|chore|ai|copilot|cursor|claude|codex)/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*)$","status":{"bad":"Не соответствует Conventional Branch 1.1.0","ok":"Соответствует Conventional Branch 1.1.0","waiting":"Ожидание имени ветки"},"trunk":["main","master","develop"],"types":[{"aliases":["feat"],"type":"feature"},{"aliases":["fix"],"type":"bugfix"},{"aliases":[],"type":"hotfix"},{"aliases":[],"type":"release"},{"aliases":[],"type":"chore"},{"aliases":[],"type":"ai"},{"aliases":[],"type":"claude"},{"aliases":[],"type":"codex"},{"aliases":[],"type":"copilot"},{"aliases":[],"type":"cursor"}]}</script>
 </section>
 <section class="section" id="why" aria-labelledby="why-title">
   <div class="container">
@@ -667,19 +635,9 @@
       <h2 id="why-title" class="section__title">Зачем это нужно</h2>
       <p class="section__lead">У большинства команд уже есть привычка именовать ветки, но она живёт в чьей-то голове и проверяется вручную на код-ревью. Conventional Branch записывает её достаточно точно, чтобы люди могли ей следовать, а инструменты — проверять.</p>
     </div>
-    <ul class="principles">
-      <li class="principle">
-        <h3 class="principle__title">Стабильные версии</h3>
-        <p class="principle__body">Каждый релиз замораживается в день публикации. Закрепите <code>/v1.1.0/spec.json</code>, и то, что принимают ваши инструменты, не изменится, пока вы сами не решите обновиться.</p>
-      </li>
-      <li class="principle">
-        <h3 class="principle__title">Проверенные примеры</h3>
-        <p class="principle__body">Набор тестов на соответствие запускается в каждом пул-реквесте. Примеры на всех 12 языках, значок, llms.txt и каждая конфигурация для копирования проверяются по spec.json, поэтому ни одна из них не может разойтись со спецификацией.</p>
-      </li>
-    </ul>
   </div>
 </section>
-<section class="section section--paper2" id="adopt" aria-labelledby="adopt-title">
+<section class="section section--tight" id="adopt" aria-labelledby="adopt-title">
   <div class="container">
     <div class="section__head">
       <h2 id="adopt-title" class="section__title">Внедрение в три шага</h2>
