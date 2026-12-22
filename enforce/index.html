@@ -568,10 +568,13 @@ instruction file your tooling reads:</p>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">Examples: <span class="sb">`feature/add-login-page`</span>, <span class="sb">`bugfix/fix-header-overflow`</span>, <span class="sb">`release/v1.2.0`</span>.
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">When you create a branch yourself rather than at a person&#39;s direction, prefix it with
-</span></span><span class="line"><span class="cl">your own agent name instead — <span class="sb">`claude/`</span>, <span class="sb">`codex/`</span>, <span class="sb">`copilot/`</span>, <span class="sb">`cursor/`</span>, or the
-</span></span><span class="line"><span class="cl">vendor-neutral <span class="sb">`ai/`</span> — so the branch records who wrote it.
-</span></span></code></pre></div><h2 id="any-other-platform">Any other platform</h2>
+</span></span><span class="line"><span class="cl">This includes branches you create on your own: pick the type from the work,
+</span></span><span class="line"><span class="cl">not from your agent name (`claude/`, <span class="sb">`codex/`</span>, <span class="sb">`copilot/`</span>, <span class="sb">`cursor/`</span>).
+</span></span></code></pre></div><p>To have branches record which agent wrote them instead, replace that last sentence with
+&ldquo;Prefix branches you create on your own with your agent name, or <code>ai/</code>.&rdquo;</p>
+<p>A hosted agent may name the branch before it reads this file; if yours does, change the
+prefix in the tool&rsquo;s own settings.</p>
+<h2 id="any-other-platform">Any other platform</h2>
 <p>The portable artifact is the regular expression, and the most reliable way to get it is
 from the specification itself rather than by copying it out of a document:</p>
 <div class="highlight" data-snippet="python"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">json</span><span class="o">,</span> <span class="nn">re</span><span class="o">,</span> <span class="nn">urllib.request</span>
